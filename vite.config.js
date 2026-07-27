@@ -6,9 +6,7 @@ const yearPattern = /^\d{4}$/;
 
 export default defineConfig(({ mode }) => {
   const year = yearPattern.test(String(mode)) ? String(mode) : "2027";
-  const root = year === "2026"
-    ? import.meta.dirname
-    : resolve(import.meta.dirname, "sites", year);
+  const root = resolve(import.meta.dirname, "src", year);
   const entry = resolve(root, "index.html");
 
   if (!existsSync(entry)) {

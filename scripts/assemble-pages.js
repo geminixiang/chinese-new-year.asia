@@ -19,7 +19,7 @@ for (const year of ["2026", "2027"]) {
 // external instead of copying into its build output.
 await mkdir(resolve(distRoot, "2026", "js"), { recursive: true });
 await cp(
-  resolve(projectRoot, "js", "script.js"),
+  resolve(projectRoot, "src", "2026", "js", "script.js"),
   resolve(distRoot, "2026", "js", "script.js")
 );
 

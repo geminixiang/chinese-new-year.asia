@@ -27,7 +27,13 @@ Pages advanced-mode `_worker.js` 會依請求 hostname 內部改寫靜態資源�
 | <https://2026.chinese-new-year.asia/> | `dist/2026/` |
 | <https://2027.chinese-new-year.asia/> | `dist/2027/` |
 
-根目錄的 `index.html`、`css/`、`js/` 與 `assets/` 是 2026 原始站；2027 原始碼位於 `sites/2027/`。
+原始碼統一放在年度目錄：
+
+```text
+src/
+├── 2026/
+└── 2027/
+```
 
 ## 本機開發
 
@@ -44,7 +50,7 @@ npm run dev:2026  # https://2026-chinese-new-year.localhost
 npm run dev:2027  # https://2027-chinese-new-year.localhost
 ```
 
-第一次使用時，Portless 可能會要求授權安裝本機 CA 並啟動 HTTPS proxy。未來新增年度站時，在 `sites/<year>/` 建立設計並比照加入年度 scripts 與 Pages router 對應。
+第一次使用時，Portless 可能會要求授權安裝本機 CA 並啟動 HTTPS proxy。未來新增年度站時，在 `src/<year>/` 建立設計並比照加入年度 scripts 與 Pages router 對應。
 
 ## 建置
 
