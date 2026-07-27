@@ -345,6 +345,22 @@ footer p.end-msg {
     margin-bottom: 1rem;
 }
 
+footer .build-credit {
+    margin: 0 auto 0.75rem;
+    padding: 0 1.5rem;
+    color: #c9b68b;
+    font-size: 0.82rem;
+}
+
+footer .build-credit strong {
+    color: var(--gold-highlight);
+}
+
+footer .copyright {
+    font-size: 0.8rem;
+    opacity: 0.6;
+}
+
 /* --- 8. 影片區塊 (Video) --- */
 .video-wrapper {
     position: relative;
