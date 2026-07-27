@@ -7,6 +7,11 @@ export default {
     const subdomainYear = url.hostname.match(/^(2026|2027)\./)?.[1];
     const isRootDomain = url.hostname === ROOT_DOMAIN;
     const isPagesPreview = url.hostname.endsWith(".pages.dev");
+
+    if (isRootDomain && ["/robots.txt", "/sitemap.xml"].includes(url.pathname)) {
+      return env.ASSETS.fetch(new Request(new URL(url.pathname, url), request));
+    }
+
     const year = subdomainYear ?? (isRootDomain || isPagesPreview ? CURRENT_YEAR : null);
 
     if (!year) {

@@ -27,5 +27,11 @@ await cp(
   resolve(projectRoot, "cloudflare", "_worker.js"),
   resolve(distRoot, "_worker.js")
 );
+for (const file of ["robots.txt", "sitemap.xml"]) {
+  await cp(
+    resolve(projectRoot, "cloudflare", file),
+    resolve(distRoot, file)
+  );
+}
 
 console.log("Assembled Cloudflare Pages output in dist/");
