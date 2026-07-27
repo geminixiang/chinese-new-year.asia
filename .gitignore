@@ -1,6 +1,7 @@
 server.log
 server.pid
 dist/
+dist-years/
 node_modules/
 .wrangler/
 .dev.vars

@@ -1,9 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "chinese-new-year-2027",
+  "name": "chinese-new-year-asia",
   "compatibility_date": "2026-07-27",
-  "assets": {
-    "directory": "./dist/2027",
-    "not_found_handling": "404-page"
-  }
+  "pages_build_output_dir": "./dist"
 }

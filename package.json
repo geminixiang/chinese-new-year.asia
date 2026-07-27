@@ -7,15 +7,14 @@
     "dev": "npm run dev:2027",
     "dev:2026": "portless 2026-chinese-new-year vite --config vite.config.js --mode 2026",
     "dev:2027": "portless 2027-chinese-new-year vite --config vite.config.js --mode 2027",
-    "build": "npm run build:2027",
+    "build": "npm run build:pages",
+    "build:pages": "npm run build:2026 && npm run build:2027 && node scripts/assemble-pages.js",
     "build:2026": "vite build --config vite.config.js --mode 2026",
     "build:2027": "vite build --config vite.config.js --mode 2027",
     "preview": "npm run preview:2027",
     "preview:2026": "vite preview --config vite.config.js --mode 2026",
     "preview:2027": "vite preview --config vite.config.js --mode 2027",
-    "deploy": "npm run deploy:2027",
-    "deploy:2027": "npm run build:2027 && wrangler deploy --config wrangler.jsonc",
-    "deploy:2027:dry-run": "npm run build:2027 && wrangler deploy --config wrangler.jsonc --dry-run"
+    "deploy": "npm run build && wrangler pages deploy dist --project-name chinese-new-year-asia --branch main"
   },
   "devDependencies": {
     "portless": "^0.15.4",

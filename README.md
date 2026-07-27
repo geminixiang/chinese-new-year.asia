@@ -2,17 +2,32 @@
 
 這個 repository 保存 `chinese-new-year.asia` 各年度網站。目前包含：
 
-- **2026**：熹貴妃回宮・龍蝦攻略（既有靜態站）
-- **2027**：春野織福・丁未羊年（Vite + Cloudflare Workers Static Assets）
+- **2026**：熹貴妃回宮・龍蝦攻略
+- **2027**：春野織福・丁未羊年
 
-## 年度與發布來源
+## 單一 Cloudflare Pages 專案
 
-| 網址 | Git 來源 | 狀態 |
-| --- | --- | --- |
-| <https://2026.chinese-new-year.asia/> | repository 根目錄 | 保留既有部署，不受 2027 版影響 |
-| <https://2027.chinese-new-year.asia/> | `sites/2027/` | 「春野織福」全新年度設計，待部署及綁定網域 |
+所有年度共用同一個 Cloudflare Pages project：`chinese-new-year-asia`。
 
-根目錄的 `index.html`、`css/`、`js/` 與 `assets/` 是目前線上的 2026 版本。2027 的 Vite root 是 `sites/2027/`，建置結果輸出至 `dist/2027/`。
+一次建置會產生：
+
+```text
+dist/
+├── _worker.js
+├── 2026/
+│   └── index.html ...
+└── 2027/
+    └── index.html ...
+```
+
+Pages advanced-mode `_worker.js` 會依請求 hostname 內部改寫靜態資源路徑：
+
+| 網址 | 站點輸出 |
+| --- | --- |
+| <https://2026.chinese-new-year.asia/> | `dist/2026/` |
+| <https://2027.chinese-new-year.asia/> | `dist/2027/` |
+
+根目錄的 `index.html`、`css/`、`js/` 與 `assets/` 是 2026 原始站；2027 原始碼位於 `sites/2027/`。
 
 ## 本機開發
 
@@ -22,45 +37,60 @@
 npm install
 ```
 
-啟動指定年度的 Vite 開發伺服器；Portless 會提供固定的 `.localhost` 網址，不需要記 Vite 的隨機 port：
+Portless 提供固定的 `.localhost` 網址，不需要記 Vite 的隨機 port：
 
 ```bash
 npm run dev:2026  # https://2026-chinese-new-year.localhost
 npm run dev:2027  # https://2027-chinese-new-year.localhost
 ```
 
-第一次使用時，Portless 可能會要求授權安裝本機 CA 並啟動 HTTPS proxy。若選擇以非特權 port 啟動 proxy，網址會依 Portless 提示附上該 proxy port。2026 會讀取 repository 根目錄，2027 會讀取 `sites/2027/`。未來新增年度站時，在 `sites/<year>/` 建立設計並比照加入 `dev:<year>`、`build:<year>` 與 `preview:<year>` 指令。
+第一次使用時，Portless 可能會要求授權安裝本機 CA 並啟動 HTTPS proxy。未來新增年度站時，在 `sites/<year>/` 建立設計並比照加入年度 scripts 與 Pages router 對應。
 
-## 建置與預覽
+## 建置
+
+建置單一年度：
 
 ```bash
 npm run build:2026
 npm run build:2027
-npm run preview:2027
 ```
 
-- Build output：`dist/<year>/`
+建立 Cloudflare Pages 完整輸出：
+
+```bash
+npm run build
+```
+
+- 年度中間產物：`dist-years/<year>/`
+- Pages 最終產物：`dist/`
 - Vite config：`vite.config.js`
+- Pages hostname router：`cloudflare/_worker.js`
 
-## Cloudflare Workers 部署
+## Cloudflare Pages CD 設定
 
-2027 使用 Wrangler 將 `dist/2027/` 發布為 Cloudflare Workers Static Assets：
+既有 `chinese-new-year-asia` Pages project 使用以下設定：
 
-```bash
-npx wrangler login
-npx wrangler whoami
-npm run deploy:2027
+- **Production branch**：`main`
+- **Build command**：`npm run build`
+- **Build output directory**：`dist`
+- **Root directory**：留空（repository root）
+
+每次 push 到 `main`，Cloudflare Pages 會一次部署全部年度。不要為每個年度建立不同 Pages project。
+
+在同一個 project 的 **Custom domains** 中加入：
+
+```text
+2026.chinese-new-year.asia
+2027.chinese-new-year.asia
 ```
 
-Wrangler 會使用本機目前登入的 Cloudflare 使用者。正式部署前請透過 `npx wrangler whoami` 確認登入身分；若使用者可存取多個 account，請在本機 shell 設定 `CLOUDFLARE_ACCOUNT_ID`，不要將 account 資訊提交到 repository。
+Custom domain 是 Pages project 設定，不能透過 Workers 的 `routes` 寫進 `wrangler.jsonc`。每個新年度子網域只需在 Dashboard 加入一次，DNS 與 TLS 由 Cloudflare 處理。
 
-只驗證部署包、不發布：
+`wrangler.jsonc` 使用 `pages_build_output_dir` 表示 Pages 專案。若需要從本機手動部署同一個 project，可執行：
 
 ```bash
-npm run deploy:2027:dry-run
+npm run deploy
 ```
-
-Wrangler 設定在 `wrangler.jsonc`，Worker 名稱為 `chinese-new-year-2027`。第一次部署完成後，再到 Cloudflare 將 `2027.chinese-new-year.asia` 綁定至這個 Worker；根網域的年度轉址則可等新站確認後再調整。
 
 > 此為 public repository。請勿提交 Cloudflare email、Account ID、API token、`.env`、`.dev.vars` 或 Wrangler 本機憑證；實際登入與 account 選擇由本機 OAuth 憑證及環境變數決定。
 
