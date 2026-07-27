@@ -307,6 +307,8 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
 .footer-brand small { color: #bda99d; }
 footer > p, .footer-notes p { margin: 0; color: #cdbcb2; letter-spacing: .12em; }
 .footer-notes { display: grid; gap: .45rem; text-align: center; }
+.footer-notes .year-nav a { color: var(--yellow); text-decoration-color: rgba(232,184,82,.45); text-underline-offset: .25em; }
+.footer-notes .year-nav a:hover { color: var(--paper); text-decoration-color: currentColor; }
 .footer-notes .build-credit { color: #bda99d; font-size: .66rem; letter-spacing: .08em; }
 .footer-notes .build-credit strong { color: var(--yellow); font-weight: 700; }
 
