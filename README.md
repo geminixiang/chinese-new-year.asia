@@ -24,6 +24,7 @@ Pages advanced-mode `_worker.js` 會依請求 hostname 內部改寫靜態資源�
 
 | 網址 | 站點輸出 |
 | --- | --- |
+| <https://chinese-new-year.asia/> | 最新年度 `dist/2027/` |
 | <https://2026.chinese-new-year.asia/> | `dist/2026/` |
 | <https://2027.chinese-new-year.asia/> | `dist/2027/` |
 
@@ -86,6 +87,7 @@ npm run build
 在同一個 project 的 **Custom domains** 中加入：
 
 ```text
+chinese-new-year.asia
 2026.chinese-new-year.asia
 2027.chinese-new-year.asia
 ```
