@@ -17,7 +17,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     root,
-    publicDir: year === "2026" ? false : "public",
+    publicDir: "public",
     build: {
       outDir: resolve(import.meta.dirname, "dist-years", year),
       emptyOutDir: true
