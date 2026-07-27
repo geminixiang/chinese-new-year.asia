@@ -92,9 +92,9 @@ chinese-new-year.asia
 2027.chinese-new-year.asia
 ```
 
-Custom domain 是 Pages project 設定，不能透過 Workers 的 `routes` 寫進 `wrangler.jsonc`。每個新年度子網域只需在 Dashboard 加入一次，DNS 與 TLS 由 Cloudflare 處理。
+Custom domain 是 Pages project 設定，不能透過 Workers 的 `routes` 寫進 `wrangler.toml`。每個新年度子網域只需在 Dashboard 加入一次，DNS 與 TLS 由 Cloudflare 處理。
 
-`wrangler.jsonc` 使用 `pages_build_output_dir` 表示 Pages 專案。若需要從本機手動部署同一個 project，可執行：
+`wrangler.toml` 使用 `pages_build_output_dir` 表示 Pages 專案。若需要從本機手動部署同一個 project，可執行：
 
 ```bash
 npm run deploy
