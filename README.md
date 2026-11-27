@@ -104,11 +104,22 @@ npm run deploy
 
 ## 2027 功能
 
-- 2027 年 2 月 5 日農曆除夕倒數
-- 掃塵、貼春、圍爐與守歲的年味故事
-- 羊年剪紙祝福互動
-- 原創 SVG 主視覺、favicon 與社群分享圖
+- 正月初一倒數、當晚月相，以及一條從月夜牽到初一天亮的紅線
+- 冬至到元宵的過年行事曆（可匯出 `.ics`）與春節連假月曆
+- 窗花工坊：在紅紙上拖曳，沿摺線對稱剪紙，可下載 PNG
+- 羊年吉祥話、過年生存賓果與親戚問答練習機
+- 「過年 Rewind 2027」短片
 - Responsive layout 與 Reduced Motion 支援
+
+### 過年 Rewind 影片
+
+影片不靠剪輯軟體，也不使用外部素材：`tools/rewind/rewind.html` 的所有動畫都是 CSS animation，算圖時把每個 animation 的 `currentTime` 設到該格的時間再截圖，所以結果與機器速度無關、每次都相同；配樂由 `tools/rewind/audio.mjs` 合成。選這個做法是為了讓影片跟網站共用同一套字體、配色與羊的 SVG，改文案只要改 HTML 再重算。
+
+```bash
+npm run render:rewind
+```
+
+需要本機有 Google Chrome 與 `ffmpeg`；Chrome 不在 macOS 預設位置時，用環境變數 `CHROME_PATH` 指定。產出的 MP4 與封面圖會寫進 `src/2027/public/assets/`，需一併 commit（Cloudflare Pages 建置時不會重算）。
 
 ---
 

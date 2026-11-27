@@ -1,155 +1,887 @@
-(() => {
-  "use strict";
+const NEW_YEAR = Date.parse("2027-02-06T00:00:00+08:00");
+const LANTERN_END = Date.parse("2027-02-21T00:00:00+08:00");
+const DAY = 86400000;
+const SYNODIC = 29.530588853;
+const REF_NEW_MOON = Date.UTC(2000, 0, 6, 18, 14);
+const TZ_OFFSET = 8 * 3600000;
 
-  const TARGET_TIME = new Date("2027-02-05T00:00:00+08:00").getTime();
-  const SECOND = 1000;
-  const MINUTE = 60 * SECOND;
-  const HOUR = 60 * MINUTE;
-  const DAY = 24 * HOUR;
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const pad = (value) => String(value).padStart(2, "0");
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
-  const blessings = [
-    {
-      id: "peace",
-      label: "平安",
-      word: "安",
-      text: "願你所到之處，皆有燈火可親；所行之路，皆有平安相隨。"
-    },
-    {
-      id: "together",
-      label: "團圓",
-      word: "圓",
-      text: "願散落天涯的想念，都在一桌熱飯與笑聲裡，重新團圓。"
-    },
-    {
-      id: "courage",
-      label: "勇氣",
-      word: "勇",
-      text: "願你保有羊毛般的柔軟，也有一步一步翻過山坡的勇氣。"
-    },
-    {
-      id: "abundance",
-      label: "豐盛",
-      word: "豐",
-      text: "願新歲風調雨順，心有餘裕，日子像春野一樣自在豐盛。"
+function taiwanDate(time = Date.now()) {
+  return new Date(time + TZ_OFFSET).toISOString().slice(0, 10);
+}
+
+function daysUntil(dateString, from = taiwanDate()) {
+  return Math.round((Date.parse(dateString) - Date.parse(from)) / DAY);
+}
+
+async function copyText(value) {
+  try {
+    await navigator.clipboard.writeText(value);
+    return true;
+  } catch {
+    const area = document.createElement("textarea");
+    area.value = value;
+    area.setAttribute("readonly", "");
+    area.style.cssText = "position:fixed;opacity:0";
+    document.body.append(area);
+    area.select();
+    const copied = document.execCommand("copy");
+    area.remove();
+    return copied;
+  }
+}
+
+function initReveal() {
+  const items = $$(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    items.forEach((item) => item.classList.add("is-in"));
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-in");
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  items.forEach((item) => observer.observe(item));
+}
+
+function initStars() {
+  const host = $("#stars");
+  if (!host) return;
+  const count = window.innerWidth < 640 ? 50 : 110;
+  const fragment = document.createDocumentFragment();
+  for (let i = 0; i < count; i += 1) {
+    const star = document.createElement("span");
+    star.style.left = `${Math.random() * 100}%`;
+    star.style.top = `${Math.random() * 68}%`;
+    star.style.setProperty("--s", `${1 + Math.random() * 2.2}px`);
+    star.style.setProperty("--d", `${2.5 + Math.random() * 4}s`);
+    star.style.setProperty("--delay", `${-Math.random() * 6}s`);
+    fragment.append(star);
+  }
+  host.append(fragment);
+}
+
+function moonPhase(time = Date.now()) {
+  const age = (((time - REF_NEW_MOON) / DAY) % SYNODIC + SYNODIC) % SYNODIC;
+  return age / SYNODIC;
+}
+
+function phaseName(phase) {
+  if (phase < 0.03 || phase > 0.97) return "新月";
+  if (phase < 0.22) return "眉月";
+  if (phase < 0.28) return "上弦月";
+  if (phase < 0.47) return "盈凸月";
+  if (phase < 0.53) return "滿月";
+  if (phase < 0.72) return "虧凸月";
+  if (phase < 0.78) return "下弦月";
+  return "殘月";
+}
+
+function initMoon() {
+  const lit = $("#moon-lit");
+  const group = $("#moon-lit-group");
+  const caption = $("#moon-caption");
+  const title = $("#moon-title");
+  if (lit && group) {
+    const phase = moonPhase();
+    const waxing = phase < 0.5;
+    const half = waxing ? phase : 1 - phase;
+    const rx = Math.abs(Math.cos(2 * Math.PI * half)) * 50;
+    const sweep = half < 0.25 ? 0 : 1;
+    lit.setAttribute("d", `M0 -50A50 50 0 0 1 0 50A${rx.toFixed(2)} 50 0 0 ${sweep} 0 -50Z`);
+    if (!waxing) group.setAttribute("transform", "scale(-1 1)");
+    const name = phaseName(phase);
+    const lunarDay = Math.floor(phase * SYNODIC) + 1;
+    if (caption) caption.textContent = `今晚・${name}`;
+    if (title) title.textContent = `今晚的月相：${name}，約農曆${lunarDay}日`;
+  }
+
+  const row = $("#moons-row");
+  if (!row) return;
+  const newMoon = Date.parse("2027-02-06T23:56:00+08:00");
+  const now = Date.now();
+  const items = [];
+  for (let step = 5; step >= 0; step -= 1) {
+    const time = newMoon - step * (SYNODIC / 2) * DAY;
+    const date = new Date(time + TZ_OFFSET);
+    items.push({
+      time,
+      full: step % 2 === 1,
+      label: `${date.getUTCMonth() + 1}/${date.getUTCDate()}`,
+      target: step === 0
+    });
+  }
+  row.replaceChildren(...items.map((item) => {
+    const li = document.createElement("li");
+    if (item.full) li.classList.add("is-full");
+    if (item.target) li.classList.add("is-target");
+    else if (item.time < now - DAY) li.classList.add("is-past");
+    const dot = document.createElement("i");
+    const date = document.createElement("b");
+    date.textContent = item.label;
+    const name = document.createElement("span");
+    name.textContent = item.target ? "新月・初一" : item.full ? "滿月" : "新月";
+    li.append(dot, date, name);
+    return li;
+  }));
+}
+
+function initCountdown() {
+  const units = {
+    days: $('[data-unit="days"]'),
+    hours: $('[data-unit="hours"]'),
+    minutes: $('[data-unit="minutes"]'),
+    seconds: $('[data-unit="seconds"]')
+  };
+  const arrived = $("#arrived-message");
+  if (Object.values(units).some((unit) => !unit)) return;
+
+  let timer = 0;
+  const update = () => {
+    const distance = NEW_YEAR - Date.now();
+    if (distance <= 0) {
+      Object.values(units).forEach((unit) => { unit.textContent = "00"; });
+      if (arrived) arrived.hidden = false;
+      window.clearInterval(timer);
+      return;
     }
-  ];
+    units.days.textContent = String(Math.floor(distance / DAY));
+    units.hours.textContent = pad(Math.floor((distance % DAY) / 3600000));
+    units.minutes.textContent = pad(Math.floor((distance % 3600000) / 60000));
+    units.seconds.textContent = pad(Math.floor((distance % 60000) / 1000));
+  };
+  update();
+  timer = window.setInterval(update, 1000);
 
-  function pad(value) {
-    return String(value).padStart(2, "0");
+  $$("[data-until]").forEach((item) => {
+    const days = daysUntil(item.dataset.until);
+    const label = $("em", item);
+    if (!label) return;
+    if (days > 0) label.textContent = `還有 ${days} 天`;
+    else if (days === 0) label.textContent = "就是今天";
+    else {
+      label.textContent = "已經過了";
+      item.classList.add("is-past");
+    }
+  });
+}
+
+function icsEscape(value) {
+  return value.replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\n/g, "\\n");
+}
+
+function initTimeline() {
+  const track = $("#timeline-track");
+  if (!track) return;
+  const days = $$(".day", track);
+  const today = taiwanDate();
+  let next = null;
+  days.forEach((day) => {
+    const date = day.dataset.date;
+    if (date < today) day.classList.add("is-past");
+    else if (date === today) day.classList.add("is-today");
+    else if (!next) next = day;
+  });
+  const focus = $(".is-today", track) ?? next;
+  if (next) next.classList.add("is-next");
+  if (focus) {
+    track.scrollLeft = Math.max(0, focus.offsetLeft - track.clientWidth * 0.18);
   }
 
-  function initCountdown() {
-    const values = {
-      days: document.querySelector('[data-unit="days"]'),
-      hours: document.querySelector('[data-unit="hours"]'),
-      minutes: document.querySelector('[data-unit="minutes"]'),
-      seconds: document.querySelector('[data-unit="seconds"]')
-    };
-    const message = document.getElementById("countdown-message");
-    if (Object.values(values).some((element) => !element)) return;
+  const step = (direction) => {
+    track.scrollBy({
+      left: direction * track.clientWidth * 0.8,
+      behavior: reducedMotion.matches ? "auto" : "smooth"
+    });
+  };
+  $("#timeline-prev")?.addEventListener("click", () => step(-1));
+  $("#timeline-next")?.addEventListener("click", () => step(1));
 
-    let timer;
-    const update = () => {
-      const distance = TARGET_TIME - Date.now();
-      if (distance <= 0) {
-        values.days.textContent = "00";
-        values.hours.textContent = "00";
-        values.minutes.textContent = "00";
-        values.seconds.textContent = "00";
-        if (message) message.textContent = "除夕到了，回家吃飯！";
-        if (timer) window.clearInterval(timer);
-        return;
-      }
+  $("#download-ics")?.addEventListener("click", () => {
+    const stamp = `${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`;
+    const events = days.map((day) => {
+      const start = day.dataset.date.replace(/-/g, "");
+      const end = taiwanDate(Date.parse(day.dataset.date) + DAY).replace(/-/g, "");
+      const description = $("p", day)?.textContent ?? "";
+      return [
+        "BEGIN:VEVENT",
+        `UID:${start}@chinese-new-year.asia`,
+        `DTSTAMP:${stamp}`,
+        `DTSTART;VALUE=DATE:${start}`,
+        `DTEND;VALUE=DATE:${end}`,
+        `SUMMARY:${icsEscape(day.dataset.title)}`,
+        `DESCRIPTION:${icsEscape(description)}`,
+        "TRANSP:TRANSPARENT",
+        "END:VEVENT"
+      ].join("\r\n");
+    });
+    const body = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//chinese-new-year.asia//2027//ZH",
+      "CALSCALE:GREGORIAN",
+      "X-WR-CALNAME:2027 農曆新年行事曆",
+      ...events,
+      "END:VCALENDAR"
+    ].join("\r\n");
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([body], { type: "text/calendar;charset=utf-8" }));
+    link.download = "2027-lunar-new-year.ics";
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  });
 
-      values.days.textContent = pad(Math.floor(distance / DAY));
-      values.hours.textContent = pad(Math.floor((distance % DAY) / HOUR));
-      values.minutes.textContent = pad(Math.floor((distance % HOUR) / MINUTE));
-      values.seconds.textContent = pad(Math.floor((distance % MINUTE) / SECOND));
-    };
+  $$(".cal-row [data-date]").forEach((cell) => {
+    if (cell.dataset.date === today) cell.classList.add("is-today");
+  });
+}
 
-    update();
-    timer = window.setInterval(update, SECOND);
-  }
+function initThread() {
+  const svg = $("#thread");
+  const path = $("#thread-path");
+  const needle = $("#thread-needle");
+  const main = $("#main");
+  const start = $("#thread-start");
+  const end = $("#thread-end");
+  if (!svg || !path || !main || !start || !end) return;
 
-  function initBlessings() {
-    const buttons = [...document.querySelectorAll("[data-blessing]")];
-    const randomButton = document.getElementById("random-blessing");
-    const copyButton = document.getElementById("copy-blessing");
-    const paperCut = document.getElementById("paper-cut");
-    const word = document.getElementById("blessing-word");
-    const text = document.getElementById("blessing-text");
-    const status = document.getElementById("copy-status");
-    if (!buttons.length || !paperCut || !word || !text) return;
+  let samples = [];
+  let total = 0;
+  let frame = 0;
 
-    let selectedIndex = 0;
+  const center = (element, origin) => {
+    const rect = element.getBoundingClientRect();
+    return { x: rect.left + rect.width / 2 - origin.left, y: rect.top + rect.height / 2 - origin.top };
+  };
 
-    const select = (index) => {
-      const blessing = blessings[index];
-      if (!blessing) return;
-      selectedIndex = index;
-      paperCut.classList.add("is-changing");
-      window.setTimeout(() => paperCut.classList.remove("is-changing"), 180);
-      paperCut.className = `paper-cut theme-${blessing.id} is-changing`;
-      word.textContent = blessing.word;
-      text.textContent = blessing.text;
-      buttons.forEach((button) => {
-        button.setAttribute("aria-pressed", String(button.dataset.blessing === blessing.id));
+  const draw = () => {
+    frame = 0;
+    if (!total) return;
+    const origin = main.getBoundingClientRect();
+    const targetY = window.innerHeight * 0.62 - origin.top;
+    let low = 0;
+    let high = samples.length - 1;
+    while (low < high) {
+      const mid = (low + high + 1) >> 1;
+      if (samples[mid].y <= targetY) low = mid;
+      else high = mid - 1;
+    }
+    const sample = samples[low];
+    const drawn = samples[0].y > targetY ? 0 : sample.length;
+    path.style.strokeDashoffset = String(total - drawn);
+    if (needle) {
+      needle.setAttribute("cx", sample.x.toFixed(1));
+      needle.setAttribute("cy", sample.y.toFixed(1));
+      needle.style.opacity = drawn > 0 && drawn < total ? "1" : "0";
+    }
+  };
+
+  const build = () => {
+    const origin = main.getBoundingClientRect();
+    const width = origin.width;
+    const margin = width < 720 ? 10 : Math.max(18, (width - 1180) / 2 - 36);
+    const points = [center(start, origin)];
+    $$("[data-thread]", main).forEach((section, index) => {
+      const rect = section.getBoundingClientRect();
+      points.push({
+        x: index % 2 === 0 ? margin : width - margin,
+        y: rect.top - origin.top + Math.min(rect.height * 0.5, 420)
       });
-      if (status) status.textContent = `已抽到「${blessing.label}」祝福`;
-    };
+    });
+    points.push(center(end, origin));
 
+    let d = `M${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+    for (let i = 1; i < points.length; i += 1) {
+      const from = points[i - 1];
+      const to = points[i];
+      const bend = (to.y - from.y) * 0.5;
+      d += `C${from.x.toFixed(1)} ${(from.y + bend).toFixed(1)} ${to.x.toFixed(1)} ${(to.y - bend).toFixed(1)} ${to.x.toFixed(1)} ${to.y.toFixed(1)}`;
+    }
+    path.setAttribute("d", d);
+    total = path.getTotalLength();
+    path.style.strokeDasharray = `${total} ${total}`;
+    const count = 600;
+    samples = [];
+    for (let i = 0; i <= count; i += 1) {
+      const length = (total * i) / count;
+      const point = path.getPointAtLength(length);
+      samples.push({ length, x: point.x, y: point.y });
+    }
+    draw();
+  };
+
+  const schedule = () => {
+    if (!frame) frame = window.requestAnimationFrame(draw);
+  };
+
+  build();
+  window.addEventListener("scroll", schedule, { passive: true });
+  if ("ResizeObserver" in window) {
+    let pending = 0;
+    new ResizeObserver(() => {
+      window.cancelAnimationFrame(pending);
+      pending = window.requestAnimationFrame(build);
+    }).observe(main);
+  } else {
+    window.addEventListener("resize", build);
+  }
+  document.fonts?.ready.then(build);
+}
+
+function initFireworks() {
+  const canvas = $("#fireworks");
+  const hero = $(".hero");
+  if (!canvas || !hero) return;
+  const context = canvas.getContext("2d");
+  const palette = ["#f2c36b", "#e2452f", "#fff6d8", "#ff8f6b", "#ffd9a0"];
+  let particles = [];
+  let running = false;
+  let ratio = 1;
+
+  const resize = () => {
+    ratio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = hero.clientWidth * ratio;
+    canvas.height = hero.clientHeight * ratio;
+  };
+
+  const tick = () => {
+    context.globalCompositeOperation = "destination-out";
+    context.fillStyle = "rgba(0, 0, 0, .18)";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.globalCompositeOperation = "lighter";
+    particles = particles.filter((particle) => particle.life > 0);
+    particles.forEach((particle) => {
+      particle.vx *= 0.985;
+      particle.vy = particle.vy * 0.985 + 0.035 * ratio;
+      particle.x += particle.vx;
+      particle.y += particle.vy;
+      particle.life -= particle.decay;
+      context.globalAlpha = clamp(particle.life, 0, 1);
+      context.fillStyle = particle.color;
+      context.beginPath();
+      context.arc(particle.x, particle.y, particle.size * ratio, 0, Math.PI * 2);
+      context.fill();
+    });
+    context.globalAlpha = 1;
+    if (particles.length) {
+      window.requestAnimationFrame(tick);
+    } else {
+      running = false;
+      context.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  };
+
+  const burst = (x, y) => {
+    if (!canvas.width) resize();
+    const color = palette[Math.floor(Math.random() * palette.length)];
+    const accent = palette[Math.floor(Math.random() * palette.length)];
+    const count = reducedMotion.matches ? 36 : 110;
+    for (let i = 0; i < count; i += 1) {
+      const angle = (Math.PI * 2 * i) / count + Math.random() * 0.08;
+      const speed = (1.4 + Math.random() * 3.6) * ratio;
+      particles.push({
+        x: x * ratio,
+        y: y * ratio,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 1,
+        decay: 0.009 + Math.random() * 0.012,
+        size: 1 + Math.random() * 1.4,
+        color: i % 4 === 0 ? accent : color
+      });
+    }
+    if (!running) {
+      running = true;
+      window.requestAnimationFrame(tick);
+    }
+  };
+
+  const show = (count) => {
+    for (let i = 0; i < count; i += 1) {
+      window.setTimeout(() => {
+        burst(
+          hero.clientWidth * (0.15 + Math.random() * 0.7),
+          hero.clientHeight * (0.12 + Math.random() * 0.38)
+        );
+      }, i * 260);
+    }
+  };
+
+  resize();
+  window.addEventListener("resize", resize);
+  hero.addEventListener("click", (event) => {
+    if (event.target.closest("a, button")) return;
+    const rect = hero.getBoundingClientRect();
+    burst(event.clientX - rect.left, event.clientY - rect.top);
+  });
+  $("#launch-fireworks")?.addEventListener("click", () => show(4));
+  if (Date.now() >= NEW_YEAR && Date.now() < LANTERN_END && !reducedMotion.matches) show(5);
+}
+
+function initPapercut() {
+  const canvas = $("#papercut");
+  if (!canvas) return;
+  const context = canvas.getContext("2d");
+  const size = canvas.width;
+  const half = size / 2;
+  const status = $("#cut-status");
+  const blessing = $("#cut-blessing");
+  const blessings = {
+    福: "福氣跟著羊蹄印，一步一步走進門。",
+    春: "把春天貼在窗上，風一吹就是新的一年。",
+    羊: "吉羊如意，三羊開泰，丁未年順順地走。",
+    安: "出門平安，回家心安，歲歲都安。",
+    圓: "一桌人坐滿了，就是最圓的月亮。",
+    旺: "爐火旺，人氣旺，今年什麼都旺。"
+  };
+  const state = { char: "福", folds: 8, strokes: [] };
+  let current = null;
+  let autoTimer = 0;
+  canvas.style.touchAction = "none";
+
+  const paperPath = () => {
+    const scallops = state.folds * 4;
+    context.beginPath();
+    for (let i = 0; i <= scallops * 8; i += 1) {
+      const angle = (Math.PI * 2 * i) / (scallops * 8);
+      const radius = 326 + Math.cos(angle * scallops) * 9;
+      const x = Math.cos(angle) * radius;
+      const y = Math.sin(angle) * radius;
+      if (i === 0) context.moveTo(x, y);
+      else context.lineTo(x, y);
+    }
+    context.closePath();
+  };
+
+  const traceStroke = (stroke) => {
+    context.lineWidth = stroke.width;
+    context.beginPath();
+    const [first, ...rest] = stroke.points;
+    context.moveTo(first.x, first.y);
+    if (!rest.length) context.lineTo(first.x + 0.01, first.y);
+    rest.forEach((point) => context.lineTo(point.x, point.y));
+    context.stroke();
+  };
+
+  const render = (target = context) => {
+    const ctx = context;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, size, size);
+    ctx.translate(half, half);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "#d93a26";
+    paperPath();
+    ctx.fill();
+
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = "#000";
+    const strokes = current ? [...state.strokes, current] : state.strokes;
+    for (let fold = 0; fold < state.folds; fold += 1) {
+      ctx.save();
+      ctx.rotate((Math.PI * 2 * fold) / state.folds);
+      strokes.forEach(traceStroke);
+      ctx.scale(1, -1);
+      strokes.forEach(traceStroke);
+      ctx.restore();
+    }
+
+    ctx.globalCompositeOperation = "source-over";
+    ctx.strokeStyle = "#d93a26";
+    ctx.lineWidth = 12;
+    ctx.beginPath();
+    ctx.arc(0, 0, 306, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = "#d93a26";
+    ctx.beginPath();
+    ctx.arc(0, 0, 112, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.arc(0, 0, 98, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.font = '900 132px "Noto Serif TC", "Songti TC", serif';
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(state.char, 0, 8);
+    ctx.globalCompositeOperation = "source-over";
+    return target;
+  };
+
+  const say = (message) => {
+    if (status) status.textContent = message;
+  };
+
+  const toPoint = (event) => {
+    const rect = canvas.getBoundingClientRect();
+    const scale = size / rect.width;
+    return {
+      x: (event.clientX - rect.left) * scale - half,
+      y: (event.clientY - rect.top) * scale - half
+    };
+  };
+
+  const stopAuto = () => {
+    window.clearInterval(autoTimer);
+    autoTimer = 0;
+  };
+
+  canvas.addEventListener("pointerdown", (event) => {
+    stopAuto();
+    canvas.setPointerCapture(event.pointerId);
+    current = { width: 16, points: [toPoint(event)] };
+    render();
+  });
+  canvas.addEventListener("pointermove", (event) => {
+    if (!current) return;
+    const point = toPoint(event);
+    const last = current.points[current.points.length - 1];
+    if (Math.hypot(point.x - last.x, point.y - last.y) < 3) return;
+    current.points.push(point);
+    render();
+  });
+  const finish = () => {
+    if (!current) return;
+    state.strokes.push(current);
+    current = null;
+    render();
+    say(`剪了 ${state.strokes.length} 刀，展開成 ${state.strokes.length * state.folds * 2} 個花樣。`);
+  };
+  canvas.addEventListener("pointerup", finish);
+  canvas.addEventListener("pointercancel", finish);
+
+  const randomStroke = () => {
+    const wedge = Math.PI / state.folds;
+    const angle = wedge * (0.08 + Math.random() * 0.84);
+    const radius = 140 + Math.random() * 148;
+    const kind = Math.random();
+    if (kind < 0.3) {
+      return {
+        width: 12 + Math.random() * 20,
+        points: [{ x: Math.cos(angle) * radius, y: Math.sin(angle) * radius }]
+      };
+    }
+    const points = [];
+    const steps = 8;
+    if (kind < 0.65) {
+      const span = 26 + Math.random() * 54;
+      for (let i = 0; i <= steps; i += 1) {
+        const r = radius - span / 2 + (span * i) / steps;
+        const a = angle + Math.sin((Math.PI * i) / steps) * wedge * 0.28 * (Math.random() < 0.5 ? 1 : -1) * 0.5;
+        points.push({ x: Math.cos(a) * clamp(r, 132, 292), y: Math.sin(a) * clamp(r, 132, 292) });
+      }
+    } else {
+      const from = wedge * (0.05 + Math.random() * 0.3);
+      const to = wedge * (0.6 + Math.random() * 0.35);
+      const lift = (Math.random() - 0.5) * 30;
+      for (let i = 0; i <= steps; i += 1) {
+        const a = from + ((to - from) * i) / steps;
+        const r = clamp(radius + Math.sin((Math.PI * i) / steps) * lift, 132, 292);
+        points.push({ x: Math.cos(a) * r, y: Math.sin(a) * r });
+      }
+    }
+    return { width: 7 + Math.random() * 9, points };
+  };
+
+  const auto = () => {
+    stopAuto();
+    state.strokes = [];
+    const total = 6 + Math.floor(Math.random() * 3);
+    if (reducedMotion.matches) {
+      for (let i = 0; i < total; i += 1) state.strokes.push(randomStroke());
+      render();
+      say("剪好了。不喜歡就再按一次，每張都不一樣。");
+      return;
+    }
+    render();
+    say("喀嚓、喀嚓……");
+    autoTimer = window.setInterval(() => {
+      state.strokes.push(randomStroke());
+      render();
+      if (state.strokes.length >= total) {
+        stopAuto();
+        say("剪好了。不喜歡就再按一次，每張都不一樣。");
+      }
+    }, 140);
+  };
+
+  const bindChoices = (selector, apply) => {
+    const buttons = $$(`${selector} button`);
     buttons.forEach((button) => {
       button.addEventListener("click", () => {
-        const index = blessings.findIndex((item) => item.id === button.dataset.blessing);
-        select(index);
+        buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        apply(button);
+        render();
       });
     });
-
-    randomButton?.addEventListener("click", () => {
-      let next = selectedIndex;
-      while (next === selectedIndex && blessings.length > 1) {
-        next = Math.floor(Math.random() * blessings.length);
-      }
-      select(next);
-    });
-
-    copyButton?.addEventListener("click", async () => {
-      const copyText = `${text.textContent}——春野織福・2027 丁未羊年`;
-      try {
-        await navigator.clipboard.writeText(copyText);
-        if (status) status.textContent = "祝福已複製，送給想念的人吧。";
-      } catch {
-        const area = document.createElement("textarea");
-        area.value = copyText;
-        area.setAttribute("readonly", "");
-        area.style.position = "fixed";
-        area.style.opacity = "0";
-        document.body.append(area);
-        area.select();
-        const copied = document.execCommand("copy");
-        area.remove();
-        if (status) status.textContent = copied ? "祝福已複製，送給想念的人吧。" : "無法自動複製，請選取上方祝福文字。";
-      }
-    });
-  }
-
-  function initMotion() {
-    const artwork = document.querySelector(".hero-art");
-    const finePointer = window.matchMedia("(pointer: fine)");
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!artwork || !finePointer.matches || reducedMotion.matches) return;
-
-    window.addEventListener("pointermove", (event) => {
-      const x = ((event.clientX / window.innerWidth) - 0.5) * 12;
-      const y = ((event.clientY / window.innerHeight) - 0.5) * 8;
-      artwork.style.setProperty("--shift-x", `${x}px`);
-      artwork.style.setProperty("--shift-y", `${y}px`);
-    }, { passive: true });
-  }
-
-  document.addEventListener("DOMContentLoaded", () => {
-    initCountdown();
-    initBlessings();
-    initMotion();
+  };
+  bindChoices("#char-choices", (button) => {
+    state.char = button.dataset.char;
+    if (blessing) blessing.textContent = blessings[state.char] ?? "";
   });
-})();
+  bindChoices("#fold-choices", (button) => {
+    state.folds = Number(button.dataset.folds);
+  });
+
+  $("#cut-auto")?.addEventListener("click", auto);
+  $("#cut-undo")?.addEventListener("click", () => {
+    stopAuto();
+    if (!state.strokes.length) {
+      say("紅紙還是完整的，先剪一刀吧。");
+      return;
+    }
+    state.strokes.pop();
+    render();
+    say(`復原了一刀，還剩 ${state.strokes.length} 刀。`);
+  });
+  $("#cut-reset")?.addEventListener("click", () => {
+    stopAuto();
+    state.strokes = [];
+    render();
+    say("換了一張新的紅紙。");
+  });
+  $("#cut-download")?.addEventListener("click", () => {
+    const output = document.createElement("canvas");
+    output.width = size;
+    output.height = size + 110;
+    const ctx = output.getContext("2d");
+    ctx.fillStyle = "#f6eedd";
+    ctx.fillRect(0, 0, output.width, output.height);
+    ctx.drawImage(canvas, 0, 14);
+    ctx.fillStyle = "#2a1d1a";
+    ctx.textAlign = "center";
+    ctx.font = '700 30px "Noto Serif TC", "Songti TC", serif';
+    ctx.fillText(blessings[state.char] ?? "", half, size + 44);
+    ctx.fillStyle = "#b5321f";
+    ctx.font = '500 20px "Noto Serif TC", "Songti TC", serif';
+    ctx.fillText("2027 丁未羊年・chinese-new-year.asia", half, size + 84);
+    const link = document.createElement("a");
+    link.href = output.toDataURL("image/png");
+    link.download = `2027-窗花-${state.char}.png`;
+    link.click();
+    say("窗花已下載，印出來貼窗上吧。");
+  });
+
+  render();
+  document.fonts?.ready.then(() => render());
+
+  const stage = canvas.closest(".papercut-stage");
+  if (stage && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      if (!state.strokes.length && !current) auto();
+    }, { threshold: 0.4 });
+    observer.observe(stage);
+  }
+}
+
+function initPhrases() {
+  const status = $("#phrase-status");
+  $$("#phrase-list button").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const copied = await copyText(button.dataset.copy);
+      if (status) status.textContent = copied ? `已複製：「${button.dataset.copy}」` : "無法自動複製，請長按文字手動選取。";
+      if (!copied) return;
+      button.classList.add("is-copied");
+      window.setTimeout(() => button.classList.remove("is-copied"), 1800);
+    });
+  });
+}
+
+function initThaw() {
+  const value = $("#thaw-value");
+  const fill = $("#thaw-fill");
+  const bar = $("#thaw-bar");
+  if (!value || !fill || !bar) return;
+  const now = Date.now();
+  let percent = 0;
+  let label = "還在冷凍庫深處";
+  if (now >= LANTERN_END) {
+    label = "已送回冷凍庫，明年見";
+  } else if (now >= NEW_YEAR) {
+    percent = 100;
+    label = "100%・華仔全力上班中";
+  } else {
+    percent = Math.round(clamp(1 - (NEW_YEAR - now) / (120 * DAY), 0, 1) * 100);
+    if (percent >= 90) label = `${percent}%・即將上工`;
+    else if (percent >= 50) label = `${percent}%・退冰中，賣場開始試音`;
+    else if (percent >= 10) label = `${percent}%・已從冷凍移到冷藏`;
+    else if (percent > 0) label = `${percent}%・冷凍庫門開了一條縫`;
+  }
+  value.textContent = label;
+  fill.style.width = `${percent}%`;
+  bar.setAttribute("aria-valuenow", String(percent));
+  bar.setAttribute("aria-valuetext", label);
+}
+
+function initBingo() {
+  const grid = $("#bingo-grid");
+  const status = $("#bingo-status");
+  if (!grid) return;
+  const lines = [
+    [0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11], [12, 13, 14, 15],
+    [0, 4, 8, 12], [1, 5, 9, 13], [2, 6, 10, 14], [3, 7, 11, 15],
+    [0, 5, 10, 15], [3, 6, 9, 12]
+  ];
+  let lastLines = 0;
+  let summary = "";
+
+  const evaluate = () => {
+    const buttons = $$("button", grid);
+    const pressed = buttons.map((button) => button.getAttribute("aria-pressed") === "true");
+    const done = lines.filter((line) => line.every((index) => pressed[index]));
+    const marked = new Set(done.flat());
+    buttons.forEach((button, index) => button.classList.toggle("is-line", marked.has(index)));
+    const count = pressed.filter(Boolean).length;
+    if (count === 16) summary = "16 格全中。你不是在過年，你就是年本身。";
+    else if (done.length) summary = `賓果 ${done.length} 條線！中了 ${count} 格，今年過得非常標準。`;
+    else if (count) summary = `中了 ${count} 格，還差一點連成線。`;
+    else summary = "點格子蓋章，連成一線就賓果。";
+    if (status) status.textContent = summary;
+    if (done.length > lastLines) {
+      grid.classList.remove("is-bingo");
+      void grid.offsetWidth;
+      grid.classList.add("is-bingo");
+    }
+    lastLines = done.length;
+  };
+
+  grid.addEventListener("click", (event) => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
+    evaluate();
+  });
+
+  $("#bingo-shuffle")?.addEventListener("click", () => {
+    const items = $$("li", grid);
+    for (let i = items.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    items.forEach((item) => {
+      $("button", item).setAttribute("aria-pressed", "false");
+      grid.append(item);
+    });
+    lastLines = 0;
+    evaluate();
+  });
+
+  $("#bingo-copy")?.addEventListener("click", async () => {
+    const buttons = $$("button", grid);
+    const rows = [0, 1, 2, 3].map((row) => buttons
+      .slice(row * 4, row * 4 + 4)
+      .map((button) => (button.getAttribute("aria-pressed") === "true" ? "🟥" : "⬜"))
+      .join(""));
+    const copied = await copyText(`2027 過年生存賓果\n${rows.join("\n")}\n${summary}\nhttps://chinese-new-year.asia/#bingo`);
+    if (status) status.textContent = copied ? "戰績已複製，貼到家族群組試試。" : "無法自動複製。";
+  });
+}
+
+function initRelative() {
+  const question = $("#relative-q");
+  const answer = $("#relative-a");
+  const styles = $$("#relative-styles button");
+  if (!question || !answer || !styles.length) return;
+  const rounds = [
+    {
+      q: "現在一個月薪水多少啊？",
+      safe: "還過得去，夠吃夠睡。阿姨妳最近身體好嗎？",
+      meme: "面議。",
+      counter: "阿姨是要幫我加薪，還是要介紹更好的工作？"
+    },
+    {
+      q: "什麼時候要結婚？",
+      safe: "有好消息一定第一個跟你說。",
+      meme: "也面議。",
+      counter: "舅舅有推薦名單嗎？條件可以跟紅包一起給我。"
+    },
+    {
+      q: "有沒有交男女朋友？",
+      safe: "緣分到了會帶回來給大家看。",
+      meme: "目前招募中，履歷請投家族群組。",
+      counter: "有啊，在等妳介紹。"
+    },
+    {
+      q: "你讀資訊的，幫我看一下電腦為什麼很慢。",
+      safe: "好，我吃飽幫你看一下。",
+      meme: "重開機試試看。還是不行？那就是該換了。",
+      counter: "叔叔你做建築的，可以順便幫我蓋一間房子嗎？"
+    },
+    {
+      q: "什麼時候要買房子？",
+      safe: "還在存，有在看了。",
+      meme: "等刮刮樂開出頭獎。",
+      counter: "頭期款如果是紅包，我明天就去簽約。"
+    },
+    {
+      q: "你是不是變胖了？",
+      safe: "過年嘛，大家都吃得好。",
+      meme: "這是年終，發在身上。",
+      counter: "是啊，都是阿嬤的愛。妳要不要也來一塊蘿蔔糕？"
+    },
+    {
+      q: "什麼時候要生小孩？",
+      safe: "順其自然，有消息會說。",
+      meme: "等我先把自己養好。",
+      counter: "生了妳要幫忙帶嗎？一三五可以嗎？"
+    },
+    {
+      q: "你那個工作到底是在做什麼的？",
+      safe: "就是坐辦公室打電腦的。",
+      meme: "修電腦的。",
+      counter: "跟你解釋完大概初五了，我們先吃飯。"
+    }
+  ];
+  let index = 0;
+  let style = "safe";
+
+  const show = () => {
+    const round = rounds[index];
+    question.textContent = `「${round.q}」`;
+    answer.textContent = `「${round[style]}」`;
+  };
+
+  styles.forEach((button) => {
+    button.addEventListener("click", () => {
+      style = button.dataset.style;
+      styles.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+      show();
+    });
+  });
+  $("#relative-next")?.addEventListener("click", () => {
+    index = (index + 1) % rounds.length;
+    show();
+  });
+  show();
+}
+
+function init() {
+  initReveal();
+  initStars();
+  initMoon();
+  initCountdown();
+  initTimeline();
+  initFireworks();
+  initPapercut();
+  initPhrases();
+  initThaw();
+  initBingo();
+  initRelative();
+  initThread();
+}
+
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+else init();
