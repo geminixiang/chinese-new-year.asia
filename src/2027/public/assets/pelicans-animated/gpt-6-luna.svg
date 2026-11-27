@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-labelledby="title desc">
+  <title id="title">Pelican riding a bicycle</title>
+  <desc id="desc">A cheerful pelican pedals along on a blue bicycle as its wheels spin.</desc>
+
+  <style>
+    .wheel-spin {
+      transform-box: view-box;
+      animation: spin 2s linear infinite;
+    }
+    .bird-bob {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: bob 0.7s ease-in-out infinite alternate;
+    }
+    .pedal-spin {
+      transform-box: view-box;
+      animation: spin 1.2s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes bob {
+      to { transform: translateY(-4px) rotate(-1deg); }
+    }
+  </style>
+
+  <!-- Ground -->
+  <path d="M50 367H550" fill="none" stroke="#d8e5e8" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Bicycle wheels -->
+  <g fill="none" stroke="#243746" stroke-width="6">
+    <circle cx="170" cy="292" r="67"/>
+    <circle cx="420" cy="292" r="67"/>
+  </g>
+
+  <!-- Spokes rotate with the wheels -->
+  <g class="wheel-spin" fill="none" stroke="#7c9aa3" stroke-width="2">
+    <g transform="translate(170 292)">
+      <path d="M0-64V64M-64 0H64M-45-45L45 45M45-45L-45 45"/>
+      <circle r="8" fill="#243746" stroke="none"/>
+    </g>
+  </g>
+  <g class="wheel-spin" fill="none" stroke="#7c9aa3" stroke-width="2">
+    <g transform="translate(420 292)">
+      <path d="M0-64V64M-64 0H64M-45-45L45 45M45-45L-45 45"/>
+      <circle r="8" fill="#243746" stroke="none"/>
+    </g>
+  </g>
+
+  <!-- Bicycle frame -->
+  <g fill="none" stroke="#2585a6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M170 292L248 205L320 292L170 292"/>
+    <path d="M248 205L420 292"/>
+    <path d="M248 205L232 190"/>
+    <path d="M232 190H207"/>
+    <path d="M420 292L438 207"/>
+    <path d="M414 207H456"/>
+  </g>
+  <g fill="#243746">
+    <circle cx="248" cy="205" r="8"/>
+    <circle cx="320" cy="292" r="10"/>
+    <path d="M224 185h45v10h-45z" rx="5"/>
+    <path d="M432 201h34v8h-34z" rx="4"/>
+  </g>
+
+  <!-- Crank and pedals -->
+  <g class="pedal-spin">
+    <g transform="translate(320 292)" stroke="#e98745" stroke-width="6" stroke-linecap="round">
+      <path d="M0 0L25 20M0 0L-25-20"/>
+      <path d="M20 20h18M-38-20h18"/>
+      <circle r="7" fill="#e98745" stroke="none"/>
+    </g>
+  </g>
+
+  <!-- Pelican riding along -->
+  <g class="bird-bob">
+    <!-- Tail -->
+    <path d="M247 195Q215 183 202 199Q221 209 248 210" fill="#f4f0df" stroke="#263b45" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Body -->
+    <path d="M244 174Q261 147 307 151Q342 154 353 183Q361 206 336 220Q302 237 258 216Q235 205 244 174Z"
+          fill="#f7f4e8" stroke="#263b45" stroke-width="4"/>
+
+    <!-- Wing -->
+    <path d="M259 180Q284 158 320 174Q333 181 331 194Q307 211 271 204Q257 199 259 180Z"
+          fill="#dce7e4" stroke="#263b45" stroke-width="3"/>
+    <path d="M274 184Q296 176 315 187" fill="none" stroke="#a8bfbd" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Neck -->
+    <path d="M324 170Q330 143 345 126Q354 115 351 101"
+          fill="none" stroke="#f7f4e8" stroke-width="24" stroke-linecap="round"/>
+    <path d="M324 170Q330 143 345 126Q354 115 351 101"
+          fill="none" stroke="#263b45" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Head -->
+    <ellipse cx="354" cy="93" rx="27" ry="22" fill="#f7f4e8" stroke="#263b45" stroke-width="4"/>
+    <circle cx="362" cy="88" r="3.5" fill="#263b45"/>
+
+    <!-- Beak and pouch -->
+    <path d="M375 96L453 107Q458 108 455 113L379 118Z"
+          fill="#f2a34a" stroke="#263b45" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M381 117Q404 123 435 115Q427 140 401 137Q386 135 381 117Z"
+          fill="#e78255" stroke="#263b45" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- Legs reaching the pedals -->
+    <path d="M278 217Q290 237 310 257L320 292" fill="none" stroke="#e98745" stroke-width="7" stroke-linecap="round"/>
+    <path d="M326 216Q340 239 335 258L320 292" fill="none" stroke="#e98745" stroke-width="7" stroke-linecap="round"/>
+    <path d="M310 257L320 292M335 258L320 292" fill="none" stroke="#c86c37" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Little motion marks -->
+  <g fill="none" stroke="#e98745" stroke-width="4" stroke-linecap="round">
+    <path d="M91 208h24"/>
+    <path d="M78 225h18"/>
+    <path d="M490 223h22"/>
+  </g>
+</svg>

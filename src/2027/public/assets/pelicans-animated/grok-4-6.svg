@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#87ceeb"/>
+      <stop offset="100%" stop-color="#e8f6ff"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6b7280"/>
+      <stop offset="100%" stop-color="#4b5563"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#sky)"/>
+  <rect y="250" width="640" height="110" fill="#86c67c"/>
+  <rect y="268" width="640" height="50" fill="url(#road)"/>
+  <!-- dashed center line scrolling -->
+  <g>
+    <g>
+      <rect x="0" y="290" width="40" height="6" fill="#fde68a"/>
+      <rect x="80" y="290" width="40" height="6" fill="#fde68a"/>
+      <rect x="160" y="290" width="40" height="6" fill="#fde68a"/>
+      <rect x="240" y="290" width="40" height="6" fill="#fde68a"/>
+      <rect x="320" y="290" width="40" height="6" fill="#fde68a"/>
+      <rect x="400" y="290" width="40" height="6" fill="#fde68a"/>
+      <rect x="480" y="290" width="40" height="6" fill="#fde68a"/>
+      <rect x="560" y="290" width="40" height="6" fill="#fde68a"/>
+      <rect x="640" y="290" width="40" height="6" fill="#fde68a"/>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-80 0" dur="0.6s" repeatCount="indefinite"/>
+    </g>
+  </g>
+
+  <!-- clouds -->
+  <g fill="#fff" opacity="0.9">
+    <g>
+      <ellipse cx="80" cy="60" rx="40" ry="18"/>
+      <ellipse cx="110" cy="52" rx="28" ry="16"/>
+      <ellipse cx="50" cy="54" rx="22" ry="14"/>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="700 0" dur="28s" repeatCount="indefinite"/>
+    </g>
+    <g>
+      <ellipse cx="-180" cy="100" rx="50" ry="20"/>
+      <ellipse cx="-140" cy="90" rx="30" ry="16"/>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="900 0" dur="36s" repeatCount="indefinite"/>
+    </g>
+  </g>
+
+  <!-- rider + bike, bobbing slightly -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 -4; 0 0" dur="0.45s" repeatCount="indefinite"/>
+
+    <!-- bicycle frame -->
+    <g stroke="#1f2937" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M250 220 L310 220 L350 170 L290 170 Z"/>
+      <path d="M310 220 L350 170"/>
+      <path d="M290 170 L250 220"/>
+      <path d="M350 170 L390 220"/>
+      <path d="M250 220 L220 190"/>
+      <path d="M220 190 L250 175"/>
+      <path d="M250 175 L230 155"/>
+    </g>
+    <!-- handlebar -->
+    <path d="M215 150 h30" stroke="#1f2937" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="212" cy="150" r="5" fill="#111"/>
+    <!-- seat -->
+    <ellipse cx="392" cy="162" rx="18" ry="7" fill="#374151"/>
+    <!-- pedals crank -->
+    <g>
+      <g transform="translate(310,220)">
+        <line x1="0" y1="0" x2="22" y2="0" stroke="#111" stroke-width="4">
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="0.8s" repeatCount="indefinite"/>
+        </line>
+        <circle r="6" fill="#9ca3af" stroke="#111" stroke-width="2"/>
+      </g>
+    </g>
+
+    <!-- wheels -->
+    <g>
+      <g transform="translate(220,230)">
+        <circle r="42" fill="none" stroke="#111" stroke-width="6"/>
+        <circle r="6" fill="#111"/>
+        <g stroke="#6b7280" stroke-width="2">
+          <line x1="0" y1="-36" x2="0" y2="36"/>
+          <line x1="-36" y1="0" x2="36" y2="0"/>
+          <line x1="-25" y1="-25" x2="25" y2="25"/>
+          <line x1="25" y1="-25" x2="-25" y2="25"/>
+          <animateTransform attributeName="transform" type="rotate" from="0" to="-360" dur="0.8s" repeatCount="indefinite"/>
+        </g>
+      </g>
+      <g transform="translate(400,230)">
+        <circle r="42" fill="none" stroke="#111" stroke-width="6"/>
+        <circle r="6" fill="#111"/>
+        <g stroke="#6b7280" stroke-width="2">
+          <line x1="0" y1="-36" x2="0" y2="36"/>
+          <line x1="-36" y1="0" x2="36" y2="0"/>
+          <line x1="-25" y1="-25" x2="25" y2="25"/>
+          <line x1="25" y1="-25" x2="-25" y2="25"/>
+          <animateTransform attributeName="transform" type="rotate" from="0" to="-360" dur="0.8s" repeatCount="indefinite"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- pelican body -->
+    <ellipse cx="340" cy="145" rx="48" ry="32" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+    <!-- wing flap -->
+    <g>
+      <path d="M320 140 Q300 100 270 120 Q300 130 325 155 Z" fill="#e2e8f0" stroke="#94a3b8">
+        <animateTransform attributeName="transform" type="rotate" values="-8 320 145; 18 320 145; -8 320 145" dur="0.45s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    <!-- neck -->
+    <path d="M300 130 Q270 110 255 90" fill="none" stroke="#f8fafc" stroke-width="16" stroke-linecap="round"/>
+    <path d="M300 130 Q270 110 255 90" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+    <!-- head -->
+    <circle cx="248" cy="82" r="22" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+    <!-- eye -->
+    <circle cx="240" cy="76" r="4" fill="#111"/>
+    <circle cx="239" cy="75" r="1.3" fill="#fff"/>
+    <!-- beak -->
+    <path d="M230 86 L160 96 L230 108 Z" fill="#f59e0b" stroke="#d97706" stroke-width="1.5"/>
+    <path d="M230 100 L175 104 L230 108 Z" fill="#fbbf24"/>
+    <!-- pouch bounce -->
+    <ellipse cx="195" cy="112" rx="22" ry="10" fill="#f59e0b" opacity="0.85">
+      <animate attributeName="ry" values="8;14;8" dur="0.6s" repeatCount="indefinite"/>
+    </ellipse>
+    <!-- legs to pedals -->
+    <path d="M320 170 Q305 195 310 220" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+    <path d="M345 172 Q360 200 330 228" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round">
+      <animate attributeName="d" values="M345 172 Q360 200 330 228; M345 172 Q330 195 290 220; M345 172 Q360 200 330 228" dur="0.8s" repeatCount="indefinite"/>
+    </path>
+    <!-- tail -->
+    <path d="M385 140 L430 125 L420 150 L385 160 Z" fill="#e2e8f0" stroke="#94a3b8"/>
+  </g>
+
+  <text x="320" y="340" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#1f2937">Pelican on a bicycle</text>
+</svg>

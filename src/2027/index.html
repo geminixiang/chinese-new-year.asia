@@ -608,7 +608,7 @@
             <p class="kicker reveal">做這個網站的 AI</p>
             <h2 class="reveal" id="ai-title">這一年，<br>鵜鶘騎得更穩了</h2>
           </div>
-          <p class="section-lede reveal">這個網站每年都交給當年的 AI 來做。<br>想知道一年差多少，就請它們畫同一張圖：一隻騎腳踏車的鵜鶘。</p>
+          <p class="section-lede reveal">這個網站每年都交給當年的 AI 來做。<br>想知道一年差多少，就請它們畫同一張圖：一隻騎腳踏車的鵜鶘。再請牠騎起來。</p>
         </div>
 
         <div class="makers reveal">
@@ -646,10 +646,32 @@
           </article>
         </div>
 
+        <div class="prompts reveal">
+          <h3>考題只有一句話</h3>
+          <p>想自己考考手邊的 AI，直接複製貼上就可以。</p>
+          <ul>
+            <li>
+              <b>靜止的</b>
+              <code id="prompt-still">Generate an SVG of a pelican riding a bicycle</code>
+              <button class="btn btn-line" type="button" data-copy-prompt="prompt-still">複製</button>
+            </li>
+            <li>
+              <b>會動的</b>
+              <code id="prompt-animated">Generate an animated SVG of a pelican riding a bicycle</code>
+              <button class="btn btn-line" type="button" data-copy-prompt="prompt-animated">複製</button>
+            </li>
+          </ul>
+          <p class="prompt-status" id="prompt-status" role="status"></p>
+        </div>
+
         <div class="ai-gallery-head reveal">
           <div>
             <h3>全部的鵜鶘</h3>
             <p id="ai-summary">同一句話，每個模型畫一次。</p>
+          </div>
+          <div class="chips" id="ai-modes" role="group" aria-label="靜止或動畫" hidden>
+            <button type="button" data-mode="animated" aria-pressed="false">會動的</button>
+            <button type="button" data-mode="still" aria-pressed="true">靜止的</button>
           </div>
           <div class="chips" id="ai-filters" role="group" aria-label="依模型家族篩選">
             <button type="button" data-family="all" aria-pressed="true">全部</button>
@@ -668,7 +690,7 @@
           <ul id="ai-missing"></ul>
         </div>
 
-        <p class="source reveal">測驗方式：只給一句英文 <code>Generate an SVG of a pelican riding a bicycle</code>，不加任何說明，每個模型只畫一次、不重抽，所以運氣也算在裡面。圖是模型直接寫出的 SVG 原始碼，沒有修過。這個測驗出自 <a href="https://simonwillison.net/tags/pelican-riding-a-bicycle/" rel="noopener" target="_blank">Simon Willison ↗</a>。</p>
+        <p class="source reveal">測驗方式：只給上面那一句英文，會動的那一題多一個字 <code>animated</code>。不加任何說明，每個模型每題只畫一次、不重抽，所以運氣也算在裡面。圖和動畫都是模型直接寫出的 SVG 原始碼，沒有修過。這個測驗出自 <a href="https://simonwillison.net/tags/pelican-riding-a-bicycle/" rel="noopener" target="_blank">Simon Willison ↗</a>。</p>
       </div>
       <dialog class="ai-dialog" id="ai-dialog" aria-labelledby="ai-dialog-name">
         <img id="ai-dialog-image" alt="" width="800" height="600">

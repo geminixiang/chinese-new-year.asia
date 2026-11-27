@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 800 500"
+     role="img"
+     aria-labelledby="title desc">
+  <title id="title">A pelican riding a bicycle</title>
+  <desc id="desc">
+    A cheerful pelican pedals a blue bicycle along a road beneath drifting clouds.
+  </desc>
+
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfeafa"/>
+      <stop offset="1" stop-color="#eefaff"/>
+    </linearGradient>
+    <linearGradient id="pouch" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd574"/>
+      <stop offset="1" stop-color="#f4a745"/>
+    </linearGradient>
+    <g id="spokes" stroke="#d8f1f4" stroke-width="3">
+      <path d="M0-88V88M-88 0H88"/>
+      <path d="M-62-62 62 62M62-62-62 62"/>
+    </g>
+    <g id="wheel">
+      <circle r="96" fill="#263c48"/>
+      <circle r="83" fill="#78b9c4" stroke="#e7f6f6" stroke-width="4"/>
+      <use href="#spokes">
+        <animateTransform attributeName="transform" type="rotate"
+                          from="0" to="360" dur="1.3s"
+                          repeatCount="indefinite"/>
+      </use>
+      <circle r="10" fill="#ffd166" stroke="#263c48" stroke-width="3"/>
+    </g>
+  </defs>
+
+  <!-- Landscape -->
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <circle cx="686" cy="80" r="35" fill="#ffe79a"/>
+  <g fill="#fff" opacity=".85">
+    <g>
+      <path d="M80 110c0-17 14-29 30-26 9-23 44-25 56-3 19-4 34 8 34 25 0 10-8 17-19 17H97c-10 0-17-5-17-13z"/>
+      <animateTransform attributeName="transform" type="translate"
+                        values="-40 0;800 0" dur="35s"
+                        repeatCount="indefinite"/>
+    </g>
+    <g transform="translate(400 15) scale(.7)">
+      <path d="M80 110c0-17 14-29 30-26 9-23 44-25 56-3 19-4 34 8 34 25 0 10-8 17-19 17H97c-10 0-17-5-17-13z"/>
+    </g>
+  </g>
+  <path d="M0 365 Q150 325 300 360 T600 350 T800 355 V500 H0Z"
+        fill="#a8dba5"/>
+  <path d="M0 400 Q180 386 360 401 T800 394 V500 H0Z"
+        fill="#7cbf93"/>
+  <path d="M0 433 H800 V500 H0Z" fill="#667f87"/>
+  <path d="M0 466 H800" stroke="#e7e8c5" stroke-width="5"
+        stroke-dasharray="55 38" opacity=".8">
+    <animate attributeName="stroke-dashoffset" from="0" to="-93"
+             dur="1.3s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Bicycle wheels -->
+  <use href="#wheel" x="205" y="355"/>
+  <use href="#wheel" x="595" y="355"/>
+
+  <!-- Bicycle frame -->
+  <g fill="none" stroke="#167e9a" stroke-width="11"
+     stroke-linecap="round" stroke-linejoin="round">
+    <path d="M205 355 315 228 390 355Z"/>
+    <path d="M315 228 510 235 390 355"/>
+    <path d="M510 235 595 355"/>
+  </g>
+  <g fill="none" stroke="#263c48" stroke-width="8" stroke-linecap="round">
+    <path d="M304 226h42"/>
+    <path d="M510 235 495 198h-24"/>
+    <path d="M470 198q-10 0-10 10"/>
+  </g>
+  <path d="M287 221q20-9 52-3" fill="none" stroke="#263c48"
+        stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Crank and pedals -->
+  <g transform="translate(390 355)">
+    <g>
+      <path d="M-31 0H31" stroke="#344f5b" stroke-width="6"/>
+      <path d="M-39 0h16M23 0h16" stroke="#263c48"
+            stroke-width="7" stroke-linecap="round"/>
+      <animateTransform attributeName="transform" type="rotate"
+                        from="0" to="360" dur="1.3s"
+                        repeatCount="indefinite"/>
+    </g>
+    <circle r="8" fill="#ffd166" stroke="#263c48" stroke-width="3"/>
+  </g>
+
+  <!-- Pelican, gently bouncing -->
+  <g>
+    <animateTransform attributeName="transform" type="translate"
+                      values="0 0;0 -5;0 0" dur="1.3s"
+                      repeatCount="indefinite"/>
+
+    <!-- Tail and body -->
+    <path d="M293 207q-38-6-54-31 1 29 31 49z"
+          fill="#d7e4e2" stroke="#66818a" stroke-width="3"/>
+    <ellipse cx="335" cy="190" rx="78" ry="48"
+             fill="#f8f7e9" stroke="#66818a" stroke-width="3"/>
+    <path d="M280 181q31 9 54-6 28-16 54-5-5 40-51 48-36 6-57-37z"
+          fill="#dce8e4" stroke="#8aa2a5" stroke-width="2"/>
+    <path d="M313 194q19 12 43 3M306 202q17 10 36 8"
+          fill="none" stroke="#b1c5c3" stroke-width="2"
+          stroke-linecap="round"/>
+
+    <!-- Neck and head -->
+    <path d="M371 184q33-12 31-44l-4-35q-2-34 31-40
+             31-5 39 21 6 21-12 35l-5 27q-5 38-42 57z"
+          fill="#f8f7e9" stroke="#66818a" stroke-width="3"/>
+    <circle cx="445" cy="89" r="5" fill="#263c48"/>
+    <circle cx="446.5" cy="87.5" r="1.5" fill="#fff"/>
+
+    <!-- Characteristic long bill and pouch -->
+    <path d="M452 105q53 0 120 20-58 12-113 4-15-3-18-13z"
+          fill="url(#pouch)" stroke="#b87931" stroke-width="3"
+          stroke-linejoin="round"/>
+    <path d="M451 106q60-7 122 19-69 2-122-13z"
+          fill="#f7b64f" stroke="#b87931" stroke-width="3"
+          stroke-linejoin="round"/>
+    <circle cx="463" cy="106" r="2" fill="#965e2e"/>
+
+    <!-- Legs reach toward pedals -->
+    <g fill="none" stroke="#d58b38" stroke-width="7"
+       stroke-linecap="round" stroke-linejoin="round">
+      <path d="M325 225 347 272 380 322">
+        <animate attributeName="d"
+                 values="M325 225 347 272 380 322;
+                         M325 225 355 278 410 350;
+                         M325 225 347 272 380 322"
+                 dur="1.3s" repeatCount="indefinite"/>
+      </path>
+      <path d="M351 227 370 278 408 351">
+        <animate attributeName="d"
+                 values="M351 227 370 278 408 351;
+                         M351 227 340 277 379 323;
+                         M351 227 370 278 408 351"
+                 dur="1.3s" repeatCount="indefinite"/>
+      </path>
+    </g>
+  </g>
+</svg>

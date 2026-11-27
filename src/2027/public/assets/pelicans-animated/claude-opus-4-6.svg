@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" width="500" height="400">
+  <style>
+    @keyframes pedalRotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes wheelSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes bodyBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes legPedal1 {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes legPedal2 {
+      0% { transform: rotate(180deg); }
+      100% { transform: rotate(540deg); }
+    }
+    @keyframes beakOpen {
+      0%, 70%, 100% { transform: rotate(0deg); }
+      80%, 90% { transform: rotate(5deg); }
+    }
+    @keyframes pouchWobble {
+      0%, 70%, 100% { d: path("M 165,175 Q 170,200 160,210 Q 150,220 155,200 Z"); }
+      80%, 90% { d: path("M 165,175 Q 175,205 162,215 Q 148,225 153,200 Z"); }
+    }
+    @keyframes wingFlap {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-10deg); }
+      75% { transform: rotate(5deg); }
+    }
+    @keyframes sceneryMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-200px); }
+    }
+    @keyframes cloud1 {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-500px); }
+    }
+    @keyframes cloud2 {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-500px); }
+    }
+  </style>
+
+  <!-- Sky background -->
+  <rect width="500" height="400" fill="#87CEEB"/>
+
+  <!-- Sun -->
+  <circle cx="420" cy="60" r="35" fill="#FFD700" opacity="0.9">
+    <animate attributeName="r" values="35;38;35" dur="3s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Clouds -->
+  <g style="animation: cloud1 20s linear infinite;">
+    <ellipse cx="100" cy="60" rx="40" ry="20" fill="white" opacity="0.8"/>
+    <ellipse cx="130" cy="55" rx="35" ry="18" fill="white" opacity="0.8"/>
+    <ellipse cx="115" cy="50" rx="30" ry="15" fill="white" opacity="0.9"/>
+  </g>
+  <g style="animation: cloud2 25s linear infinite;">
+    <ellipse cx="350" cy="90" rx="35" ry="15" fill="white" opacity="0.7"/>
+    <ellipse cx="375" cy="85" rx="30" ry="13" fill="white" opacity="0.7"/>
+    <ellipse cx="360" cy="80" rx="25" ry="12" fill="white" opacity="0.8"/>
+  </g>
+
+  <!-- Ground -->
+  <rect x="0" y="340" width="500" height="60" fill="#90EE90"/>
+  <rect x="0" y="335" width="500" height="10" fill="#7CCD7C"/>
+
+  <!-- Road -->
+  <rect x="0" y="320" width="500" height="25" fill="#555"/>
+  <line x1="0" y1="332" x2="500" y2="332" stroke="#FFD700" stroke-width="2" stroke-dasharray="20,15">
+    <animate attributeName="stroke-dashoffset" from="0" to="-70" dur="1s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- === BICYCLE === -->
+  <g transform="translate(250, 270)">
+
+    <!-- Back Wheel -->
+    <g style="animation: wheelSpin 1s linear infinite; transform-origin: -50px 50px;">
+      <circle cx="-50" cy="50" r="35" fill="none" stroke="#333" stroke-width="3"/>
+      <!-- Spokes -->
+      <line x1="-50" y1="15" x2="-50" y2="85" stroke="#666" stroke-width="1"/>
+      <line x1="-85" y1="50" x2="-15" y2="50" stroke="#666" stroke-width="1"/>
+      <line x1="-75" y1="25" x2="-25" y2="75" stroke="#666" stroke-width="1"/>
+      <line x1="-25" y1="25" x2="-75" y2="75" stroke="#666" stroke-width="1"/>
+      <circle cx="-50" cy="50" r="5" fill="#666"/>
+    </g>
+    <!-- Back tire tread -->
+    <circle cx="-50" cy="50" r="35" fill="none" stroke="#222" stroke-width="4" opacity="0.3"/>
+
+    <!-- Front Wheel -->
+    <g style="animation: wheelSpin 1s linear infinite; transform-origin: 60px 50px;">
+      <circle cx="60" cy="50" r="35" fill="none" stroke="#333" stroke-width="3"/>
+      <!-- Spokes -->
+      <line x1="60" y1="15" x2="60" y2="85" stroke="#666" stroke-width="1"/>
+      <line x1="25" y1="50" x2="95" y2="50" stroke="#666" stroke-width="1"/>
+      <line x1="35" y1="25" x2="85" y2="75" stroke="#666" stroke-width="1"/>
+      <line x1="85" y1="25" x2="35" y2="75" stroke="#666" stroke-width="1"/>
+      <circle cx="60" cy="50" r="5" fill="#666"/>
+    </g>
+    <circle cx="60" cy="50" r="35" fill="none" stroke="#222" stroke-width="4" opacity="0.3"/>
+
+    <!-- Frame -->
+    <!-- Chain stay (bottom back) -->
+    <line x1="-50" y1="50" x2="5" y2="30" stroke="#C41E3A" stroke-width="4"/>
+    <!-- Seat tube -->
+    <line x1="-15" y1="-15" x2="5" y2="30" stroke="#C41E3A" stroke-width="4"/>
+    <!-- Top tube -->
+    <line x1="-15" y1="-15" x2="40" y2="-10" stroke="#C41E3A" stroke-width="4"/>
+    <!-- Down tube -->
+    <line x1="5" y1="30" x2="40" y2="-10" stroke="#C41E3A" stroke-width="4"/>
+    <!-- Seat stay (top back) -->
+    <line x1="-50" y1="50" x2="-15" y2="-15" stroke="#C41E3A" stroke-width="3"/>
+    <!-- Fork -->
+    <line x1="40" y1="-10" x2="60" y2="50" stroke="#C41E3A" stroke-width="4"/>
+
+    <!-- Seat post -->
+    <line x1="-18" y1="-20" x2="-22" y2="-35" stroke="#333" stroke-width="3"/>
+    <!-- Seat -->
+    <ellipse cx="-22" cy="-38" rx="15" ry="5" fill="#333"/>
+
+    <!-- Handlebar stem -->
+    <line x1="40" y1="-10" x2="45" y2="-30" stroke="#333" stroke-width="3"/>
+    <!-- Handlebars -->
+    <path d="M 35,-35 Q 45,-38 55,-30" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Pedal crank center -->
+    <circle cx="5" cy="30" r="4" fill="#333"/>
+
+    <!-- Pedal cranks and pedals (animated) -->
+    <g style="animation: pedalRotate 1s linear infinite; transform-origin: 5px 30px;">
+      <!-- Crank arm 1 -->
+      <line x1="5" y1="30" x2="5" y2="47" stroke="#333" stroke-width="3"/>
+      <rect x="-2" y="45" width="14" height="4" rx="2" fill="#555"/>
+      <!-- Crank arm 2 -->
+      <line x1="5" y1="30" x2="5" y2="13" stroke="#333" stroke-width="3"/>
+      <rect x="-2" y="11" width="14" height="4" rx="2" fill="#555"/>
+    </g>
+
+    <!-- Chain (simplified) -->
+    <ellipse cx="-22" cy="50" rx="30" ry="8" fill="none" stroke="#444" stroke-width="1.5" transform="rotate(-5, -22, 50)" opacity="0.5"/>
+
+  </g>
+
+  <!-- === PELICAN === -->
+  <g style="animation: bodyBob 0.5s ease-in-out infinite;" transform="translate(0,0)">
+
+    <!-- Pelican body sitting on seat -->
+    <g transform="translate(228, 215)">
+
+      <!-- Tail feathers -->
+      <path d="M -35,15 Q -55,5 -60,15 Q -50,10 -40,18 Z" fill="#E8E8E8" stroke="#CCC" stroke-width="1"/>
+      <path d="M -32,12 Q -52,0 -58,10 Q -48,5 -38,15 Z" fill="#F0F0F0" stroke="#CCC" stroke-width="1"/>
+
+      <!-- Body -->
+      <ellipse cx="0" cy="10" rx="35" ry="25" fill="#F5F5F5" stroke="#DDD" stroke-width="1"/>
+
+      <!-- Wing -->
+      <g style="animation: wingFlap 2s ease-in-out infinite; transform-origin: 5px 0px;">
+        <path d="M 5,0 Q 25,-15 15,10 Q 30,-5 20,15 Q 10,20 0,15 Z" fill="#E0E0E0" stroke="#CCC" stroke-width="1"/>
+        <path d="M 10,-5 Q 28,-12 18,8" fill="none" stroke="#CCC" stroke-width="0.5"/>
+      </g>
+
+      <!-- Legs going to pedals -->
+      <!-- Left leg -->
+      <g style="animation: legPedal1 1s linear infinite; transform-origin: 27px 85px;">
+        <line x1="27" y1="85" x2="27" y2="102" stroke="#F4A460" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <line x1="5" y1="30" x2="20" y2="60" stroke="#F4A460" stroke-width="5" stroke-linecap="round"/>
+      <line x1="20" y1="60" x2="27" y2="80" stroke="#F4A460" stroke-width="4" stroke-linecap="round"/>
+
+      <!-- Neck -->
+      <path d="M 15,-10 Q 25,-35 20,-55 Q 18,-65 15,-70" fill="none" stroke="#F5F5F5" stroke-width="14" stroke-linecap="round"/>
+      <path d="M 15,-10 Q 25,-35 20,-55 Q 18,-65 15,-70" fill="none" stroke="#E8E8E8" stroke-width="12" stroke-linecap="round"/>
+
+      <!-- Head -->
+      <ellipse cx="12" cy="-75" rx="14" ry="12" fill="#F5F5F5" stroke="#DDD" stroke-width="1"/>
+
+      <!-- Eye -->
+      <circle cx="17" cy="-78" r="3.5" fill="white" stroke="#333" stroke-width="1"/>
+      <circle cx="18" cy="-78.5" r="2" fill="#333"/>
+      <circle cx="18.5" cy="-79.5" r="0.7" fill="white"/>
+
+      <!-- Upper beak -->
+      <path d="M 24,-76 L 55,-73 L 24,-70 Z" fill="#F4A460" stroke="#E8933A" stroke-width="1"/>
+      <!-- Beak hook tip -->
+      <path d="M 53,-73 Q 57,-71 54,-70" fill="#E8933A" stroke="#D4822E" stroke-width="0.5"/>
+
+      <!-- Lower beak with pouch (animated) -->
+      <g style="animation: beakOpen 3s ease-in-out infinite; transform-origin: 24px -70px;">
+        <path d="M 24,-70 L 50,-69 L 24,-66 Z" fill="#E8933A" stroke="#D4822E" stroke-width="1"/>
+        <!-- Throat pouch -->
+        <path d="M 24,-68 Q 38,-58 48,-68" fill="#F4A460" stroke="#E8933A" stroke-width="1" opacity="0.8">
+          <animate attributeName="d" 
+            values="M 24,-68 Q 38,-58 48,-68;M 24,-68 Q 38,-55 48,-68;M 24,-68 Q 38,-58 48,-68" 
+            dur="3s" repeatCount="indefinite"/>
+        </path>
+      </g>
+
+      <!-- Head tuft/crest -->
+      <path d="M 5,-82 Q 0,-95 5,-92 Q 3,-90 8,-85" fill="#F0F0F0" stroke="#DDD" stroke-width="1"/>
+      <path d="M 8,-84 Q 5,-97 10,-93 Q 7,-91 12,-86" fill="#E8E8E8" stroke="#DDD" stroke-width="1"/>
+
+      <!-- Feet (orange, on pedals area) -->
+      <g style="animation: pedalRotate 1s linear infinite; transform-origin: 27px 85px;">
+        <!-- Webbed foot -->
+        <path d="M 22,100 L 17,108 L 22,106 L 27,110 L 32,106 L 37,108 L 32,100 Z" fill="#F4A460" stroke="#E8933A" stroke-width="1"/>
+      </g>
+
+      <!-- Pelican holding handlebars -->
+      <!-- Right wing tip reaching to handlebar -->
+      <path d="M 25,0 Q 55,-20 67,-5" fill="none" stroke="#E0E0E0" stroke-width="5" stroke-linecap="round"/>
+      <path d="M 25,0 Q 55,-20 67,-5" fill="none" stroke="#DDD" stroke-width="3" stroke-linecap="round"/>
+
+    </g>
+  </g>
+
+  <!-- Small ground details -->
+  <g>
+    <circle cx="50" cy="345" r="2" fill="#6BBF6B">
+      <animate attributeName="cx" from="50" to="-20" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="150" cy="348" r="1.5" fill="#5DAF5D">
+      <animate attributeName="cx" from="150" to="80" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="300" cy="343" r="2" fill="#6BBF6B">
+      <animate attributeName="cx" from="300" to="230" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="420" cy="347" r="1.5" fill="#5DAF5D">
+      <animate attributeName="cx" from="420" to="350" dur="3s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Dust particles behind bicycle -->
+  <g opacity="0.4">
+    <circle r="3" fill="#C4B090">
+      <animate attributeName="cx" values="180;140;100" dur="1.5s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="335;330;325" dur="1.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.4;0.2;0" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="2" fill="#C4B090">
+      <animate attributeName="cx" values="175;130;85" dur="1.8s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="338;332;328" dur="1.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.3;0.15;0" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="2.5" fill="#C4B090">
+      <animate attributeName="cx" values="185;145;105" dur="1.3s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="333;328;320" dur="1.3s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.35;0.1;0" dur="1.3s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+</svg>

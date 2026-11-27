@@ -1,4 +1,7 @@
-export const PELICAN_PROMPT = "Generate an SVG of a pelican riding a bicycle";
+export const PELICAN_PROMPTS = {
+  "still": "Generate an SVG of a pelican riding a bicycle",
+  "animated": "Generate an animated SVG of a pelican riding a bicycle"
+};
 export const PELICAN_DATE = "2026-11-27";
 export const PELICANS = [
   {
@@ -17,7 +20,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 25,
     "tokens": 2210,
-    "bytes": 3740
+    "bytes": 3740,
+    "animated": {
+      "status": "ok",
+      "seconds": 35,
+      "tokens": 3390,
+      "bytes": 6311,
+      "moves": true
+    }
   },
   {
     "key": "claude-fable-5-1",
@@ -25,7 +35,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 21,
     "tokens": 1882,
-    "bytes": 3338
+    "bytes": 3338,
+    "animated": {
+      "status": "ok",
+      "seconds": 32,
+      "tokens": 2908,
+      "bytes": 5150,
+      "moves": true
+    }
   },
   {
     "key": "claude-fable-5-2",
@@ -33,7 +50,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 45,
     "tokens": 4333,
-    "bytes": 5147
+    "bytes": 5147,
+    "animated": {
+      "status": "ok",
+      "seconds": 93,
+      "tokens": 9654,
+      "bytes": 8557,
+      "moves": true
+    }
   },
   {
     "key": "claude-haiku-4-5",
@@ -41,7 +65,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 7,
     "tokens": 1301,
-    "bytes": 2729
+    "bytes": 2729,
+    "animated": {
+      "status": "ok",
+      "seconds": 12,
+      "tokens": 1910,
+      "bytes": 4392,
+      "moves": true
+    }
   },
   {
     "key": "claude-haiku-5-5",
@@ -49,7 +80,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 11,
     "tokens": 2502,
-    "bytes": 3084
+    "bytes": 3084,
+    "animated": {
+      "status": "ok",
+      "seconds": 32,
+      "tokens": 7086,
+      "bytes": 4718,
+      "moves": true
+    }
   },
   {
     "key": "claude-opus-4",
@@ -67,7 +105,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 20,
     "tokens": 1712,
-    "bytes": 3647
+    "bytes": 3647,
+    "animated": {
+      "status": "ok",
+      "seconds": 36,
+      "tokens": 3629,
+      "bytes": 8700,
+      "moves": true
+    }
   },
   {
     "key": "claude-opus-4-6",
@@ -75,7 +120,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 41,
     "tokens": 2892,
-    "bytes": 6288
+    "bytes": 6288,
+    "animated": {
+      "status": "ok",
+      "seconds": 66,
+      "tokens": 4778,
+      "bytes": 11475,
+      "moves": true
+    }
   },
   {
     "key": "claude-opus-4-7",
@@ -83,7 +135,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 24,
     "tokens": 2227,
-    "bytes": 3799
+    "bytes": 3799,
+    "animated": {
+      "status": "ok",
+      "seconds": 31,
+      "tokens": 3046,
+      "bytes": 5715,
+      "moves": true
+    }
   },
   {
     "key": "claude-opus-4-8",
@@ -91,7 +150,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 20,
     "tokens": 1860,
-    "bytes": 2866
+    "bytes": 2866,
+    "animated": {
+      "status": "ok",
+      "seconds": 25,
+      "tokens": 2411,
+      "bytes": 4281,
+      "moves": true
+    }
   },
   {
     "key": "claude-opus-5",
@@ -99,7 +165,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 81,
     "tokens": 6770,
-    "bytes": 8078
+    "bytes": 8078,
+    "animated": {
+      "status": "ok",
+      "seconds": 297,
+      "tokens": 21577,
+      "bytes": 12298,
+      "moves": true
+    }
   },
   {
     "key": "claude-opus-5-5",
@@ -107,7 +180,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 25,
     "tokens": 2781,
-    "bytes": 3920
+    "bytes": 3920,
+    "animated": {
+      "status": "ok",
+      "seconds": 74,
+      "tokens": 8526,
+      "bytes": 9440,
+      "moves": true
+    }
   },
   {
     "key": "claude-sonnet-4",
@@ -120,7 +200,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 27,
     "tokens": 2103,
-    "bytes": 4812
+    "bytes": 4812,
+    "animated": {
+      "status": "ok",
+      "seconds": 30,
+      "tokens": 2678,
+      "bytes": 6642,
+      "moves": true
+    }
   },
   {
     "key": "claude-sonnet-4-6",
@@ -128,7 +215,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 23,
     "tokens": 2016,
-    "bytes": 4605
+    "bytes": 4605,
+    "animated": {
+      "status": "ok",
+      "seconds": 33,
+      "tokens": 3134,
+      "bytes": 7643,
+      "moves": true
+    }
   },
   {
     "key": "claude-sonnet-5",
@@ -136,7 +230,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 22,
     "tokens": 2330,
-    "bytes": 3298
+    "bytes": 3298,
+    "animated": {
+      "status": "ok",
+      "seconds": 67,
+      "tokens": 6298,
+      "bytes": 6146,
+      "moves": true
+    }
   },
   {
     "key": "claude-sonnet-5-5",
@@ -144,7 +245,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 20,
     "tokens": 2831,
-    "bytes": 3436
+    "bytes": 3436,
+    "animated": {
+      "status": "ok",
+      "seconds": 50,
+      "tokens": 7472,
+      "bytes": 7084,
+      "moves": true
+    }
   },
   {
     "key": "codex-auto-review",
@@ -152,22 +260,38 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 38,
     "tokens": 2050,
-    "bytes": 5293
+    "bytes": 5293,
+    "animated": {
+      "status": "ok",
+      "seconds": 48,
+      "tokens": 2600,
+      "bytes": 6291,
+      "moves": true
+    }
   },
   {
     "key": "deepseek-v4-1-flash-1017",
     "family": "其他",
-    "status": "gone"
+    "status": "gone",
+    "animated": {
+      "status": "gone"
+    }
   },
   {
     "key": "deepseek-v4-flash",
     "family": "其他",
-    "status": "gone"
+    "status": "gone",
+    "animated": {
+      "status": "gone"
+    }
   },
   {
     "key": "deepseek-v4-pro",
     "family": "其他",
-    "status": "gone"
+    "status": "gone",
+    "animated": {
+      "status": "gone"
+    }
   },
   {
     "key": "gemini-3-1-flash-lite",
@@ -175,12 +299,22 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 12,
     "tokens": 5401,
-    "bytes": 11587
+    "bytes": 11587,
+    "animated": {
+      "status": "ok",
+      "seconds": 10,
+      "tokens": 4410,
+      "bytes": 10129,
+      "moves": true
+    }
   },
   {
     "key": "gemini-3-5-flash",
     "family": "Gemini",
-    "status": "gone"
+    "status": "gone",
+    "animated": {
+      "status": "gone"
+    }
   },
   {
     "key": "gemini-3-5-flash-lite",
@@ -188,17 +322,30 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 14,
     "tokens": 6333,
-    "bytes": 12903
+    "bytes": 12903,
+    "animated": {
+      "status": "ok",
+      "seconds": 14,
+      "tokens": 5884,
+      "bytes": 13667,
+      "moves": true
+    }
   },
   {
     "key": "gemini-3-6-flash",
     "family": "Gemini",
-    "status": "gone"
+    "status": "gone",
+    "animated": {
+      "status": "gone"
+    }
   },
   {
     "key": "gemini-3-7-flash",
     "family": "Gemini",
-    "status": "gone"
+    "status": "gone",
+    "animated": {
+      "status": "gone"
+    }
   },
   {
     "key": "gemini-3-8-flash",
@@ -206,7 +353,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 114,
     "tokens": 14562,
-    "bytes": 24593
+    "bytes": 24593,
+    "animated": {
+      "status": "ok",
+      "seconds": 104,
+      "tokens": 12990,
+      "bytes": 21412,
+      "moves": true
+    }
   },
   {
     "key": "gemini-3-flash",
@@ -214,7 +368,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 15,
     "tokens": 6229,
-    "bytes": 13271
+    "bytes": 13271,
+    "animated": {
+      "status": "ok",
+      "seconds": 12,
+      "tokens": 4930,
+      "bytes": 10887,
+      "moves": true
+    }
   },
   {
     "key": "gemini-4-argon",
@@ -222,7 +383,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 98,
     "tokens": 8880,
-    "bytes": 18046
+    "bytes": 18046,
+    "animated": {
+      "status": "ok",
+      "seconds": 76,
+      "tokens": 9382,
+      "bytes": 20290,
+      "moves": true
+    }
   },
   {
     "key": "gemini-4-carbon",
@@ -230,7 +398,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 138,
     "tokens": 9912,
-    "bytes": 18022
+    "bytes": 18022,
+    "animated": {
+      "status": "ok",
+      "seconds": 214,
+      "tokens": 15903,
+      "bytes": 21088,
+      "moves": true
+    }
   },
   {
     "key": "gemini-4-hydrogen",
@@ -238,7 +413,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 30,
     "tokens": 6361,
-    "bytes": 10739
+    "bytes": 10739,
+    "animated": {
+      "status": "ok",
+      "seconds": 51,
+      "tokens": 10557,
+      "bytes": 18554,
+      "moves": true
+    }
   },
   {
     "key": "gemini-4-neon",
@@ -246,37 +428,62 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 111,
     "tokens": 13064,
-    "bytes": 20858
+    "bytes": 20858,
+    "animated": {
+      "status": "ok",
+      "seconds": 170,
+      "tokens": 20764,
+      "bytes": 28019,
+      "moves": true
+    }
   },
   {
     "key": "glm-5-2",
     "family": "其他",
-    "status": "gone"
+    "status": "gone",
+    "animated": {
+      "status": "gone"
+    }
   },
   {
     "key": "glm-5-3",
     "family": "其他",
-    "status": "gone"
+    "status": "gone",
+    "animated": {
+      "status": "gone"
+    }
   },
   {
     "key": "glm-5-3-flash",
     "family": "其他",
-    "status": "gone"
+    "status": "gone",
+    "animated": {
+      "status": "gone"
+    }
   },
   {
     "key": "gpt-5-4",
     "family": "GPT",
-    "status": "gone"
+    "status": "gone",
+    "animated": {
+      "status": "gone"
+    }
   },
   {
     "key": "gpt-5-4-mini",
     "family": "GPT",
-    "status": "gone"
+    "status": "gone",
+    "animated": {
+      "status": "gone"
+    }
   },
   {
     "key": "gpt-5-5",
     "family": "GPT",
-    "status": "gone"
+    "status": "gone",
+    "animated": {
+      "status": "gone"
+    }
   },
   {
     "key": "gpt-5-6-luna",
@@ -284,7 +491,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 43,
     "tokens": 2275,
-    "bytes": 5902
+    "bytes": 5902,
+    "animated": {
+      "status": "ok",
+      "seconds": 54,
+      "tokens": 2824,
+      "bytes": 7346,
+      "moves": true
+    }
   },
   {
     "key": "gpt-5-6-sol",
@@ -292,7 +506,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 61,
     "tokens": 3339,
-    "bytes": 7919
+    "bytes": 7919,
+    "animated": {
+      "status": "ok",
+      "seconds": 94,
+      "tokens": 5149,
+      "bytes": 12600,
+      "moves": true
+    }
   },
   {
     "key": "gpt-5-6-terra",
@@ -300,7 +521,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 73,
     "tokens": 2902,
-    "bytes": 6667
+    "bytes": 6667,
+    "animated": {
+      "status": "ok",
+      "seconds": 90,
+      "tokens": 3656,
+      "bytes": 9828,
+      "moves": true
+    }
   },
   {
     "key": "gpt-6-1-sol",
@@ -308,7 +536,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 59,
     "tokens": 2596,
-    "bytes": 6183
+    "bytes": 6183,
+    "animated": {
+      "status": "ok",
+      "seconds": 73,
+      "tokens": 3546,
+      "bytes": 9308,
+      "moves": true
+    }
   },
   {
     "key": "gpt-6-1-terra",
@@ -316,7 +551,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 34,
     "tokens": 1558,
-    "bytes": 4047
+    "bytes": 4047,
+    "animated": {
+      "status": "ok",
+      "seconds": 38,
+      "tokens": 2060,
+      "bytes": 5625,
+      "moves": true
+    }
   },
   {
     "key": "gpt-6-2-astra",
@@ -324,7 +566,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 52,
     "tokens": 1584,
-    "bytes": 3521
+    "bytes": 3521,
+    "animated": {
+      "status": "ok",
+      "seconds": 55,
+      "tokens": 2214,
+      "bytes": 5547,
+      "moves": true
+    }
   },
   {
     "key": "gpt-6-2-sol",
@@ -332,7 +581,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 33,
     "tokens": 1398,
-    "bytes": 3560
+    "bytes": 3560,
+    "animated": {
+      "status": "ok",
+      "seconds": 42,
+      "tokens": 1893,
+      "bytes": 4987,
+      "moves": true
+    }
   },
   {
     "key": "gpt-6-astra",
@@ -340,7 +596,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 64,
     "tokens": 2309,
-    "bytes": 5978
+    "bytes": 5978,
+    "animated": {
+      "status": "ok",
+      "seconds": 78,
+      "tokens": 3001,
+      "bytes": 8129,
+      "moves": true
+    }
   },
   {
     "key": "gpt-6-chat",
@@ -353,7 +616,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 29,
     "tokens": 1525,
-    "bytes": 3752
+    "bytes": 3752,
+    "animated": {
+      "status": "ok",
+      "seconds": 34,
+      "tokens": 1803,
+      "bytes": 4440,
+      "moves": true
+    }
   },
   {
     "key": "gpt-6-sol",
@@ -361,7 +631,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 41,
     "tokens": 2176,
-    "bytes": 4986
+    "bytes": 4986,
+    "animated": {
+      "status": "ok",
+      "seconds": 37,
+      "tokens": 2002,
+      "bytes": 4206,
+      "moves": true
+    }
   },
   {
     "key": "gpt-oss-120b",
@@ -369,7 +646,15 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 8,
     "tokens": 1345,
-    "bytes": 2541
+    "bytes": 2541,
+    "broken": true,
+    "animated": {
+      "status": "ok",
+      "seconds": 10,
+      "tokens": 1789,
+      "bytes": 4352,
+      "moves": true
+    }
   },
   {
     "key": "grok-3-mini",
@@ -392,7 +677,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 12,
     "tokens": 1066,
-    "bytes": 2550
+    "bytes": 2550,
+    "animated": {
+      "status": "ok",
+      "seconds": 21,
+      "tokens": 1900,
+      "bytes": 4263,
+      "moves": true
+    }
   },
   {
     "key": "grok-4-6",
@@ -400,7 +692,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 20,
     "tokens": 1568,
-    "bytes": 3648
+    "bytes": 3648,
+    "animated": {
+      "status": "ok",
+      "seconds": 26,
+      "tokens": 2441,
+      "bytes": 6262,
+      "moves": true
+    }
   },
   {
     "key": "grok-4-7",
@@ -408,7 +707,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 11,
     "tokens": 1010,
-    "bytes": 2290
+    "bytes": 2290,
+    "animated": {
+      "status": "ok",
+      "seconds": 26,
+      "tokens": 1788,
+      "bytes": 4472,
+      "moves": true
+    }
   },
   {
     "key": "grok-4-7-build-fast",
@@ -416,7 +722,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 15,
     "tokens": 1438,
-    "bytes": 3294
+    "bytes": 3294,
+    "animated": {
+      "status": "ok",
+      "seconds": 25,
+      "tokens": 2203,
+      "bytes": 5388,
+      "moves": true
+    }
   },
   {
     "key": "grok-4-20-0309-non-reasoning",
@@ -444,7 +757,14 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 40,
     "tokens": 851,
-    "bytes": 2007
+    "bytes": 2007,
+    "animated": {
+      "status": "ok",
+      "seconds": 28,
+      "tokens": 1603,
+      "bytes": 4002,
+      "moves": true
+    }
   },
   {
     "key": "inkling-2-mini",
@@ -452,47 +772,78 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 49,
     "tokens": 1594,
-    "bytes": 2693
+    "bytes": 2693,
+    "animated": {
+      "status": "ok",
+      "seconds": 30,
+      "tokens": 1731,
+      "bytes": 2752,
+      "moves": true
+    }
   },
   {
     "key": "kimi-k2-6",
     "family": "其他",
-    "status": "gone"
+    "status": "gone",
+    "animated": {
+      "status": "gone"
+    }
   },
   {
     "key": "kimi-k2-7",
     "family": "其他",
-    "status": "gone"
+    "status": "gone",
+    "animated": {
+      "status": "gone"
+    }
   },
   {
     "key": "kimi-k3",
     "family": "其他",
-    "status": "gone"
+    "status": "gone",
+    "animated": {
+      "status": "gone"
+    }
   },
   {
     "key": "kimi-k3-1-pro",
     "family": "其他",
-    "status": "gone"
+    "status": "gone",
+    "animated": {
+      "status": "gone"
+    }
   },
   {
     "key": "muse-wonder-1-0",
     "family": "其他",
-    "status": "gone"
+    "status": "gone",
+    "animated": {
+      "status": "gone"
+    }
   },
   {
     "key": "nemotron-3-5-lightning",
     "family": "其他",
-    "status": "gone"
+    "status": "gone",
+    "animated": {
+      "status": "gone"
+    }
   },
   {
     "key": "nemotron-3-5-super",
     "family": "其他",
-    "status": "gone"
+    "status": "gone",
+    "animated": {
+      "status": "gone"
+    }
   },
   {
     "key": "nemotron-3-ultra",
     "family": "其他",
-    "status": "gone"
+    "status": "gone",
+    "animated": {
+      "status": "gone"
+    }
   },
   {
     "key": "qwen3-8-pi",
@@ -500,12 +851,22 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 120,
     "tokens": 3755,
-    "bytes": 7914
+    "bytes": 7914,
+    "animated": {
+      "status": "ok",
+      "seconds": 102,
+      "tokens": 4412,
+      "bytes": 9352,
+      "moves": true
+    }
   },
   {
     "key": "swe-1-6",
     "family": "其他",
-    "status": "error"
+    "status": "error",
+    "animated": {
+      "status": "error"
+    }
   },
   {
     "key": "swe-1-6-slow",
@@ -513,41 +874,69 @@ export const PELICANS = [
     "status": "ok",
     "seconds": 10,
     "tokens": 2027,
-    "bytes": 1019
+    "bytes": 1019,
+    "animated": {
+      "status": "ok",
+      "seconds": 11,
+      "tokens": 3455,
+      "bytes": 3913,
+      "moves": true
+    }
   },
   {
     "key": "swe-1-7",
     "family": "其他",
-    "status": "error"
+    "status": "error",
+    "animated": {
+      "status": "error"
+    }
   },
   {
     "key": "swe-2",
     "family": "其他",
-    "status": "gone"
+    "status": "gone",
+    "animated": {
+      "status": "gone"
+    }
   },
   {
     "key": "swe-2-1",
     "family": "其他",
-    "status": "gone"
+    "status": "gone",
+    "animated": {
+      "status": "gone"
+    }
   },
   {
     "key": "swe-2-1-lightning",
     "family": "其他",
-    "status": "gone"
+    "status": "gone",
+    "animated": {
+      "status": "gone"
+    }
   },
   {
     "key": "swe-2-flash",
     "family": "其他",
-    "status": "gone"
+    "status": "gone",
+    "animated": {
+      "status": "gone"
+    }
   },
   {
     "key": "swe-2-flash-lightning",
     "family": "其他",
-    "status": "gone"
+    "status": "gone",
+    "animated": {
+      "status": "gone"
+    }
   },
   {
     "key": "swe-2-lightning",
     "family": "其他",
-    "status": "gone"
+    "status": "gone",
+    "animated": {
+      "status": "gone"
+    }
   }
 ];

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <!-- Sky Background -->
+  <rect width="100%" height="100%" fill="#e0f7fa" />
+  
+  <!-- Ground -->
+  <rect x="0" y="260" width="400" height="40" fill="#81c784" />
+
+  <!-- Bicycle Group -->
+  <g id="bicycle">
+    <!-- Back Wheel -->
+    <g transform="translate(100, 220)">
+      <circle r="35" fill="none" stroke="#37474f" stroke-width="4" />
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="0.8s" repeatCount="indefinite" />
+        <line x1="-35" y1="0" x2="35" y2="0" stroke="#78909c" stroke-width="2" />
+        <line x1="0" y1="-35" x2="0" y2="35" stroke="#78909c" stroke-width="2" />
+        <line x1="-25" y1="-25" x2="25" y2="25" stroke="#78909c" stroke-width="2" />
+        <line x1="-25" y1="25" x2="25" y2="-25" stroke="#78909c" stroke-width="2" />
+      </g>
+    </g>
+
+    <!-- Front Wheel -->
+    <g transform="translate(260, 220)">
+      <circle r="35" fill="none" stroke="#37474f" stroke-width="4" />
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="0.8s" repeatCount="indefinite" />
+        <line x1="-35" y1="0" x2="35" y2="0" stroke="#78909c" stroke-width="2" />
+        <line x1="0" y1="-35" x2="0" y2="35" stroke="#78909c" stroke-width="2" />
+        <line x1="-25" y1="-25" x2="25" y2="25" stroke="#78909c" stroke-width="2" />
+        <line x1="-25" y1="25" x2="25" y2="-25" stroke="#78909c" stroke-width="2" />
+      </g>
+    </g>
+
+    <!-- Frame -->
+    <polyline points="100,220 180,220 140,170 180,220 260,220" fill="none" stroke="#d32f2f" stroke-width="5" stroke-linejoin="round" />
+    <line x1="140" y1="170" x2="130" y2="150" stroke="#d32f2f" stroke-width="5" /> <!-- Seat post -->
+    <line x1="230" y1="200" x2="220" y2="150" stroke="#d32f2f" stroke-width="5" /> <!-- Handlebar post -->
+    
+    <!-- Seat -->
+    <rect x="120" y="145" width="25" height="8" rx="3" fill="#333" />
+    
+    <!-- Handlebars -->
+    <line x1="210" y1="150" x2="230" y2="150" stroke="#333" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  <!-- Pedals & Legs -->
+  <g transform="translate(180, 220)">
+    <circle r="8" fill="#333" /> <!-- Pedal hub -->
+    <g>
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="0.8s" repeatCount="indefinite" />
+        <!-- Crank arms and pedals -->
+        <line x1="0" y1="0" x2="0" y2="-15" stroke="#333" stroke-width="4" />
+        <line x1="0" y1="0" x2="0" y2="15" stroke="#333" stroke-width="4" />
+        <rect x="-8" y="-18" width="16" height="4" fill="#555" />
+        <rect x="-8" y="14" width="16" height="4" fill="#555" />
+        
+        <!-- Simple Legs (Orange) -->
+        <line x1="0" y1="-18" x2="-5" y2="-50" stroke="#ff9800" stroke-width="4" />
+        <line x1="0" y1="14" x2="5" y2="-50" stroke="#ff9800" stroke-width="4" />
+    </g>
+  </g>
+
+  <!-- Pelican Group -->
+  <g transform="translate(132, 140)">
+    <!-- Bobbing animation -->
+    <animateTransform attributeName="transform" type="translate" values="132,140; 132,145; 132,140" dur="0.4s" repeatCount="indefinite" />
+    
+    <!-- Body -->
+    <ellipse cx="0" cy="0" rx="25" ry="20" fill="#f5f5f5" stroke="#cfd8dc" stroke-width="2" />
+    
+    <!-- Neck -->
+    <path d="M 15,-5 Q 25,-25 35,-35" fill="none" stroke="#f5f5f5" stroke-width="10" stroke-linecap="round" />
+    
+    <!-- Head -->
+    <circle cx="38" cy="-38" r="11" fill="#f5f5f5" />
+    
+    <!-- Beak -->
+    <path d="M 45,-38 L 75,-35 L 45,-32 Z" fill="#ff9800" />
+    <!-- Pouch -->
+    <path d="M 45,-35 Q 60,-25 50,-35" fill="#ffb74d" stroke="#f57c00" stroke-width="1" />
+    
+    <!-- Eye -->
+    <circle cx="42" cy="-40" r="1.5" fill="#000" />
+    
+    <!-- Wing -->
+    <path d="M -5,-5 Q 5,10 15,0" fill="none" stroke="#cfd8dc" stroke-width="2" />
+  </g>
+</svg>

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-labelledby="title desc">
+  <title id="title">Pelican riding a bicycle</title>
+  <desc id="desc">A pelican bobs along on a bicycle with spinning wheels and a fluttering wing.</desc>
+
+  <rect width="600" height="400" fill="#dff5ff"/>
+  <circle cx="510" cy="65" r="28" fill="#ffe49a"/>
+
+  <!-- Moving road markings -->
+  <path d="M-80 350h38m38 0h38m38 0h38m38 0h38m38 0h38m38 0h38m38 0h38m38 0h38m38 0h38m38 0h38"
+        fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round">
+    <animateTransform attributeName="transform" type="translate"
+                      values="0 0;-76 0" dur="1s" repeatCount="indefinite"/>
+  </path>
+  <path d="M0 335H600" stroke="#82b3a0" stroke-width="5"/>
+
+  <!-- Wheels -->
+  <g fill="#fff" stroke="#344654" stroke-width="7">
+    <circle cx="175" cy="305" r="53"/>
+    <circle cx="420" cy="305" r="53"/>
+  </g>
+  <g stroke="#8da4ac" stroke-width="2">
+    <g>
+      <path d="M175 253v104m-52-52h104m-89-37 74 74m0-74-74 74"/>
+      <animateTransform attributeName="transform" type="rotate"
+                        from="0 175 305" to="360 175 305"
+                        dur="1.2s" repeatCount="indefinite"/>
+    </g>
+    <g>
+      <path d="M420 253v104m-52-52h104m-89-37 74 74m0-74-74 74"/>
+      <animateTransform attributeName="transform" type="rotate"
+                        from="0 420 305" to="360 420 305"
+                        dur="1.2s" repeatCount="indefinite"/>
+    </g>
+  </g>
+
+  <!-- Bicycle frame and handlebars -->
+  <g fill="none" stroke="#e35d55" stroke-width="9"
+     stroke-linecap="round" stroke-linejoin="round">
+    <path d="M175 305 245 218 285 305 175 305
+             M245 218h107l-67 87m67-87 68 87"/>
+    <path d="m351 219 14-28 22-4"/>
+  </g>
+  <path d="M226 214h43" stroke="#344654" stroke-width="11"
+        stroke-linecap="round"/>
+  <path d="M378 186h24" stroke="#344654" stroke-width="8"
+        stroke-linecap="round"/>
+
+  <!-- Turning pedals -->
+  <g stroke="#344654" stroke-width="6" stroke-linecap="round">
+    <g>
+      <path d="M285 305 306 316m-42-22 21 11"/>
+      <path d="M295 318h23m-65-26h23" stroke-width="8"/>
+      <animateTransform attributeName="transform" type="rotate"
+                        from="0 285 305" to="360 285 305"
+                        dur="1.2s" repeatCount="indefinite"/>
+    </g>
+  </g>
+  <circle cx="285" cy="305" r="8" fill="#344654"/>
+
+  <!-- Pelican -->
+  <g>
+    <animateTransform attributeName="transform" type="translate"
+                      values="0 0;0 -4;0 0" dur=".6s"
+                      repeatCount="indefinite"/>
+
+    <!-- Tail and legs -->
+    <path d="m204 167-42 5 35 18" fill="#f7f3e7" stroke="#738893"
+          stroke-width="3" stroke-linejoin="round"/>
+    <path d="M251 187q-4 30 17 47l16 37m-4-80q5 32 19 47l-4 35"
+          fill="none" stroke="#dfad66" stroke-width="11"
+          stroke-linecap="round"/>
+    <path d="m283 271 19 2m-7 0 19 2" stroke="#dfad66"
+          stroke-width="8" stroke-linecap="round"/>
+
+    <!-- Body and curving neck -->
+    <ellipse cx="249" cy="164" rx="65" ry="45"
+             fill="#fff9ea" stroke="#738893" stroke-width="3"/>
+    <path d="M289 159q43-10 29-56-9-32 18-38
+             23-5 30 19-30-2-24 25 9 51-39 77Z"
+          fill="#fff9ea" stroke="#738893" stroke-width="3"/>
+
+    <!-- Fluttering wing -->
+    <g>
+      <path d="M206 148q26-26 72 0l-27 31q-23 9-45-31Z"
+            fill="#e9e4d5" stroke="#738893" stroke-width="3"/>
+      <path d="m219 158 31 13m-19-24 31 11"
+            stroke="#c4bfb3" stroke-width="3"/>
+      <animateTransform attributeName="transform" type="rotate"
+                        values="0 247 150;-10 247 150;0 247 150"
+                        dur=".6s" repeatCount="indefinite"/>
+    </g>
+
+    <!-- Beak pouch, upper bill, and face -->
+    <path d="M354 104q34 71 138 30-53 6-138-30Z"
+          fill="#f6b36e" stroke="#bd7652" stroke-width="3"/>
+    <path d="M349 94q65 11 146 38-66 2-139-20Z"
+          fill="#ffd184" stroke="#bd7652" stroke-width="3"
+          stroke-linejoin="round"/>
+    <circle cx="349" cy="78" r="5" fill="#344654"/>
+    <circle cx="350.5" cy="76.5" r="1.5" fill="white"/>
+  </g>
+</svg>

@@ -1,0 +1,102 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="400" height="300" fill="#87CEEB"/>
+  <rect y="240" width="400" height="60" fill="#90C070"/>
+
+  <!-- Sun -->
+  <circle cx="340" cy="50" r="30" fill="#FFD700">
+    <animate attributeName="opacity" values="0.8;1;0.8" dur="3s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Moving clouds -->
+  <g fill="#fff" opacity="0.9">
+    <g>
+      <ellipse cx="80" cy="60" rx="30" ry="15"/>
+      <ellipse cx="105" cy="60" rx="25" ry="18"/>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="400 0" dur="15s" repeatCount="indefinite"/>
+    </g>
+    <g>
+      <ellipse cx="-100" cy="100" rx="25" ry="12"/>
+      <ellipse cx="-80" cy="100" rx="22" ry="15"/>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="500 0" dur="20s" repeatCount="indefinite"/>
+    </g>
+  </g>
+
+  <!-- The whole pelican + bicycle bobs up and down -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 -4; 0 0" dur="0.6s" repeatCount="indefinite"/>
+
+    <!-- Bicycle -->
+    <g stroke="#333" stroke-width="4" fill="none">
+      <!-- Back wheel -->
+      <circle cx="140" cy="230" r="35" fill="#eee"/>
+      <!-- Front wheel -->
+      <circle cx="260" cy="230" r="35" fill="#eee"/>
+      <!-- Frame -->
+      <path d="M140 230 L190 180 L260 230 M190 180 L170 230 M190 180 L210 150" stroke="#D32F2F" stroke-width="5"/>
+      <!-- Handlebar -->
+      <path d="M210 150 L230 145" stroke="#333" stroke-width="4"/>
+      <!-- Seat -->
+      <path d="M185 178 L205 178" stroke="#333" stroke-width="6"/>
+    </g>
+
+    <!-- Spinning spokes - back wheel -->
+    <g stroke="#999" stroke-width="2">
+      <g>
+        <line x1="140" y1="230" x2="140" y2="195"/>
+        <line x1="140" y1="230" x2="175" y2="230"/>
+        <line x1="140" y1="230" x2="140" y2="265"/>
+        <line x1="140" y1="230" x2="105" y2="230"/>
+        <animateTransform attributeName="transform" type="rotate" from="0 140 230" to="360 140 230" dur="0.8s" repeatCount="indefinite"/>
+      </g>
+    </g>
+    <!-- Spinning spokes - front wheel -->
+    <g stroke="#999" stroke-width="2">
+      <g>
+        <line x1="260" y1="230" x2="260" y2="195"/>
+        <line x1="260" y1="230" x2="295" y2="230"/>
+        <line x1="260" y1="230" x2="260" y2="265"/>
+        <line x1="260" y1="230" x2="225" y2="230"/>
+        <animateTransform attributeName="transform" type="rotate" from="0 260 230" to="360 260 230" dur="0.8s" repeatCount="indefinite"/>
+      </g>
+    </g>
+
+    <!-- Pedal (rotating) -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 170 230" to="360 170 230" dur="0.8s" repeatCount="indefinite"/>
+      <line x1="170" y1="230" x2="170" y2="250" stroke="#333" stroke-width="4"/>
+      <rect x="163" y="248" width="14" height="6" rx="2" fill="#333"/>
+    </g>
+
+    <!-- Pelican -->
+    <g>
+      <!-- Body -->
+      <ellipse cx="185" cy="155" rx="35" ry="28" fill="#F5F5F5"/>
+      <!-- Tail -->
+      <path d="M150 150 L125 160 L150 165 Z" fill="#E0E0E0"/>
+
+      <!-- Leg pedaling -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="-10 185 175; 10 185 175; -10 185 175" dur="0.8s" repeatCount="indefinite"/>
+        <line x1="185" y1="175" x2="172" y2="225" stroke="#FF9800" stroke-width="6"/>
+      </g>
+
+      <!-- Neck and head -->
+      <path d="M210 140 Q230 110 240 95" stroke="#F5F5F5" stroke-width="18" fill="none" stroke-linecap="round"/>
+      <circle cx="245" cy="92" r="16" fill="#F5F5F5"/>
+      <!-- Eye -->
+      <circle cx="250" cy="88" r="3" fill="#333"/>
+
+      <!-- Beak with pouch -->
+      <path d="M258 90 L300 98 L258 100 Z" fill="#FFC107"/>
+      <path d="M258 98 Q278 115 298 98 Z" fill="#FFB300">
+        <animate attributeName="d" values="M258 98 Q278 115 298 98 Z; M258 98 Q278 108 298 98 Z; M258 98 Q278 115 298 98 Z" dur="1.5s" repeatCount="indefinite"/>
+      </path>
+
+      <!-- Wing flapping -->
+      <path d="M180 150 Q165 135 185 130 Q200 140 190 158 Z" fill="#E8E8E8">
+        <animateTransform attributeName="transform" type="rotate" values="0 185 148; -15 185 148; 0 185 148" dur="0.6s" repeatCount="indefinite"/>
+      </path>
+    </g>
+  </g>
+</svg>

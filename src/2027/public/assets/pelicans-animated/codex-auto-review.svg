@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="800" height="500" viewBox="0 0 800 500"
+     role="img" aria-labelledby="title desc">
+  <title id="title">An animated pelican riding a bicycle</title>
+  <desc id="desc">A friendly pelican pedals a blue bicycle across a sunny landscape.</desc>
+
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8ed8ff"/>
+      <stop offset="1" stop-color="#dff7ff"/>
+    </linearGradient>
+
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#72c9db"/>
+      <stop offset="1" stop-color="#3b9eb8"/>
+    </linearGradient>
+
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <circle cx="680" cy="85" r="42" fill="#ffe27a"/>
+
+  <!-- Moving clouds -->
+  <g fill="#fff" opacity=".82">
+    <g>
+      <ellipse cx="140" cy="105" rx="55" ry="19"/>
+      <ellipse cx="185" cy="96" rx="38" ry="25"/>
+      <ellipse cx="220" cy="108" rx="52" ry="17"/>
+      <animateTransform attributeName="transform" type="translate"
+                        from="-90 0" to="760 0" dur="28s" repeatCount="indefinite"/>
+    </g>
+    <g>
+      <ellipse cx="570" cy="165" rx="45" ry="16"/>
+      <ellipse cx="605" cy="154" rx="30" ry="22"/>
+      <ellipse cx="635" cy="165" rx="40" ry="15"/>
+      <animateTransform attributeName="transform" type="translate"
+                        from="700 0" to="-700 0" dur="35s" repeatCount="indefinite"/>
+    </g>
+  </g>
+
+  <!-- Distant hills and water -->
+  <path d="M0 285 Q120 220 235 285 T470 280 T800 275 V500 H0Z"
+        fill="#91c777"/>
+  <path d="M0 335 Q150 300 300 335 T600 330 T800 340 V500 H0Z"
+        fill="url(#water)"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="410" cy="440" rx="235" ry="18" fill="#174d5d" opacity=".24" filter="url(#shadow)"/>
+
+  <!-- Bicycle -->
+  <g stroke="#176b91" stroke-width="7" fill="none" stroke-linecap="round"
+     stroke-linejoin="round">
+    <!-- Wheels -->
+    <circle cx="225" cy="385" r="86" stroke="#163f55" stroke-width="8"/>
+    <circle cx="575" cy="385" r="86" stroke="#163f55" stroke-width="8"/>
+
+    <!-- Rotating spokes -->
+    <g stroke="#67b8d0" stroke-width="3">
+      <g>
+        <path d="M225 299V471 M139 385H311 M164 324L286 446 M286 324L164 446"/>
+        <animateTransform attributeName="transform" type="rotate"
+                          from="0 225 385" to="360 225 385"
+                          dur="1.2s" repeatCount="indefinite"/>
+      </g>
+      <g>
+        <path d="M575 299V471 M489 385H661 M514 324L636 446 M636 324L514 446"/>
+        <animateTransform attributeName="transform" type="rotate"
+                          from="0 575 385" to="360 575 385"
+                          dur="1.2s" repeatCount="indefinite"/>
+      </g>
+    </g>
+
+    <!-- Frame -->
+    <path d="M225 385 L345 275 L430 385 L225 385
+             M345 275 L575 385
+             M430 385 L500 255
+             M480 255 H535"/>
+    <circle cx="430" cy="385" r="17" fill="#f5b83d" stroke="#163f55"/>
+    <path d="M430 385 l-32 20 M430 385 l30 18" stroke="#163f55" stroke-width="5"/>
+    <path d="M392 405 h-18 M460 403 h18" stroke="#f5b83d" stroke-width="7"/>
+    <!-- Seat -->
+    <path d="M325 267 Q345 257 368 267" stroke="#163f55" stroke-width="10"/>
+  </g>
+
+  <!-- Pelican rider: gentle bob while riding -->
+  <g>
+    <animateTransform attributeName="transform" type="translate"
+                      values="0 0; 0 -5; 0 0; 0 -4; 0 0"
+                      dur="1.2s" repeatCount="indefinite"/>
+
+    <!-- Legs -->
+    <g fill="none" stroke="#e88935" stroke-width="9" stroke-linecap="round">
+      <g>
+        <path d="M375 280 L414 337 L430 385"/>
+        <path d="M430 385 q-20 8 -35 0"/>
+        <animateTransform attributeName="transform" type="rotate"
+                          values="-18 430 385; 18 430 385; -18 430 385"
+                          dur="1.2s" repeatCount="indefinite"/>
+      </g>
+      <g>
+        <path d="M391 282 L350 340 L430 385"/>
+        <path d="M430 385 q17 9 31 1"/>
+        <animateTransform attributeName="transform" type="rotate"
+                          values="18 430 385; -18 430 385; 18 430 385"
+                          dur="1.2s" repeatCount="indefinite"/>
+      </g>
+    </g>
+
+    <!-- Pelican body -->
+    <ellipse cx="385" cy="225" rx="67" ry="76"
+             fill="#f8f8ed" stroke="#384b55" stroke-width="4"/>
+    <!-- Wing -->
+    <path d="M350 202 Q385 180 426 217 Q407 260 365 267
+             Q348 244 350 202Z"
+          fill="#d9e5e4" stroke="#384b55" stroke-width="4"/>
+    <path d="M365 220 Q389 229 408 247" fill="none"
+          stroke="#a9c1c2" stroke-width="4"/>
+
+    <!-- Long neck -->
+    <path d="M395 195 Q415 163 404 128
+             Q397 104 415 88
+             L451 101 Q432 126 440 155
+             Q450 191 425 220Z"
+          fill="#f8f8ed" stroke="#384b55" stroke-width="4"/>
+
+    <!-- Head -->
+    <circle cx="422" cy="91" r="34" fill="#f8f8ed" stroke="#384b55" stroke-width="4"/>
+    <!-- Crest feathers -->
+    <path d="M400 65 q-10-18 7-25 q3 16 12 5 q6 16 17 7
+             q2 17 15 14" fill="#d9e5e4" stroke="#384b55" stroke-width="4"/>
+
+    <!-- Pelican beak and pouch -->
+    <path d="M435 92 Q505 91 548 111 Q507 132 435 113Z"
+          fill="#f4ad42" stroke="#384b55" stroke-width="4"/>
+    <path d="M438 108 Q481 124 525 113 Q496 161 447 135Z"
+          fill="#f08e55" stroke="#384b55" stroke-width="4"/>
+    <path d="M447 113 Q480 119 515 113" fill="none"
+          stroke="#c86d43" stroke-width="3"/>
+
+    <!-- Eye -->
+    <circle cx="430" cy="82" r="7" fill="#263640"/>
+    <circle cx="432" cy="80" r="2.5" fill="#fff"/>
+
+    <!-- Tail feathers -->
+    <path d="M335 244 L288 270 L344 265 L310 294 L371 273Z"
+          fill="#d9e5e4" stroke="#384b55" stroke-width="4"/>
+  </g>
+
+  <!-- Small animated wheel glints -->
+  <g fill="#fff" opacity=".8">
+    <circle cx="225" cy="299" r="4">
+      <animate attributeName="opacity" values=".2;1;.2" dur="1.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="575" cy="299" r="4">
+      <animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>

@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <style>
+      .wheel { animation: spin 1s linear infinite; transform-box: fill-box; transform-origin: center; }
+      .bike-group { animation: bounce 0.5s ease-in-out infinite alternate; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-2px); } }
+    </style>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="400" height="300" fill="#bde4f4"/>
+
+  <!-- Sun -->
+  <circle cx="340" cy="50" r="22" fill="#ffd94a">
+    <animate attributeName="r" values="22;24;22" dur="3s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Clouds drifting -->
+  <g fill="#ffffff" opacity="0.9">
+    <ellipse cx="0" cy="60" rx="30" ry="12">
+      <animateTransform attributeName="transform" type="translate" from="420 0" to="-80 0" dur="14s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="0" cy="95" rx="22" ry="9">
+      <animateTransform attributeName="transform" type="translate" from="450 0" to="-60 0" dur="20s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+
+  <!-- Ground -->
+  <rect y="240" width="400" height="60" fill="#8fc97a"/>
+  <rect y="238" width="400" height="6" fill="#6aa857"/>
+
+  <!-- Road dashes moving -->
+  <g stroke="#ffffff" stroke-width="3">
+    <line x1="0" y1="265" x2="30" y2="265">
+      <animateTransform attributeName="transform" type="translate" from="400 0" to="-60 0" dur="1.2s" repeatCount="indefinite"/>
+    </line>
+    <line x1="0" y1="265" x2="30" y2="265">
+      <animateTransform attributeName="transform" type="translate" from="530 0" to="70 0" dur="1.2s" repeatCount="indefinite"/>
+    </line>
+    <line x1="0" y1="265" x2="30" y2="265">
+      <animateTransform attributeName="transform" type="translate" from="660 0" to="200 0" dur="1.2s" repeatCount="indefinite"/>
+    </line>
+  </g>
+
+  <!-- Pelican + bicycle -->
+  <g class="bike-group">
+
+    <!-- Rear wheel -->
+    <g class="wheel">
+      <circle cx="120" cy="230" r="32" fill="none" stroke="#333" stroke-width="5"/>
+      <g stroke="#999" stroke-width="2">
+        <line x1="120" y1="198" x2="120" y2="262"/>
+        <line x1="88" y1="230" x2="152" y2="230"/>
+        <line x1="97" y1="207" x2="143" y2="253"/>
+        <line x1="143" y1="207" x2="97" y2="253"/>
+      </g>
+      <circle cx="120" cy="230" r="4" fill="#333"/>
+    </g>
+
+    <!-- Front wheel -->
+    <g class="wheel">
+      <circle cx="260" cy="230" r="32" fill="none" stroke="#333" stroke-width="5"/>
+      <g stroke="#999" stroke-width="2">
+        <line x1="260" y1="198" x2="260" y2="262"/>
+        <line x1="228" y1="230" x2="292" y2="230"/>
+        <line x1="237" y1="207" x2="283" y2="253"/>
+        <line x1="283" y1="207" x2="237" y2="253"/>
+      </g>
+      <circle cx="260" cy="230" r="4" fill="#333"/>
+    </g>
+
+    <!-- Frame -->
+    <g stroke="#d6453a" stroke-width="5" fill="none" stroke-linecap="round">
+      <line x1="120" y1="230" x2="180" y2="230"/>
+      <line x1="180" y1="230" x2="150" y2="175"/>
+      <line x1="120" y1="230" x2="150" y2="175"/>
+      <line x1="180" y1="230" x2="245" y2="175"/>
+      <line x1="150" y1="175" x2="245" y2="175"/>
+      <line x1="245" y1="175" x2="260" y2="230"/>
+      <line x1="245" y1="175" x2="240" y2="155"/>
+    </g>
+
+    <!-- Handlebars -->
+    <path d="M240 155 Q232 148 224 152" stroke="#333" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+    <!-- Seat -->
+    <line x1="150" y1="175" x2="146" y2="158" stroke="#333" stroke-width="5"/>
+    <path d="M134 158 L160 158 L155 152 L138 152 Z" fill="#333"/>
+
+    <!-- Pedals / crank -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 180 230" to="360 180 230" dur="1s" repeatCount="indefinite"/>
+      <line x1="180" y1="230" x2="180" y2="212" stroke="#333" stroke-width="4"/>
+      <rect x="172" y="208" width="16" height="5" fill="#222"/>
+      <line x1="180" y1="230" x2="180" y2="248" stroke="#333" stroke-width="4"/>
+      <rect x="172" y="246" width="16" height="5" fill="#222"/>
+    </g>
+    <circle cx="180" cy="230" r="6" fill="#555"/>
+
+    <!-- Pelican leg (pedaling) -->
+    <path d="M150 170 Q165 195 180 212" stroke="#f0a030" stroke-width="6" fill="none" stroke-linecap="round">
+      <animate attributeName="d"
+        values="M150 170 Q165 195 180 212; M150 170 Q172 210 180 248; M150 170 Q165 195 180 212"
+        dur="1s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- Pelican body -->
+    <ellipse cx="150" cy="130" rx="42" ry="32" fill="#f5f0e6" stroke="#ddd5c5" stroke-width="2"/>
+
+    <!-- Wing (flaps gently) -->
+    <path d="M150 118 Q190 125 165 150 Q150 158 138 145 Z" fill="#e4dccb" stroke="#cfc6b2" stroke-width="2">
+      <animateTransform attributeName="transform" type="rotate" values="0 150 125; -6 150 125; 0 150 125" dur="0.8s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- Tail feathers -->
+    <path d="M112 125 Q95 118 92 130 Q100 138 114 136 Z" fill="#e4dccb"/>
+
+    <!-- Neck -->
+    <path d="M178 112 Q200 95 205 72" stroke="#f5f0e6" stroke-width="16" fill="none" stroke-linecap="round"/>
+
+    <!-- Head -->
+    <circle cx="207" cy="68" r="15" fill="#f5f0e6"/>
+
+    <!-- Eye -->
+    <circle cx="212" cy="63" r="3" fill="#222"/>
+    <circle cx="213" cy="62" r="1" fill="#fff"/>
+
+    <!-- Big pelican beak -->
+    <path d="M218 66 L262 76 Q264 80 258 82 L220 78 Z" fill="#f6a623"/>
+    <!-- Pouch (wobbles) -->
+    <path d="M220 78 Q238 96 258 82 L220 78 Z" fill="#f08c1e">
+      <animate attributeName="d"
+        values="M220 78 Q238 96 258 82 L220 78 Z; M220 78 Q238 100 258 82 L220 78 Z; M220 78 Q238 96 258 82 L220 78 Z"
+        dur="0.6s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- Wing arm reaching handlebars -->
+    <path d="M175 128 Q210 140 238 155" stroke="#e4dccb" stroke-width="8" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Speed lines -->
+  <g stroke="#ffffff" stroke-width="2" opacity="0.7" stroke-linecap="round">
+    <line x1="40" y1="120" x2="70" y2="120">
+      <animate attributeName="opacity" values="0;0.8;0" dur="0.8s" repeatCount="indefinite"/>
+    </line>
+    <line x1="30" y1="160" x2="65" y2="160">
+      <animate attributeName="opacity" values="0;0.8;0" dur="0.8s" begin="0.3s" repeatCount="indefinite"/>
+    </line>
+  </g>
+</svg>

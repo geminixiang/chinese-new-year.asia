@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <style>
+    .sky { fill: #87ceeb; }
+    .ground { fill: #7ec850; }
+    .road { fill: #c8c8c8; }
+    .wheel { fill: none; stroke: #222; stroke-width: 6; }
+    .spoke { stroke: #444; stroke-width: 2; }
+    .frame { fill: none; stroke: #e23b3b; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+    .pelican { fill: #f4f4f4; stroke: #333; stroke-width: 2; stroke-linejoin: round; }
+    .beak { fill: #f5b942; stroke: #c4841a; stroke-width: 2; }
+    .pouch { fill: #f7d27a; }
+    .eye { fill: #222; }
+    .leg { fill: none; stroke: #e08a2a; stroke-width: 4; stroke-linecap: round; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pedal { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(180deg); } }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    @keyframes wing { 0%,100% { transform: rotate(8deg); } 50% { transform: rotate(-18deg); } }
+    @keyframes ride { 0% { transform: translateX(-40px); } 100% { transform: translateX(40px); } }
+    .rider { animation: ride 3.2s ease-in-out infinite alternate; }
+    .bodybob { animation: bob 0.45s ease-in-out infinite; }
+    .spinL, .spinR { transform-box: fill-box; transform-origin: center; animation: spin 0.6s linear infinite; }
+    .crank { transform-box: fill-box; transform-origin: center; animation: pedal 0.6s linear infinite; }
+    .wingL { transform-box: fill-box; transform-origin: 70% 80%; animation: wing 0.7s ease-in-out infinite; }
+  </style>
+  <rect class="sky" width="640" height="360"/>
+  <circle cx="520" cy="70" r="28" fill="#ffe566"/>
+  <rect class="ground" y="250" width="640" height="110"/>
+  <rect class="road" y="268" width="640" height="46"/>
+  <g class="rider">
+    <g class="bodybob">
+      <!-- rear wheel -->
+      <g class="spinL">
+        <circle class="wheel" cx="210" cy="250" r="42"/>
+        <line class="spoke" x1="210" y1="208" x2="210" y2="292"/>
+        <line class="spoke" x1="168" y1="250" x2="252" y2="250"/>
+        <line class="spoke" x1="180" y1="220" x2="240" y2="280"/>
+        <line class="spoke" x1="180" y1="280" x2="240" y2="220"/>
+      </g>
+      <!-- front wheel -->
+      <g class="spinR">
+        <circle class="wheel" cx="400" cy="250" r="42"/>
+        <line class="spoke" x1="400" y1="208" x2="400" y2="292"/>
+        <line class="spoke" x1="358" y1="250" x2="442" y2="250"/>
+        <line class="spoke" x1="370" y1="220" x2="430" y2="280"/>
+        <line class="spoke" x1="370" y1="280" x2="430" y2="220"/>
+      </g>
+      <!-- frame -->
+      <path class="frame" d="M210 250 L290 250 L340 190 L250 190 Z M290 250 L340 190 M400 250 L340 190 M400 250 L360 175"/>
+      <!-- handlebars -->
+      <path class="frame" d="M350 165 h28 M364 165 v12"/>
+      <!-- seat -->
+      <ellipse cx="250" cy="184" rx="22" ry="7" fill="#333"/>
+      <!-- crank + pedals -->
+      <g class="crank">
+        <circle cx="290" cy="250" r="10" fill="none" stroke="#333" stroke-width="3"/>
+        <line x1="280" y1="242" x2="300" y2="258" stroke="#333" stroke-width="4"/>
+        <rect x="272" y="236" width="14" height="6" rx="2" fill="#222"/>
+        <rect x="294" y="256" width="14" height="6" rx="2" fill="#222"/>
+      </g>
+      <!-- legs -->
+      <path class="leg" d="M268 200 L286 236"/>
+      <path class="leg" d="M290 198 L304 258"/>
+      <!-- pelican body -->
+      <ellipse class="pelican" cx="255" cy="150" rx="48" ry="32"/>
+      <!-- wing -->
+      <path class="pelican wingL" d="M230 145 Q200 110 175 150 Q210 155 240 160 Z"/>
+      <!-- neck + head -->
+      <path class="pelican" d="M295 140 Q330 120 345 95 Q355 80 340 72 Q320 78 318 100 Q310 130 290 148 Z"/>
+      <!-- eye -->
+      <circle class="eye" cx="336" cy="84" r="3.2"/>
+      <!-- beak -->
+      <path class="beak" d="M348 88 L430 96 L348 108 Z"/>
+      <path class="pouch" d="M348 100 Q390 128 430 96 L348 108 Z"/>
+    </g>
+  </g>
+</svg>

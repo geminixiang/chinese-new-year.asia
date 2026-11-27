@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420"
+     viewBox="0 0 720 420" role="img" aria-labelledby="title desc">
+  <title id="title">The Pelican Cycle Club</title>
+  <desc id="desc">A pelican in a fluttering red scarf pedals a teal bicycle along the shore.</desc>
+
+  <style>
+    .wheel, .crank { animation: spin 1.6s linear infinite; }
+    .wheel { transform-origin: 0 0; }
+    .crank { transform-origin: 0 0; }
+    .rider { animation: bob .8s ease-in-out infinite alternate; }
+    .scarf { transform-origin: 378px 151px; animation: flutter .4s ease-in-out infinite alternate; }
+    .road { animation: drift 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes bob { to { transform: translateY(3px); } }
+    @keyframes flutter { to { transform: rotate(5deg); } }
+    @keyframes drift { to { transform: translateX(-80px); } }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#9ddfe9"/>
+      <stop offset="1" stop-color="#fff1cb"/>
+    </linearGradient>
+    <g id="wheel">
+      <circle r="52" fill="#fff8e5" fill-opacity=".35" stroke="#263e46" stroke-width="9"/>
+      <circle r="46" fill="none" stroke="#fcf2d6" stroke-width="4"/>
+      <g class="wheel" stroke="#688b8e" stroke-width="2">
+        <path d="M-45 0H45 M0-45V45 M-32-32L32 32 M-32 32L32-32"/>
+        <path d="M-17-42L17 42 M-42 17L42-17 M-42-17L42 17 M-17 42L17-42"/>
+        <path d="M30-32l5 5" stroke="#f29742" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <circle r="5" fill="#263e46"/>
+    </g>
+  </defs>
+
+  <!-- Seaside promenade -->
+  <rect width="720" height="420" fill="url(#sky)"/>
+  <circle cx="592" cy="77" r="41" fill="#fff1ac"/>
+  <path d="M0 233Q68 224 137 233T274 233T411 233T548 233T685 233L720 230V333H0Z" fill="#75c9c9"/>
+  <path d="M0 270q100-13 196 0t197 0t197 0t150 0M40 293h86m404-42h62"
+        fill="none" stroke="#b9e8dc" stroke-width="4" stroke-linecap="round"/>
+  <path d="M0 308Q145 291 320 310T720 306V420H0Z" fill="#f0cd95"/>
+  <path d="M0 362H720V420H0Z" fill="#d9ae7d"/>
+  <path class="road" d="M0 385H810" stroke="#f8ddae" stroke-width="4"
+        stroke-dasharray="28 52" stroke-linecap="round"/>
+  <ellipse cx="356" cy="362" rx="164" ry="8" fill="#795f50" opacity=".18"/>
+
+  <!-- Bicycle -->
+  <use href="#wheel" x="249" y="305"/>
+  <use href="#wheel" x="455" y="305"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M249 305L315 222L349 302Z M315 222L424 216L349 302 M455 305L419 199"
+          stroke="#176f71" stroke-width="9"/>
+    <path d="M315 222l-8-21 M424 216l-8-30 22-5" stroke="#38545a" stroke-width="6"/>
+    <path d="M431 182l14-2 M288 201q13-4 33 0" stroke="#563f3c" stroke-width="9"/>
+  </g>
+
+  <!-- Pelican: tail, round body, folded neck, and deep bill pouch -->
+  <g class="rider" stroke="#35494c" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M298 162l-44-19 21 27-27-4 43 28" fill="#536770"/>
+    <path d="M279 163q11-31 52-25 19 4 30-3 12-8 7-30-5-22 10-36
+             13-12 32-5 17 6 18 22 1 17-17 26-12 7-9 27
+             4 28-19 47-23 18-61 15-34-2-43-18-6-10 0-20Z" fill="#fffaf0"/>
+    <path d="M412 91q38 8 99 12-17 24-48 28-31 4-53-24Z" fill="#ffb65f"/>
+    <path d="M414 88q51 5 101 14-2 5-12 6l-91-7Z" fill="#f5cc79"/>
+    <circle cx="407" cy="82" r="4.5" fill="#26383b" stroke="none"/>
+    <circle cx="408" cy="81" r="1.3" fill="white" stroke="none"/>
+    <path d="M377 70l-10-8 14 2-3-9 14 8" fill="#fffaf0"/>
+    <path class="scarf" d="M379 149q-28-14-57-5l-20-5 9 13-10 7
+                           q22 4 36-3t42 4Z" fill="#e75a50" stroke="#a63f3c"/>
+    <path d="M366 142q14 8 34 0l1 10q-17 9-37 0Z" fill="#ee6658" stroke="#a63f3c"/>
+    <!-- A wing reaches for the handlebar -->
+    <path d="M310 158q19-13 49 0 30 16 76 19l6 6q-51 8-91 0-29-3-40-25Z"
+          fill="#e0e6df"/>
+    <path d="M333 166q26 12 61 13" fill="none" stroke="#a4b6b2" stroke-linecap="round"/>
+  </g>
+
+  <!-- The webbed feet stay level as they follow opposite pedals. -->
+  <g fill="none" stroke="#d58838" stroke-width="7" stroke-linecap="round">
+    <path d="M311 199Q302 236 326 254L367 302">
+      <animate attributeName="d" dur="1.6s" repeatCount="indefinite"
+        values="M311 199Q302 236 326 254L367 302;M311 199Q296 243 321 266L349 320;M311 199Q292 235 309 255L331 302;M311 199Q299 225 322 243L349 284;M311 199Q302 236 326 254L367 302"/>
+    </path>
+    <path d="M326 198Q309 233 314 254L331 302">
+      <animate attributeName="d" dur="1.6s" repeatCount="indefinite"
+        values="M326 198Q309 233 314 254L331 302;M326 198Q318 222 336 242L349 284;M326 198Q319 228 342 248L367 302;M326 198Q303 239 324 263L349 320;M326 198Q309 233 314 254L331 302"/>
+    </path>
+  </g>
+  <g transform="translate(349 302)">
+    <circle r="12" fill="#e1e9dc" stroke="#38545a" stroke-width="3"/>
+    <g class="crank">
+      <path d="M-18 0H18" stroke="#38545a" stroke-width="5"/>
+    </g>
+    <g fill="#f4a343" stroke="#985e30" stroke-width="2">
+      <g>
+        <animateTransform attributeName="transform" type="translate" dur="1.6s"
+          repeatCount="indefinite" values="18 0;0 18;-18 0;0 -18;18 0"/>
+        <path d="M-4-4l16 3 5 4H-6Z"/>
+      </g>
+      <g>
+        <animateTransform attributeName="transform" type="translate" dur="1.6s"
+          repeatCount="indefinite" values="-18 0;0 -18;18 0;0 18;-18 0"/>
+        <path d="M-4-4l16 3 5 4H-6Z"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <style>
+    .ground { fill: none; stroke: #2e7d4f; stroke-width: 3; stroke-linecap: round; }
+    .sky { fill: #b9e6ff; }
+    .hill { fill: #7ecf8a; }
+    .wheel { fill: none; stroke: #222; stroke-width: 4; }
+    .spoke { stroke: #444; stroke-width: 1.5; }
+    .frame { fill: none; stroke: #e04b2a; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+    .body { fill: #f4f4f4; stroke: #333; stroke-width: 2; }
+    .beak { fill: #f5c542; stroke: #333; stroke-width: 2; }
+    .pouch { fill: #f0a030; stroke: #333; stroke-width: 2; }
+    .leg { fill: none; stroke: #f5c542; stroke-width: 4; stroke-linecap: round; }
+    .eye { fill: #222; }
+    .wing { fill: #e8e8e8; stroke: #333; stroke-width: 2; transform-origin: 318px 168px; }
+    .spin { transform-box: fill-box; transform-origin: center; animation: spin 0.7s linear infinite; }
+    .pedal { transform-box: fill-box; transform-origin: 300px 250px; animation: spin 0.7s linear infinite; }
+    .flap { animation: flap 0.55s ease-in-out infinite; }
+    .bob { animation: bob 0.35s ease-in-out infinite; }
+    .roll { animation: roll 6s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes flap {
+      0%, 100% { transform: rotate(8deg); }
+      50% { transform: rotate(-28deg); }
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes roll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-80px); }
+    }
+  </style>
+
+  <rect class="sky" width="640" height="360"/>
+  <g class="roll">
+    <ellipse class="hill" cx="80" cy="310" rx="180" ry="40"/>
+    <ellipse class="hill" cx="320" cy="320" rx="220" ry="48"/>
+    <ellipse class="hill" cx="560" cy="308" rx="190" ry="42"/>
+    <ellipse class="hill" cx="760" cy="318" rx="160" ry="40"/>
+  </g>
+  <path class="ground" d="M0 292 Q160 278 320 292 T640 288"/>
+
+  <g class="bob">
+    <!-- bicycle -->
+    <g>
+      <circle class="wheel" cx="220" cy="250" r="42"/>
+      <g class="spin">
+        <line class="spoke" x1="220" y1="208" x2="220" y2="292"/>
+        <line class="spoke" x1="178" y1="250" x2="262" y2="250"/>
+        <line class="spoke" x1="190" y1="220" x2="250" y2="280"/>
+        <line class="spoke" x1="250" y1="220" x2="190" y2="280"/>
+        <circle cx="220" cy="250" r="6" fill="#222"/>
+      </g>
+      <circle class="wheel" cx="420" cy="250" r="42"/>
+      <g class="spin">
+        <line class="spoke" x1="420" y1="208" x2="420" y2="292"/>
+        <line class="spoke" x1="378" y1="250" x2="462" y2="250"/>
+        <line class="spoke" x1="390" y1="220" x2="450" y2="280"/>
+        <line class="spoke" x1="450" y1="220" x2="390" y2="280"/>
+        <circle cx="420" cy="250" r="6" fill="#222"/>
+      </g>
+      <path class="frame" d="M220 250 L300 250 L360 180 L300 180 L260 250 M300 180 L360 250 L420 250"/>
+      <path class="frame" d="M360 180 L375 150"/>
+      <path class="frame" d="M360 150 L392 148" stroke="#222" stroke-width="3"/>
+      <circle cx="392" cy="148" r="5" fill="#222"/>
+      <rect x="348" y="242" width="24" height="6" rx="2" fill="#333"/>
+      <!-- pedals -->
+      <g class="pedal">
+        <line x1="278" y1="250" x2="322" y2="250" stroke="#333" stroke-width="4"/>
+        <rect x="268" y="244" width="14" height="8" rx="2" fill="#444"/>
+        <rect x="318" y="248" width="14" height="8" rx="2" fill="#444"/>
+      </g>
+      <circle cx="300" cy="250" r="8" fill="#333"/>
+    </g>
+
+    <!-- pelican -->
+    <g>
+      <ellipse class="body" cx="330" cy="175" rx="58" ry="36"/>
+      <path class="wing flap" d="M300 160 Q250 140 230 175 Q255 190 305 185 Z"/>
+      <path class="body" d="M370 155 Q410 120 400 95 Q380 110 368 140 Z"/>
+      <circle class="body" cx="392" cy="100" r="22"/>
+      <circle class="eye" cx="400" cy="96" r="3"/>
+      <circle cx="401" cy="95" r="1" fill="#fff"/>
+      <path class="beak" d="M410 100 L470 108 L412 112 Z"/>
+      <path class="pouch" d="M412 112 Q450 140 418 128 Z"/>
+      <path class="leg" d="M310 200 Q300 230 290 248"/>
+      <path class="leg" d="M340 204 Q345 230 332 248"/>
+      <path class="leg" d="M286 248 L302 248" stroke-width="3"/>
+      <path class="leg" d="M328 248 L344 248" stroke-width="3"/>
+    </g>
+  </g>
+
+  <text x="20" y="40" font-family="Georgia, serif" font-size="22" fill="#1a3a4a">Pelican on a bicycle</text>
+</svg>

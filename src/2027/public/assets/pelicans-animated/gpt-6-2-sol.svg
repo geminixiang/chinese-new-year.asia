@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"
+     role="img" aria-labelledby="title desc">
+  <title id="title">A pelican riding a bicycle</title>
+  <desc id="desc">A white pelican with a long orange bill pedals a teal bicycle along a sunny coastal path.</desc>
+
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#a9e4f5"/>
+      <stop offset="1" stop-color="#fff4d5"/>
+    </linearGradient>
+    <g id="cloud" fill="#fffdf6">
+      <path d="M0 24a14 14 0 0 1 16-14 22 22 0 0 1 41 2
+               15 15 0 1 1 8 28H14A14 14 0 0 1 0 24Z"/>
+    </g>
+    <g id="wheel">
+      <circle r="47" fill="#f7faf6" stroke="#243947" stroke-width="7"/>
+      <circle r="41" fill="none" stroke="#81a0aa" stroke-width="2"/>
+      <path d="M-41 0H41 M0-41V41 M-29-29L29 29 M-29 29L29-29"
+            stroke="#81a0aa" stroke-width="2"/>
+      <circle r="6" fill="#243947"/>
+    </g>
+    <style>
+      .spin { animation: spin 1.4s linear infinite; }
+      .bird { animation: bob .7s ease-in-out infinite alternate; }
+      .clouds { animation: drift 9s ease-in-out infinite alternate; }
+      .road { animation: road .7s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @keyframes bob { to { transform: translateY(-4px); } }
+      @keyframes drift { to { transform: translateX(-55px); } }
+      @keyframes road { to { stroke-dashoffset: 80; } }
+      @media (prefers-reduced-motion: reduce) {
+        .spin, .bird, .clouds, .road { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <!-- Coast and cycle path -->
+  <path fill="url(#sky)" d="M0 0h640v360H0z"/>
+  <circle cx="526" cy="75" r="34" fill="#ffd275"/>
+  <g class="clouds">
+    <use href="#cloud" x="95" y="44" opacity=".9"/>
+    <use href="#cloud" transform="translate(401 38) scale(.65)" opacity=".8"/>
+    <use href="#cloud" transform="translate(618 105) scale(.8)" opacity=".75"/>
+  </g>
+  <path d="M0 201q150-25 321 0t319-5v78H0z" fill="#75cbd2"/>
+  <path d="M0 220q150-16 299 3t341-4" fill="none"
+        stroke="#baf0ed" stroke-width="4"/>
+  <path d="M0 258q158-23 321-5t319-8v115H0z" fill="#efd39c"/>
+  <path d="M0 298h640v62H0z" fill="#526574"/>
+  <path class="road" d="M0 337h640" fill="none" stroke="#fff0bf"
+        stroke-width="4" stroke-dasharray="38 42"/>
+
+  <!-- Bicycle -->
+  <ellipse cx="319" cy="308" rx="126" ry="9" fill="#243947" opacity=".2"/>
+  <g transform="translate(225 253)"><use class="spin" href="#wheel"/></g>
+  <g transform="translate(415 253)"><use class="spin" href="#wheel"/></g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M225 253l61-66 34 66H225l61-66 105-8-71 74"
+          stroke="#087f83" stroke-width="8"/>
+    <path d="M415 253l-28-92 11-8h18M286 187l-7-17"
+          stroke="#243947" stroke-width="7"/>
+    <path d="M263 170h33" stroke="#243947" stroke-width="9"/>
+  </g>
+  <circle cx="320" cy="253" r="13" fill="#cee0dc" stroke="#243947" stroke-width="3"/>
+
+  <!-- Pelican -->
+  <g class="bird" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Tail, body, and curved neck -->
+    <path d="M279 166l-49-18 15 21-24-2 38 23
+             c23 13 58 7 78-13 19-19 18-41 10-62
+             -4-11-3-19 6-24 10-6 22-4 30 3
+             l5-14c-9-15-30-21-47-12-22 11-28 33-20 55
+             6 17 2 27-7 31-10 4-23 4-35 12Z"
+          fill="#fffdf5" stroke="#243947" stroke-width="3"/>
+    <!-- Long bill and throat pouch -->
+    <path d="M363 92q18 38 50 31 29-6 48-22l-72-14Z"
+          fill="#f6a452" stroke="#243947" stroke-width="3"/>
+    <path d="M366 86q12-11 29-2l73 15q5 2 0 5l-84 0q-15-2-18-18Z"
+          fill="#ffd278" stroke="#243947" stroke-width="3"/>
+    <circle cx="358" cy="84" r="5" fill="#243947"/>
+    <circle cx="359.5" cy="82.5" r="1.4" fill="white"/>
+    <!-- A wing reaches for the handlebars -->
+    <path d="M267 167q21-26 51-17 26 12 51 8l30-8
+             q5 0 5 6-28 16-53 19-19 4-40-3-19 15-44-5Z"
+          fill="#e2e9e8" stroke="#243947" stroke-width="3"/>
+    <path d="M273 167q18 7 34-2" fill="none" stroke="#82969e" stroke-width="2"/>
+  </g>
+
+  <!-- Pedaling leg follows the crank -->
+  <path d="M299 184L336 207L337 253" fill="none"
+        stroke="#d97a37" stroke-width="6" stroke-linecap="round"
+        stroke-linejoin="round">
+    <animate attributeName="d" dur="1.4s" repeatCount="indefinite"
+      values="M299 184L336 207L337 253;
+              M299 184L332 222L320 270;
+              M299 184L324 213L303 253;
+              M299 184L322 196L320 236;
+              M299 184L336 207L337 253"/>
+  </path>
+  <g transform="translate(320 253)">
+    <g class="spin">
+      <path d="M0 0H17" stroke="#243947" stroke-width="4"/>
+      <path d="M12 0h10" stroke="#f6a452" stroke-width="7" stroke-linecap="round"/>
+    </g>
+  </g>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      /* Hide the SMIL-animated leg and show its still counterpart. */
+      .moving-leg { display: none; }
+      .still-leg { display: inline; }
+    }
+  </style>
+</svg>

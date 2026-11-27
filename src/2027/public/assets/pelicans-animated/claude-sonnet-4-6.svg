@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <style>
+      /* Pedaling animation - rotates the pedals */
+      @keyframes pedal {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      /* Wheel spin */
+      @keyframes wheelSpin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      /* Body bob up and down slightly */
+      @keyframes bob {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-3px); }
+      }
+      /* Wing flap */
+      @keyframes wingFlap {
+        0%, 100% { transform: rotate(0deg); }
+        50% { transform: rotate(-15deg); }
+      }
+      /* Pouch wobble */
+      @keyframes pouchWobble {
+        0%, 100% { transform: skewX(0deg); }
+        50% { transform: skewX(5deg); }
+      }
+      /* Overall ride - move across and loop */
+      @keyframes ride {
+        0%   { transform: translateX(0px); }
+        100% { transform: translateX(0px); }
+      }
+    </style>
+  </defs>
+
+  <!-- Sky background -->
+  <rect width="400" height="300" fill="#87CEEB"/>
+
+  <!-- Sun -->
+  <circle cx="350" cy="50" r="30" fill="#FFD700" opacity="0.9"/>
+
+  <!-- Clouds -->
+  <g opacity="0.85">
+    <ellipse cx="80" cy="60" rx="40" ry="20" fill="white"/>
+    <ellipse cx="110" cy="50" rx="30" ry="18" fill="white"/>
+    <ellipse cx="55" cy="55" rx="25" ry="15" fill="white"/>
+  </g>
+  <g opacity="0.85">
+    <ellipse cx="260" cy="80" rx="35" ry="18" fill="white"/>
+    <ellipse cx="285" cy="70" rx="28" ry="16" fill="white"/>
+    <ellipse cx="238" cy="75" rx="22" ry="13" fill="white"/>
+  </g>
+
+  <!-- Ground -->
+  <rect x="0" y="260" width="400" height="40" fill="#90EE90"/>
+  <rect x="0" y="255" width="400" height="8" fill="#228B22"/>
+
+  <!-- Road -->
+  <rect x="0" y="248" width="400" height="15" fill="#808080"/>
+  <rect x="0" y="253" width="400" height="4" fill="#696969"/>
+  <!-- Road dashes -->
+  <rect x="20" y="254" width="40" height="3" fill="white" opacity="0.7"/>
+  <rect x="100" y="254" width="40" height="3" fill="white" opacity="0.7"/>
+  <rect x="180" y="254" width="40" height="3" fill="white" opacity="0.7"/>
+  <rect x="260" y="254" width="40" height="3" fill="white" opacity="0.7"/>
+  <rect x="340" y="254" width="40" height="3" fill="white" opacity="0.7"/>
+
+  <!-- === BICYCLE + PELICAN GROUP (bobbing) === -->
+  <g style="animation: bob 0.5s ease-in-out infinite; transform-origin: 200px 240px;">
+
+    <!-- REAR WHEEL -->
+    <g style="animation: wheelSpin 0.6s linear infinite; transform-origin: 155px 232px;">
+      <circle cx="155" cy="232" r="38" fill="none" stroke="#333" stroke-width="4"/>
+      <circle cx="155" cy="232" r="5" fill="#555"/>
+      <!-- Spokes -->
+      <line x1="155" y1="194" x2="155" y2="270" stroke="#555" stroke-width="2"/>
+      <line x1="117" y1="232" x2="193" y2="232" stroke="#555" stroke-width="2"/>
+      <line x1="128" y1="205" x2="182" y2="259" stroke="#555" stroke-width="2"/>
+      <line x1="128" y1="259" x2="182" y2="205" stroke="#555" stroke-width="2"/>
+    </g>
+
+    <!-- FRONT WHEEL -->
+    <g style="animation: wheelSpin 0.6s linear infinite; transform-origin: 265px 232px;">
+      <circle cx="265" cy="232" r="38" fill="none" stroke="#333" stroke-width="4"/>
+      <circle cx="265" cy="232" r="5" fill="#555"/>
+      <!-- Spokes -->
+      <line x1="265" y1="194" x2="265" y2="270" stroke="#555" stroke-width="2"/>
+      <line x1="227" y1="232" x2="303" y2="232" stroke="#555" stroke-width="2"/>
+      <line x1="238" y1="205" x2="292" y2="259" stroke="#555" stroke-width="2"/>
+      <line x1="238" y1="259" x2="292" y2="205" stroke="#555" stroke-width="2"/>
+    </g>
+
+    <!-- BIKE FRAME -->
+    <!-- Main triangle -->
+    <line x1="155" y1="232" x2="210" y2="175" stroke="#E84343" stroke-width="5" stroke-linecap="round"/>
+    <line x1="210" y1="175" x2="265" y2="232" stroke="#E84343" stroke-width="5" stroke-linecap="round"/>
+    <line x1="155" y1="232" x2="210" y2="195" stroke="#E84343" stroke-width="5" stroke-linecap="round"/>
+    <!-- Seat tube -->
+    <line x1="210" y1="175" x2="210" y2="232" stroke="#E84343" stroke-width="5" stroke-linecap="round"/>
+    <!-- Fork -->
+    <line x1="210" y1="175" x2="248" y2="210" stroke="#E84343" stroke-width="5" stroke-linecap="round"/>
+    <line x1="248" y1="210" x2="265" y2="232" stroke="#E84343" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- HANDLEBARS -->
+    <line x1="248" y1="175" x2="248" y2="165" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+    <line x1="240" y1="165" x2="258" y2="165" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="240" cy="165" r="3" fill="#222"/>
+    <circle cx="258" cy="165" r="3" fill="#222"/>
+
+    <!-- SEAT -->
+    <line x1="210" y1="175" x2="205" y2="168" stroke="#333" stroke-width="4"/>
+    <rect x="193" y="163" width="28" height="7" rx="4" fill="#222"/>
+
+    <!-- PEDAL CRANK (rotating) -->
+    <g style="animation: pedal 0.6s linear infinite; transform-origin: 210px 207px;">
+      <circle cx="210" cy="207" r="8" fill="#555"/>
+      <line x1="210" y1="199" x2="210" y2="215" stroke="#444" stroke-width="4" stroke-linecap="round"/>
+      <!-- Pedals -->
+      <rect x="202" y="196" width="14" height="5" rx="2" fill="#222"/>
+      <rect x="202" y="211" width="14" height="5" rx="2" fill="#222"/>
+    </g>
+
+    <!-- CHAIN RING -->
+    <circle cx="210" cy="207" r="18" fill="none" stroke="#888" stroke-width="2"/>
+
+    <!-- === PELICAN BODY === -->
+
+    <!-- Legs (connecting pelican to pedals) -->
+    <line x1="210" y1="200" x2="203" y2="215" stroke="#FF8C00" stroke-width="4" stroke-linecap="round"/>
+    <line x1="210" y1="200" x2="217" y2="215" stroke="#FF8C00" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Body -->
+    <ellipse cx="210" cy="165" rx="30" ry="22" fill="white" stroke="#ddd" stroke-width="1"/>
+
+    <!-- Wing (left - flapping) -->
+    <g style="animation: wingFlap 0.5s ease-in-out infinite; transform-origin: 190px 165px;">
+      <ellipse cx="183" cy="165" rx="20" ry="10" fill="#e8e8e8" stroke="#ccc" stroke-width="1" transform="rotate(-10, 190, 165)"/>
+    </g>
+
+    <!-- Wing (right) -->
+    <g style="animation: wingFlap 0.5s ease-in-out infinite; transform-origin: 230px 165px; animation-delay: 0.25s;">
+      <ellipse cx="237" cy="165" rx="20" ry="10" fill="#e8e8e8" stroke="#ccc" stroke-width="1" transform="rotate(10, 230, 165)"/>
+    </g>
+
+    <!-- Neck -->
+    <ellipse cx="210" cy="143" rx="13" ry="16" fill="white" stroke="#ddd" stroke-width="1"/>
+
+    <!-- Head -->
+    <ellipse cx="218" cy="125" rx="16" ry="13" fill="white" stroke="#ddd" stroke-width="1"/>
+
+    <!-- Eye -->
+    <circle cx="224" cy="121" r="4" fill="#333"/>
+    <circle cx="225" cy="120" r="1.5" fill="white"/>
+
+    <!-- Upper bill -->
+    <path d="M 230 125 Q 258 122 260 128 Q 258 131 230 130 Z" fill="#FF8C00"/>
+
+    <!-- Lower bill / pouch -->
+    <g style="animation: pouchWobble 0.5s ease-in-out infinite; transform-origin: 245px 132px;">
+      <path d="M 230 130 Q 258 131 260 128 Q 262 138 240 142 Q 228 140 230 130 Z" fill="#FFB347"/>
+    </g>
+
+    <!-- Helmet (cute touch) -->
+    <ellipse cx="218" cy="115" rx="17" ry="9" fill="#E84343"/>
+    <rect x="201" y="114" width="34" height="5" rx="2" fill="#C0392B"/>
+
+    <!-- Helmet strap -->
+    <line x1="208" y1="123" x2="207" y2="128" stroke="#C0392B" stroke-width="1.5"/>
+
+  </g>
+  <!-- END of bobbing group -->
+
+  <!-- Caption -->
+  <text x="200" y="290" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#333" font-weight="bold">🚴 Pelican Express! 🦤</text>
+
+</svg>

@@ -1,0 +1,162 @@
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="800" height="600" fill="#87CEEB"/>
+  <circle cx="700" cy="100" r="40" fill="#FFD700" opacity="0.8"/>
+  
+  <!-- Ground -->
+  <rect x="0" y="500" width="800" height="100" fill="#90EE90"/>
+  
+  <!-- Bicycle Group (animated to move across screen) -->
+  <g id="bicycle-group">
+    <animateTransform
+      attributeName="transform"
+      type="translate"
+      from="-200 0"
+      to="900 0"
+      dur="10s"
+      repeatCount="indefinite"/>
+    
+    <!-- Bicycle Frame -->
+    <g id="bicycle">
+      <!-- Back Wheel -->
+      <g id="back-wheel">
+        <circle cx="250" cy="450" r="50" fill="none" stroke="#333" stroke-width="8"/>
+        <circle cx="250" cy="450" r="5" fill="#333"/>
+        <!-- Spokes -->
+        <line x1="250" y1="450" x2="250" y2="400" stroke="#666" stroke-width="2"/>
+        <line x1="250" y1="450" x2="300" y2="450" stroke="#666" stroke-width="2"/>
+        <line x1="250" y1="450" x2="250" y2="500" stroke="#666" stroke-width="2"/>
+        <line x1="250" y1="450" x2="200" y2="450" stroke="#666" stroke-width="2"/>
+        <!-- Wheel rotation animation -->
+        <animateTransform
+          attributeName="transform"
+          type="rotate"
+          from="0 250 450"
+          to="360 250 450"
+          dur="1s"
+          repeatCount="indefinite"/>
+      </g>
+      
+      <!-- Front Wheel -->
+      <g id="front-wheel">
+        <circle cx="450" cy="450" r="50" fill="none" stroke="#333" stroke-width="8"/>
+        <circle cx="450" cy="450" r="5" fill="#333"/>
+        <!-- Spokes -->
+        <line x1="450" y1="450" x2="450" y2="400" stroke="#666" stroke-width="2"/>
+        <line x1="450" y1="450" x2="500" y2="450" stroke="#666" stroke-width="2"/>
+        <line x1="450" y1="450" x2="450" y2="500" stroke="#666" stroke-width="2"/>
+        <line x1="450" y1="450" x2="400" y2="450" stroke="#666" stroke-width="2"/>
+        <!-- Wheel rotation animation -->
+        <animateTransform
+          attributeName="transform"
+          type="rotate"
+          from="0 450 450"
+          to="360 450 450"
+          dur="1s"
+          repeatCount="indefinite"/>
+      </g>
+      
+      <!-- Frame -->
+      <line x1="250" y1="450" x2="320" y2="380" stroke="#E63946" stroke-width="10"/>
+      <line x1="320" y1="380" x2="350" y2="320" stroke="#E63946" stroke-width="10"/>
+      <line x1="320" y1="380" x2="420" y2="380" stroke="#E63946" stroke-width="10"/>
+      <line x1="420" y1="380" x2="450" y2="450" stroke="#E63946" stroke-width="10"/>
+      <line x1="420" y1="380" x2="450" y2="320" stroke="#E63946" stroke-width="10"/>
+      
+      <!-- Seat -->
+      <ellipse cx="320" cy="370" rx="25" ry="12" fill="#1D3557"/>
+      
+      <!-- Handlebars -->
+      <line x1="450" y1="320" x2="470" y2="310" stroke="#333" stroke-width="6"/>
+      <line x1="470" y1="310" x2="490" y2="315" stroke="#333" stroke-width="6"/>
+      
+      <!-- Pedals (animated) -->
+      <g id="pedals">
+        <circle cx="350" cy="420" r="8" fill="#FFB703"/>
+        <circle cx="350" cy="340" r="8" fill="#FFB703"/>
+        <animateTransform
+          attributeName="transform"
+          type="rotate"
+          from="0 350 380"
+          to="360 350 380"
+          dur="1s"
+          repeatCount="indefinite"/>
+      </g>
+    </g>
+    
+    <!-- Pelican -->
+    <g id="pelican">
+      <!-- Body -->
+      <ellipse cx="350" cy="300" rx="45" ry="55" fill="#F8F9FA">
+        <animate attributeName="cy" values="300;295;300" dur="1s" repeatCount="indefinite"/>
+      </ellipse>
+      
+      <!-- Wing (flapping) -->
+      <ellipse cx="320" cy="300" rx="30" ry="15" fill="#E9ECEF">
+        <animate attributeName="ry" values="15;25;15" dur="0.8s" repeatCount="indefinite"/>
+        <animate attributeName="cy" values="300;295;300" dur="1s" repeatCount="indefinite"/>
+      </ellipse>
+      
+      <!-- Legs on pedals -->
+      <line x1="345" y1="340" x2="350" y2="420" stroke="#FFA500" stroke-width="4">
+        <animate attributeName="y2" values="420;340;420" dur="1s" repeatCount="indefinite"/>
+      </line>
+      <line x1="355" y1="340" x2="350" y2="340" stroke="#FFA500" stroke-width="4">
+        <animate attributeName="y2" values="340;420;340" dur="1s" repeatCount="indefinite"/>
+      </line>
+      
+      <!-- Neck -->
+      <path d="M 365 280 Q 390 260 400 240" fill="none" stroke="#F8F9FA" stroke-width="18"/>
+      
+      <!-- Head -->
+      <ellipse cx="405" cy="230" rx="25" ry="28" fill="#F8F9FA">
+        <animate attributeName="cy" values="230;227;230" dur="1s" repeatCount="indefinite"/>
+      </ellipse>
+      
+      <!-- Eye -->
+      <circle cx="415" cy="225" r="4" fill="#000">
+        <animate attributeName="cy" values="225;222;225" dur="1s" repeatCount="indefinite"/>
+      </circle>
+      
+      <!-- Beak/Pouch -->
+      <path d="M 420 235 L 480 240 L 475 255 L 420 250 Z" fill="#FFA500">
+        <animate attributeName="d" 
+          values="M 420 235 L 480 240 L 475 255 L 420 250 Z;
+                  M 420 232 L 480 237 L 475 252 L 420 247 Z;
+                  M 420 235 L 480 240 L 475 255 L 420 250 Z" 
+          dur="1s" repeatCount="indefinite"/>
+      </path>
+      <path d="M 420 235 L 475 255 L 470 265 L 420 255 Z" fill="#FF8C00" opacity="0.8">
+        <animate attributeName="d" 
+          values="M 420 235 L 475 255 L 470 265 L 420 255 Z;
+                  M 420 232 L 475 252 L 470 262 L 420 252 Z;
+                  M 420 235 L 475 255 L 470 265 L 420 255 Z" 
+          dur="1s" repeatCount="indefinite"/>
+      </path>
+      
+      <!-- Upper beak -->
+      <path d="M 420 232 L 485 235 L 480 240 L 420 235 Z" fill="#FF8C00">
+        <animate attributeName="d" 
+          values="M 420 232 L 485 235 L 480 240 L 420 235 Z;
+                  M 420 229 L 485 232 L 480 237 L 420 232 Z;
+                  M 420 232 L 485 235 L 480 240 L 420 235 Z" 
+          dur="1s" repeatCount="indefinite"/>
+      </path>
+      
+      <!-- Tail -->
+      <path d="M 310 320 L 285 335 L 295 325 Z" fill="#E9ECEF">
+        <animate attributeName="d" 
+          values="M 310 320 L 285 335 L 295 325 Z;
+                  M 310 315 L 285 330 L 295 320 Z;
+                  M 310 320 L 285 335 L 295 325 Z" 
+          dur="1s" repeatCount="indefinite"/>
+      </path>
+    </g>
+  </g>
+  
+  <!-- Clouds -->
+  <ellipse cx="150" cy="100" rx="40" ry="25" fill="white" opacity="0.7"/>
+  <ellipse cx="180" cy="95" rx="35" ry="22" fill="white" opacity="0.7"/>
+  <ellipse cx="500" cy="120" rx="50" ry="30" fill="white" opacity="0.7"/>
+  <ellipse cx="540" cy="115" rx="40" ry="25" fill="white" opacity="0.7"/>
+</svg>

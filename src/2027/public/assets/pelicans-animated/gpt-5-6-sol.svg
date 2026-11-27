@@ -1,0 +1,380 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="800" height="500" viewBox="0 0 800 500"
+     role="img" aria-labelledby="title description">
+  <title id="title">Pelican riding a bicycle</title>
+  <desc id="description">
+    An animated pelican pedals a red bicycle while the wheels spin,
+    its wing flaps, and the road moves beneath it.
+  </desc>
+
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#78d7ff"/>
+      <stop offset="1" stop-color="#e7f9ff"/>
+    </linearGradient>
+
+    <linearGradient id="pouch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd166"/>
+      <stop offset="1" stop-color="#f4a261"/>
+    </linearGradient>
+
+    <linearGradient id="bikePaint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff5a5f"/>
+      <stop offset="1" stop-color="#c9184a"/>
+    </linearGradient>
+
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+
+    <style>
+      .rider {
+        animation: bob 0.5s ease-in-out infinite alternate;
+        transform-origin: 390px 245px;
+      }
+
+      .wing {
+        animation: flap 0.55s ease-in-out infinite alternate;
+        transform-box: fill-box;
+        transform-origin: 25% 25%;
+      }
+
+      .tail-feather {
+        animation: tail 0.45s ease-in-out infinite alternate;
+        transform-origin: 300px 210px;
+      }
+
+      .cloud {
+        animation: cloudMove 14s linear infinite;
+      }
+
+      .cloud.slow {
+        animation-duration: 21s;
+        animation-delay: -8s;
+      }
+
+      .road-lines {
+        animation: roadMove 0.75s linear infinite;
+      }
+
+      .bell {
+        animation: ring 0.45s ease-in-out infinite alternate;
+        transform-origin: 506px 264px;
+      }
+
+      @keyframes bob {
+        from { transform: translateY(0); }
+        to   { transform: translateY(-5px) rotate(-0.6deg); }
+      }
+
+      @keyframes flap {
+        from { transform: rotate(5deg); }
+        to   { transform: rotate(-14deg); }
+      }
+
+      @keyframes tail {
+        from { transform: rotate(-3deg); }
+        to   { transform: rotate(5deg); }
+      }
+
+      @keyframes cloudMove {
+        from { transform: translateX(0); }
+        to   { transform: translateX(-950px); }
+      }
+
+      @keyframes roadMove {
+        from { transform: translateX(0); }
+        to   { transform: translateX(-120px); }
+      }
+
+      @keyframes ring {
+        from { transform: rotate(-8deg); }
+        to   { transform: rotate(8deg); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .rider, .wing, .tail-feather, .cloud, .road-lines, .bell {
+          animation-play-state: paused;
+        }
+      }
+    </style>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <circle cx="695" cy="82" r="42" fill="#ffe685" opacity="0.95"/>
+
+  <!-- Moving clouds -->
+  <g class="cloud" fill="#fff" opacity="0.85">
+    <g transform="translate(80 78)">
+      <ellipse cx="0" cy="20" rx="54" ry="20"/>
+      <circle cx="-24" cy="5" r="23"/>
+      <circle cx="9" cy="-2" r="31"/>
+      <circle cx="38" cy="10" r="22"/>
+    </g>
+    <g transform="translate(880 115)">
+      <ellipse cx="0" cy="20" rx="60" ry="21"/>
+      <circle cx="-28" cy="5" r="24"/>
+      <circle cx="8" cy="-4" r="33"/>
+      <circle cx="41" cy="10" r="23"/>
+    </g>
+  </g>
+
+  <g class="cloud slow" fill="#fff" opacity="0.65">
+    <g transform="translate(570 165) scale(.7)">
+      <ellipse cx="0" cy="20" rx="60" ry="21"/>
+      <circle cx="-28" cy="5" r="24"/>
+      <circle cx="8" cy="-4" r="33"/>
+      <circle cx="41" cy="10" r="23"/>
+    </g>
+    <g transform="translate(1450 130) scale(.8)">
+      <ellipse cx="0" cy="20" rx="60" ry="21"/>
+      <circle cx="-28" cy="5" r="24"/>
+      <circle cx="8" cy="-4" r="33"/>
+      <circle cx="41" cy="10" r="23"/>
+    </g>
+  </g>
+
+  <!-- Landscape -->
+  <path d="M0 337 Q115 270 235 337 T480 332 T800 322 V500 H0Z"
+        fill="#8bd17c"/>
+  <path d="M0 361 Q150 316 315 360 T640 348 T850 350 V500 H0Z"
+        fill="#54b86b"/>
+
+  <!-- Road -->
+  <rect x="0" y="412" width="800" height="88" fill="#495057"/>
+  <rect x="0" y="412" width="800" height="6" fill="#f6bd60"/>
+  <g class="road-lines" fill="#fff5c3">
+    <rect x="-80" y="454" width="70" height="8" rx="4"/>
+    <rect x="40" y="454" width="70" height="8" rx="4"/>
+    <rect x="160" y="454" width="70" height="8" rx="4"/>
+    <rect x="280" y="454" width="70" height="8" rx="4"/>
+    <rect x="400" y="454" width="70" height="8" rx="4"/>
+    <rect x="520" y="454" width="70" height="8" rx="4"/>
+    <rect x="640" y="454" width="70" height="8" rx="4"/>
+    <rect x="760" y="454" width="70" height="8" rx="4"/>
+    <rect x="880" y="454" width="70" height="8" rx="4"/>
+  </g>
+
+  <!-- Ground shadow -->
+  <ellipse cx="404" cy="429" rx="260" ry="18"
+           fill="#17202a" opacity=".25" filter="url(#shadow)"/>
+
+  <!-- Bicycle -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Rear wheel -->
+    <g>
+      <circle cx="235" cy="385" r="78" fill="#dff7ff"
+              fill-opacity=".16" stroke="#263238" stroke-width="10"/>
+      <g stroke="#718096" stroke-width="2.5">
+        <line x1="235" y1="385" x2="235" y2="307"/>
+        <line x1="235" y1="385" x2="235" y2="463"/>
+        <line x1="235" y1="385" x2="157" y2="385"/>
+        <line x1="235" y1="385" x2="313" y2="385"/>
+        <line x1="235" y1="385" x2="180" y2="330"/>
+        <line x1="235" y1="385" x2="290" y2="440"/>
+        <line x1="235" y1="385" x2="290" y2="330"/>
+        <line x1="235" y1="385" x2="180" y2="440"/>
+        <animateTransform attributeName="transform"
+                          type="rotate"
+                          from="0 235 385"
+                          to="360 235 385"
+                          dur="1s"
+                          repeatCount="indefinite"/>
+      </g>
+      <circle cx="235" cy="385" r="9" fill="#f8f9fa"
+              stroke="#263238" stroke-width="4"/>
+    </g>
+
+    <!-- Front wheel -->
+    <g>
+      <circle cx="570" cy="385" r="78" fill="#dff7ff"
+              fill-opacity=".16" stroke="#263238" stroke-width="10"/>
+      <g stroke="#718096" stroke-width="2.5">
+        <line x1="570" y1="385" x2="570" y2="307"/>
+        <line x1="570" y1="385" x2="570" y2="463"/>
+        <line x1="570" y1="385" x2="492" y2="385"/>
+        <line x1="570" y1="385" x2="648" y2="385"/>
+        <line x1="570" y1="385" x2="515" y2="330"/>
+        <line x1="570" y1="385" x2="625" y2="440"/>
+        <line x1="570" y1="385" x2="625" y2="330"/>
+        <line x1="570" y1="385" x2="515" y2="440"/>
+        <animateTransform attributeName="transform"
+                          type="rotate"
+                          from="0 570 385"
+                          to="360 570 385"
+                          dur="1s"
+                          repeatCount="indefinite"/>
+      </g>
+      <circle cx="570" cy="385" r="9" fill="#f8f9fa"
+              stroke="#263238" stroke-width="4"/>
+    </g>
+
+    <!-- Bicycle frame -->
+    <g fill="none" stroke="url(#bikePaint)" stroke-width="11">
+      <path d="M235 385 L345 286 L395 385 Z"/>
+      <path d="M345 286 L495 298 L395 385 Z"/>
+      <path d="M395 385 L570 385"/>
+      <path d="M495 298 L570 385"/>
+    </g>
+
+    <!-- Front fork and handlebars -->
+    <path d="M570 385 L500 279 L489 255"
+          fill="none" stroke="#36454f" stroke-width="8"/>
+    <path d="M488 256 Q506 247 526 257"
+          fill="none" stroke="#36454f" stroke-width="8"/>
+    <path d="M523 257 l14 0"
+          fill="none" stroke="#222" stroke-width="10"/>
+
+    <!-- Bell -->
+    <g class="bell">
+      <path d="M503 256 q8-15 17 0Z"
+            fill="#ffd166" stroke="#6c4f10" stroke-width="2"/>
+      <circle cx="512" cy="253" r="2.5" fill="#6c4f10"/>
+    </g>
+
+    <!-- Seat -->
+    <path d="M323 278 Q350 269 376 278"
+          fill="none" stroke="#47352d" stroke-width="14"/>
+    <path d="M350 282 L395 385"
+          fill="none" stroke="#36454f" stroke-width="7"/>
+
+    <!-- Chain ring -->
+    <circle cx="395" cy="385" r="24" fill="#f8f9fa"
+            stroke="#36454f" stroke-width="5"/>
+    <path d="M395 385 L235 385"
+          fill="none" stroke="#6b4f3a" stroke-width="3" opacity=".85"/>
+
+    <!-- Rotating crank and pedals -->
+    <g>
+      <line x1="373" y1="385" x2="417" y2="385"
+            stroke="#263238" stroke-width="6"/>
+      <rect x="359" y="379" width="22" height="8" rx="4" fill="#263238"/>
+      <rect x="409" y="379" width="22" height="8" rx="4" fill="#263238"/>
+      <animateTransform attributeName="transform"
+                        type="rotate"
+                        from="0 395 385"
+                        to="360 395 385"
+                        dur="1s"
+                        repeatCount="indefinite"/>
+    </g>
+  </g>
+
+  <!-- Pelican -->
+  <g class="rider">
+    <!-- Tail feathers -->
+    <g class="tail-feather" fill="#edf3f5" stroke="#70838c" stroke-width="3">
+      <path d="M311 191 Q263 172 243 193 Q273 209 319 213Z"/>
+      <path d="M310 205 Q261 202 248 224 Q279 232 322 221Z"/>
+    </g>
+
+    <!-- Legs behind body -->
+    <path d="M374 239 Q371 309 417 385"
+          fill="none" stroke="#d88a2d" stroke-width="12">
+      <animate attributeName="d"
+               dur="1s"
+               repeatCount="indefinite"
+               values="
+                 M374 239 Q371 309 417 385;
+                 M374 239 Q403 316 395 407;
+                 M374 239 Q420 310 373 385;
+                 M374 239 Q391 299 395 363;
+                 M374 239 Q371 309 417 385"/>
+    </path>
+
+    <path d="M415 235 Q438 309 373 385"
+          fill="none" stroke="#e39a3b" stroke-width="12">
+      <animate attributeName="d"
+               dur="1s"
+               repeatCount="indefinite"
+               values="
+                 M415 235 Q438 309 373 385;
+                 M415 235 Q407 299 395 363;
+                 M415 235 Q390 309 417 385;
+                 M415 235 Q381 316 395 407;
+                 M415 235 Q438 309 373 385"/>
+    </path>
+
+    <!-- Feet -->
+    <path d="M405 385 l25 0" stroke="#e39a3b" stroke-width="10">
+      <animate attributeName="d"
+               dur="1s"
+               repeatCount="indefinite"
+               values="
+                 M405 385 l25 0;
+                 M383 407 l25 0;
+                 M361 385 l25 0;
+                 M383 363 l25 0;
+                 M405 385 l25 0"/>
+    </path>
+
+    <path d="M361 385 l25 0" stroke="#d88a2d" stroke-width="10">
+      <animate attributeName="d"
+               dur="1s"
+               repeatCount="indefinite"
+               values="
+                 M361 385 l25 0;
+                 M383 363 l25 0;
+                 M405 385 l25 0;
+                 M383 407 l25 0;
+                 M361 385 l25 0"/>
+    </path>
+
+    <!-- Neck behind body -->
+    <path d="M403 198
+             Q422 164 431 123
+             Q436 96 460 88
+             Q478 84 491 99
+             Q464 107 459 132
+             Q453 177 438 213Z"
+          fill="#fffdf5" stroke="#60727b" stroke-width="4"/>
+
+    <!-- Body -->
+    <ellipse cx="373" cy="205" rx="78" ry="59"
+             fill="#fffdf5" stroke="#60727b" stroke-width="4"/>
+
+    <!-- Wing -->
+    <g class="wing">
+      <path d="M331 178
+               Q369 158 418 187
+               Q402 232 344 244
+               Q322 217 331 178Z"
+            fill="#dce8eb" stroke="#60727b" stroke-width="4"/>
+      <path d="M345 191 Q376 177 404 194"
+            fill="none" stroke="#a7bbc1" stroke-width="4"/>
+      <path d="M344 207 Q374 193 398 207"
+            fill="none" stroke="#a7bbc1" stroke-width="4"/>
+      <path d="M350 222 Q374 211 390 220"
+            fill="none" stroke="#a7bbc1" stroke-width="4"/>
+    </g>
+
+    <!-- Head -->
+    <ellipse cx="463" cy="91" rx="34" ry="31"
+             fill="#fffdf5" stroke="#60727b" stroke-width="4"/>
+
+    <!-- Beak and pouch -->
+    <path d="M477 88
+             Q552 82 656 104
+             Q575 112 482 109Z"
+          fill="#f4a261" stroke="#8a5a27" stroke-width="4"/>
+
+    <path d="M482 108
+             Q557 111 650 105
+             Q593 146 506 139
+             Q489 130 482 108Z"
+          fill="url(#pouch)" stroke="#8a5a27" stroke-width="4"/>
+
+    <!-- Eye -->
+    <circle cx="467" cy="82" r="7" fill="#17202a"/>
+    <circle cx="469" cy="79" r="2.3" fill="#fff"/>
+
+    <!-- Happy cheek -->
+    <circle cx="451" cy="102" r="5" fill="#f7a6a6" opacity=".6"/>
+
+    <!-- Feather tuft -->
+    <path d="M444 66 q-13-17-23-5
+             M450 65 q-4-20-17-18
+             M457 64 q5-18-8-21"
+          fill="none" stroke="#60727b" stroke-width="4"/>
+  </g>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+  <rect width="640" height="420" fill="#bfe8ff"/>
+  <circle cx="540" cy="70" r="42" fill="#ffd94d"/>
+  <path d="M0 330 H640" stroke="#3f7d3a" stroke-width="14" stroke-linecap="round"/>
+  <ellipse cx="320" cy="332" rx="270" ry="10" fill="#2e6b2a" opacity=".35"/>
+
+  <!-- bicycle -->
+  <g stroke="#222" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 170 315" to="360 170 315" dur="1.1s" repeatCount="indefinite"/>
+      <circle cx="170" cy="315" r="58" fill="none"/>
+      <path d="M170 257 V373 M112 315 H228 M126 271 L214 359 M214 271 L126 359" stroke-width="4"/>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 470 315" to="360 470 315" dur="1.1s" repeatCount="indefinite"/>
+      <circle cx="470" cy="315" r="58" fill="none"/>
+      <path d="M470 257 V373 M412 315 H528 M426 271 L514 359 M514 271 L426 359" stroke-width="4"/>
+    </g>
+    <path d="M170 315 L285 230 H430 L470 315"/>
+    <path d="M285 230 L250 315"/>
+    <path d="M430 230 L470 315"/>
+    <path d="M260 205 h70" stroke-width="10"/>
+    <path d="M430 185 q35 -12 45 20 l18 38"/>
+    <circle cx="345" cy="315" r="18" fill="#444" stroke="#222"/>
+  </g>
+
+  <!-- pelican rider -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 -10; 0 0" keyTimes="0;0.5;1" dur="1.1s" repeatCount="indefinite"/>
+    <ellipse cx="330" cy="170" rx="78" ry="42" fill="#f6fbff" stroke="#17324a" stroke-width="5"/>
+    <circle cx="405" cy="128" r="28" fill="#f6fbff" stroke="#17324a" stroke-width="5"/>
+    <path d="M425 128 Q560 126 585 164 Q520 176 425 152 Z" fill="#ffb63d" stroke="#17324a" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="412" cy="120" r="5" fill="#17324a"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-12 335 165; 18 335 165; -12 335 165" dur="1.1s" repeatCount="indefinite"/>
+      <path d="M300 160 Q245 120 235 80 Q300 92 340 150 Z" fill="#dbe9f5" stroke="#17324a" stroke-width="5"/>
+    </g>
+    <path d="M300 205 q-30 25 -20 62" stroke="#ffb63d" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M335 205 q25 30 55 52" stroke="#ffb63d" stroke-width="9" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- motion lines -->
+  <g stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".75">
+    <animate attributeName="x1" values="40;110;40" dur="1.1s" repeatCount="indefinite"/>
+    <line x1="40" y1="230" x2="120" y2="230"/>
+    <line x1="60" y1="275" x2="145" y2="275"/>
+    <line x1="35" y1="320" x2="105" y2="320"/>
+  </g>
+</svg>

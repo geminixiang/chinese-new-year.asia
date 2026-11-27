@@ -1,5 +1,5 @@
 import { PELICANS, PELICAN_DATE } from "./pelican-data.js";
-import { $, $$ } from "./util.js";
+import { $, $$, copyText, reducedMotion } from "./util.js";
 
 const MISSING_LABELS = [
   ["gone", "這個帳號已經叫不到"],
@@ -9,7 +9,24 @@ const MISSING_LABELS = [
   ["unsafe", "SVG 裡有不該有的東西，沒有收錄"]
 ];
 
-const source = (key) => `/assets/pelicans/${key}.svg`;
+function pick(entry, mode) {
+  if (mode === "animated" && entry.animated?.status === "ok") {
+    return {
+      src: `/assets/pelicans-animated/${entry.key}.svg`,
+      result: entry.animated,
+      note: entry.animated.moves || entry.animated.broken ? "" : "交了，但裡面沒有動畫"
+    };
+  }
+  return {
+    src: `/assets/pelicans/${entry.key}.svg`,
+    result: entry,
+    note: mode === "animated" ? "動畫版沒交出來，這張是靜止版" : ""
+  };
+}
+
+function describe(entry, mode) {
+  return `${entry.key} 畫的騎腳踏車的鵜鶘${mode === "animated" && entry.animated?.moves ? "（動畫）" : ""}`;
+}
 
 function card(entry, open) {
   const item = document.createElement("li");
@@ -17,28 +34,38 @@ function card(entry, open) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "pelican-card";
-  const image = document.createElement("img");
-  image.loading = "lazy";
-  image.decoding = "async";
-  image.width = 400;
-  image.height = 300;
-  image.alt = `${entry.key} 畫的騎腳踏車的鵜鶘`;
-  image.src = source(entry.key);
+  const frame = document.createElement("div");
   const name = document.createElement("span");
   name.textContent = entry.key;
   const detail = document.createElement("small");
-  detail.textContent = `${entry.seconds} 秒・${(entry.bytes / 1024).toFixed(1)} KB`;
-  image.addEventListener("error", () => {
-    const note = document.createElement("p");
-    note.textContent = "交出來的 SVG 語法有錯，瀏覽器打不開。";
-    image.replaceWith(note);
-    button.disabled = true;
-    item.classList.add("is-broken");
-  }, { once: true });
+  const note = document.createElement("em");
+  button.append(frame, name, detail, note);
   button.addEventListener("click", () => open(entry));
-  button.append(image, name, detail);
   item.append(button);
-  return item;
+
+  const show = (mode) => {
+    const { src, result, note: text } = pick(entry, mode);
+    const image = document.createElement("img");
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.width = 400;
+    image.height = 300;
+    image.alt = describe(entry, mode);
+    image.addEventListener("error", () => {
+      const broken = document.createElement("p");
+      broken.textContent = "交出來的 SVG 語法有錯，瀏覽器打不開。";
+      image.replaceWith(broken);
+      button.disabled = true;
+    }, { once: true });
+    button.disabled = false;
+    frame.replaceChildren(image);
+    if (result.broken) image.dispatchEvent(new Event("error"));
+    else image.src = src;
+    detail.textContent = `${result.seconds} 秒・${(result.bytes / 1024).toFixed(1)} KB`;
+    note.textContent = text;
+    note.hidden = !text;
+  };
+  return { item, show };
 }
 
 export function initPelicans() {
@@ -48,17 +75,53 @@ export function initPelicans() {
   const dialog = $("#ai-dialog");
   const dialogImage = $("#ai-dialog-image");
   const dialogName = $("#ai-dialog-name");
+  const summary = $("#ai-summary");
   const drawn = PELICANS.filter((entry) => entry.status === "ok");
+  const hasAnimated = drawn.some((entry) => entry.animated?.status === "ok");
+  let mode = hasAnimated && !reducedMotion.matches ? "animated" : "still";
 
   const open = (entry) => {
     if (!dialog?.showModal) return;
-    dialogImage.src = source(entry.key);
-    dialogImage.alt = `${entry.key} 畫的騎腳踏車的鵜鶘`;
-    dialogName.textContent = `${entry.key}・${entry.seconds} 秒・${entry.tokens ?? "?"} tokens`;
+    const { src, result } = pick(entry, mode);
+    dialogImage.src = src;
+    dialogImage.alt = describe(entry, mode);
+    dialogName.textContent = `${entry.key}・${result.seconds} 秒・${result.tokens ?? "?"} tokens`;
     dialog.showModal();
   };
 
-  gallery.replaceChildren(...drawn.map((entry) => card(entry, open)));
+  const cards = drawn.map((entry) => card(entry, open));
+  gallery.replaceChildren(...cards.map(({ item }) => item));
+
+  const featured = $$("[data-pelican]").map((button) => ({
+    button,
+    image: $("img", button),
+    entry: PELICANS.find((item) => item.key === button.dataset.pelican)
+  })).filter(({ entry, image }) => entry && image);
+  featured.forEach(({ button, entry }) => button.addEventListener("click", () => open(entry)));
+
+  const modeButtons = $$("#ai-modes button");
+  const setMode = (next) => {
+    mode = next;
+    modeButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.mode === mode)));
+    cards.forEach(({ show }) => show(mode));
+    featured.forEach(({ image, entry }) => {
+      image.src = pick(entry, mode).src;
+      image.alt = describe(entry, mode);
+    });
+    if (!summary) return;
+    const date = PELICAN_DATE.replaceAll("-", "/");
+    if (mode === "animated") {
+      const moving = drawn.filter((entry) => entry.animated?.moves).length;
+      summary.textContent = `第二題要牠動起來：${drawn.length} 個模型裡，${moving} 個交出了會動的鵜鶘。測於 ${date}。點圖可以放大。`;
+    } else {
+      const opens = drawn.filter((entry) => !entry.broken).length;
+      summary.textContent = `${PELICANS.length} 個模型收到同一句話，${drawn.length} 個交了 SVG，其中 ${opens} 張打得開。測於 ${date}。點圖可以放大。`;
+    }
+  };
+  const modes = $("#ai-modes");
+  if (modes) modes.hidden = !hasAnimated;
+  modeButtons.forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
+  setMode(mode);
 
   missing.replaceChildren(...MISSING_LABELS.flatMap(([status, label]) => {
     const keys = PELICANS.filter((entry) => entry.status === status).map((entry) => entry.key);
@@ -72,25 +135,28 @@ export function initPelicans() {
     return [item];
   }));
 
-  const summary = $("#ai-summary");
-  if (summary) summary.textContent = `${PELICANS.length} 個模型收到同一句話，${drawn.length} 個交出了鵜鶘。測於 ${PELICAN_DATE.replaceAll("-", "/")}。點圖可以放大。`;
+  const promptStatus = $("#prompt-status");
+  $$("[data-copy-prompt]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const copied = await copyText(document.getElementById(button.dataset.copyPrompt).textContent);
+      button.textContent = copied ? "已複製 ✓" : "複製";
+      if (promptStatus) promptStatus.textContent = copied ? "已複製，貼給你的 AI 試試。" : "無法自動複製，請直接選取那句話。";
+      if (copied) setTimeout(() => { button.textContent = "複製"; }, 2000);
+    });
+  });
 
   const filters = $$("#ai-filters button");
   filters.forEach((button) => {
     button.addEventListener("click", () => {
       const family = button.dataset.family;
       filters.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
-      $$("li", gallery).forEach((item) => { item.hidden = family !== "all" && item.dataset.family !== family; });
+      cards.forEach(({ item }) => { item.hidden = family !== "all" && item.dataset.family !== family; });
     });
-  });
-
-  $$("[data-pelican]").forEach((button) => {
-    const entry = PELICANS.find((item) => item.key === button.dataset.pelican);
-    if (entry) button.addEventListener("click", () => open(entry));
   });
 
   dialog?.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
   });
+  dialog?.addEventListener("close", () => dialogImage.removeAttribute("src"));
   $("#ai-dialog-close")?.addEventListener("click", () => dialog.close());
 }

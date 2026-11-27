@@ -125,7 +125,7 @@ npm run render:rewind
 
 ### 鵜鶘測驗
 
-`tools/pelican/generate.mjs` 對一個 OpenAI 相容端點列出的所有文字模型送出同一句提示詞，每個模型只取第一次的回答、不重抽，這樣畫壞的也會留下來，才看得出差距。同一個模型的不同通道或推理強度只畫一次。模型交出的 SVG 是不可信的輸入：含 script、外部連結或內嵌資源的一律不收錄，頁面上也只用 `<img>` 載入。
+`tools/pelican/generate.mjs` 對一個 OpenAI 相容端點列出的所有文字模型出兩題（靜止的與會動的，差別只有 `animated` 一個字），每題只取第一次的回答、不重抽，這樣畫壞的也會留下來，才看得出差距。同一個模型的不同通道或推理強度只畫一次。模型交出的 SVG 是不可信的輸入：含 script、外部連結或內嵌資源的一律不收錄，頁面上也只用 `<img>` 載入。
 
 ```bash
 PELICAN_BASE_URL=... PELICAN_API_KEY=... npm run pelican
