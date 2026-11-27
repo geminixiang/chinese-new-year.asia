@@ -7,7 +7,7 @@ const PRESETS = [
   { top: "羊生勝利", upper: "不想上班想當羊", lower: "有草就吃有錢花", square: "躺" },
   { top: "羊光普照", upper: "少點加班多點陽氣", lower: "少點廢話多點年終", square: "旺" },
   { top: "羊眉吐氣", upper: "平日開會佯裝聽懂", lower: "過年打牌揚眉吐氣", square: "自摸" },
-  { top: "吉羊如意", upper: "早起搶票次次有位", lower: "過年買彩張張回本", square: "回本" },
+  { top: "吉羊如意", upper: "搶票次次都有位", lower: "刮刮樂張張回本", square: "回本" },
   { top: "喜氣羊羊", upper: "把春天牽回門裡", lower: "讓日子慢慢變暖", square: "安" }
 ];
 
