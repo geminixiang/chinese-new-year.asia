@@ -422,7 +422,7 @@ h2 em { font-style: normal; color: var(--red); font-size: 1.35em; }
 .day.is-lantern::after { background: var(--gold); border-color: var(--gold); }
 .day.is-past { opacity: .4; }
 .day.is-next h3::after {
-  content: "下一站";
+  content: attr(data-badge);
   margin-left: .6rem;
   padding: .1rem .55rem;
   border-radius: 999px;
@@ -433,7 +433,7 @@ h2 em { font-style: normal; color: var(--red); font-size: 1.35em; }
   letter-spacing: .12em;
   vertical-align: middle;
 }
-.day.is-today h3::after { content: "今天"; margin-left: .6rem; padding: .1rem .55rem; border-radius: 999px; background: var(--red); color: var(--cream); font-family: var(--sans); font-size: .68rem; vertical-align: middle; }
+.day.is-today h3::after { content: attr(data-badge); margin-left: .6rem; padding: .1rem .55rem; border-radius: 999px; background: var(--red); color: var(--cream); font-family: var(--sans); font-size: .68rem; vertical-align: middle; }
 .timeline-nav {
   display: flex;
   align-items: center;
@@ -515,7 +515,7 @@ h2 em { font-style: normal; color: var(--red); font-size: 1.35em; }
 .cal-row .holiday { background: var(--red); color: var(--cream); }
 .cal-row .newyear { background: var(--red-deep); box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--gold); z-index: 1; }
 .cal-row .is-today::after {
-  content: "今天";
+  content: attr(data-badge);
   position: absolute;
   top: -.5rem;
   right: -.3rem;
@@ -615,7 +615,7 @@ h2 em { font-style: normal; color: var(--red); font-size: 1.35em; }
 .phrases b { font-family: var(--serif); font-weight: 900; font-size: 1.55rem; letter-spacing: .08em; }
 .phrases span { font-size: .88rem; color: var(--ink-soft); }
 .phrases button::after {
-  content: "複製";
+  content: attr(data-action);
   position: absolute;
   right: .6rem;
   top: 1.6rem;
@@ -627,7 +627,7 @@ h2 em { font-style: normal; color: var(--red); font-size: 1.35em; }
 }
 .phrases button:hover, .phrases button:focus-visible { padding-left: .9rem; color: var(--red-deep); }
 .phrases button:hover::after, .phrases button:focus-visible::after { opacity: 1; }
-.phrases button.is-copied::after { content: "已複製 ✓"; opacity: 1; }
+.phrases button.is-copied::after { opacity: 1; }
 
 .thaw { max-width: 46rem; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
 .thaw-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
@@ -681,7 +681,7 @@ h2 em { font-style: normal; color: var(--red); font-size: 1.35em; }
 }
 .bingo-grid button:hover { transform: scale(1.03); }
 .bingo-grid button::after {
-  content: "中";
+  content: attr(data-stamp);
   position: absolute;
   inset: 12%;
   display: grid;
@@ -922,6 +922,7 @@ h2 em { font-style: normal; color: var(--red); font-size: 1.35em; }
 .maker h3 { font-family: var(--serif); font-weight: 900; font-size: clamp(1.5rem, 3vw, 2.1rem); }
 .maker header p { font-size: .88rem; color: var(--ink-soft); }
 .maker-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+.maker-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .maker figure { display: grid; gap: .6rem; align-content: start; }
 .maker figure button { padding: 0; border: 0; border-radius: .7rem; overflow: hidden; background: #fffdf7; box-shadow: 0 0 0 1px rgba(42, 29, 26, .15); transition: transform .2s var(--ease), box-shadow .2s; }
 .maker figure button:hover { box-shadow: 0 0 0 2px var(--red); }
@@ -1082,6 +1083,8 @@ h2 em { font-style: normal; color: var(--red); font-size: 1.35em; }
 @media (max-width: 860px) {
   .papercut-layout, .meme-layout, .faq-layout, .couplet-layout, .game-layout { grid-template-columns: minmax(0, 1fr); }
   .makers, .ai-missing li { grid-template-columns: minmax(0, 1fr); }
+  .maker-pair { max-width: 24rem; }
+  .maker-trio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .prompts li { grid-template-columns: minmax(0, 1fr) auto; }
   .prompts li b { grid-column: 1 / -1; }
   .fortune-layout { grid-template-columns: minmax(0, 1fr); justify-items: start; }

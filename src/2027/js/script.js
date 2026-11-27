@@ -173,11 +173,16 @@ function initTimeline() {
   days.forEach((day) => {
     const date = day.dataset.date;
     if (date < today) day.classList.add("is-past");
-    else if (date === today) day.classList.add("is-today");
-    else if (!next) next = day;
+    else if (date === today) {
+      day.classList.add("is-today");
+      $("h3", day).dataset.badge = "今天";
+    } else if (!next) next = day;
   });
   const focus = $(".is-today", track) ?? next;
-  if (next) next.classList.add("is-next");
+  if (next) {
+    next.classList.add("is-next");
+    $("h3", next).dataset.badge = "下一站";
+  }
   if (focus) {
     track.scrollLeft = Math.max(0, focus.offsetLeft - track.clientWidth * 0.18);
   }
@@ -226,7 +231,9 @@ function initTimeline() {
   });
 
   $$(".cal-row [data-date]").forEach((cell) => {
-    if (cell.dataset.date === today) cell.classList.add("is-today");
+    if (cell.dataset.date !== today) return;
+    cell.classList.add("is-today");
+    cell.dataset.badge = "今天";
   });
 }
 
@@ -698,12 +705,17 @@ function initPapercut() {
 function initPhrases() {
   const status = $("#phrase-status");
   $$("#phrase-list button").forEach((button) => {
+    const label = button.dataset.action;
     button.addEventListener("click", async () => {
       const copied = await copyText(button.dataset.copy);
       if (status) status.textContent = copied ? `已複製：「${button.dataset.copy}」` : "無法自動複製，請手動選取。";
       if (!copied) return;
+      button.dataset.action = "已複製 ✓";
       button.classList.add("is-copied");
-      window.setTimeout(() => button.classList.remove("is-copied"), 1800);
+      window.setTimeout(() => {
+        button.classList.remove("is-copied");
+        button.dataset.action = label;
+      }, 1800);
     });
   });
 }
@@ -793,7 +805,7 @@ function initBingo() {
     const buttons = $$("button", grid);
     const rows = [0, 1, 2, 3].map((row) => buttons
       .slice(row * 4, row * 4 + 4)
-      .map((button) => (button.getAttribute("aria-pressed") === "true" ? "🟥" : "⬜"))
+      .map((button) => (button.getAttribute("aria-pressed") === "true" ? "■" : "□"))
       .join(""));
     const copied = await copyText(`2027 過年生存賓果\n${rows.join("\n")}\n${summary}\nhttps://chinese-new-year.asia/#bingo`);
     if (status) status.textContent = copied ? "戰績已複製，去家族群組報平安吧。" : "無法自動複製。";
