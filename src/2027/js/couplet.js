@@ -1,14 +1,14 @@
 import { $, $$, canShareFiles, downloadCanvas, ensureFont, shareCanvas } from "./util.js";
 
 const PRESETS = [
-  { top: "羊裝沒事", upper: "親戚問話一律面議", lower: "紅包金額一律隨緣", square: "躺" },
-  { top: "先放假吧", upper: "羊羊得意班照上", lower: "喜氣洋洋錢照花", square: "福" },
-  { top: "勿擾過年", upper: "三羊開泰我開溜", lower: "五福臨門我關門", square: "勿擾" },
-  { top: "薪想事成", upper: "薪水不漲羊毛長", lower: "年終不多年假多", square: "發" },
-  { top: "羊生勝利", upper: "不想上班想當羊", lower: "有草就吃有覺睡", square: "羊" },
-  { top: "羊眉吐氣", upper: "揚眉吐氣靠年終", lower: "洋洋得意靠放假", square: "旺" },
-  { top: "羊光普照", upper: "一年到頭都在忙", lower: "三羊開泰才能躺", square: "春" },
-  { top: "喜氣羊羊", upper: "把春天牽回家", lower: "讓日子慢慢暖", square: "安" }
+  { top: "羊裝沒事", upper: "親戚問話一律面議", lower: "財神敲門一律歡迎", square: "面議" },
+  { top: "羊長而去", upper: "三羊開泰我先開溜", lower: "五福臨門順手關門", square: "勿擾" },
+  { top: "羊羊得意", upper: "工作佯裝很上進", lower: "過年洋洋收紅包", square: "發" },
+  { top: "羊生勝利", upper: "不想上班想當羊", lower: "有草就吃有錢花", square: "躺" },
+  { top: "羊光普照", upper: "少點加班多點陽氣", lower: "少點廢話多點年終", square: "旺" },
+  { top: "羊眉吐氣", upper: "平日開會佯裝聽懂", lower: "過年打牌揚眉吐氣", square: "自摸" },
+  { top: "吉羊如意", upper: "早起搶票次次有位", lower: "過年買彩張張回本", square: "回本" },
+  { top: "喜氣羊羊", upper: "把春天牽回門裡", lower: "讓日子慢慢變暖", square: "安" }
 ];
 
 const INKS = {
@@ -180,7 +180,7 @@ export function initCouplet() {
     button.setAttribute("aria-pressed", "false");
     button.addEventListener("click", () => {
       applyPreset(index);
-      if (status) status.textContent = `換成「${preset.top}」。字都可以自己改。`;
+      if (status) status.textContent = `已換上「${preset.top}」。`;
     });
     presetBox.append(button);
   });
@@ -206,13 +206,13 @@ export function initCouplet() {
     let next = presetIndex;
     while (next === presetIndex) next = Math.floor(Math.random() * PRESETS.length);
     applyPreset(next);
-    if (status) status.textContent = `幫你想了一副「${PRESETS[next].top}」。`;
+    if (status) status.textContent = `這副叫「${PRESETS[next].top}」。`;
   });
 
   $("#couplet-download")?.addEventListener("click", async () => {
     await draw();
     const saved = await downloadCanvas(canvas, "2027-羊年春聯.png");
-    if (status) status.textContent = saved ? "已下載。印出來貼門上，或直接傳到家族群組。" : "下載失敗，請長按圖片另存。";
+    if (status) status.textContent = saved ? "存好了，貼門上或丟家族群組都行。" : "下載失敗，請長按圖片另存。";
   });
 
   if (shareButton && canShareFiles()) {
