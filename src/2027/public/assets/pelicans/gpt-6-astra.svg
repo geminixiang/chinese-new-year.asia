@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">Pelican riding a bicycle</title>
+  <desc id="desc">A cheerful white pelican with a long orange bill pedals a teal bicycle beneath a sunny sky.</desc>
+
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#dff5ff"/>
+      <stop offset="1" stop-color="#fffaf0"/>
+    </linearGradient>
+    <linearGradient id="pouch" x2="0" y2="1">
+      <stop stop-color="#ffc76b"/>
+      <stop offset="1" stop-color="#ef9545"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sunny seaside backdrop -->
+  <rect width="800" height="600" rx="24" fill="url(#sky)"/>
+  <circle cx="674" cy="100" r="43" fill="#ffdc79"/>
+  <g fill="#fff" opacity=".85">
+    <path d="M77 135c-9-25 26-43 43-23 6-36 59-36 66 0 29-9 47 23 27 36H83Z"/>
+    <path d="M460 81c-5-19 20-31 32-18 9-26 46-20 48 6 20-4 30 17 17 27h-87Z"/>
+  </g>
+  <path d="M0 471Q190 449 389 474T800 463V600H0Z" fill="#d8eacb"/>
+  <ellipse cx="403" cy="522" rx="287" ry="19" fill="#a5bba5" opacity=".35"/>
+
+  <!-- Wheels -->
+  <g stroke-linecap="round">
+    <g fill="#f9fcf8" stroke="#293c4c" stroke-width="11">
+      <circle cx="224" cy="425" r="97"/>
+      <circle cx="591" cy="425" r="97"/>
+    </g>
+    <g fill="none" stroke="#a9bdc4" stroke-width="2.5">
+      <circle cx="224" cy="425" r="83"/>
+      <circle cx="591" cy="425" r="83"/>
+      <path d="M224 342v166m-83-83h166m-142-59 118 118m-118 0 118-118
+               M591 342v166m-83-83h166m-142-59 118 118m-118 0 118-118"/>
+    </g>
+
+    <!-- Far pedal and leg -->
+    <path d="M371 294l62 61-48 55" fill="none" stroke="#dc9144" stroke-width="13" stroke-linejoin="round"/>
+    <path d="M386 404l-19 12 40 4-8-13" fill="#eda44e" stroke="#a86733" stroke-width="3"/>
+    <path d="M365 423l28-13" stroke="#526776" stroke-width="7"/>
+
+    <!-- Bicycle frame -->
+    <g fill="none" stroke="#178f98" stroke-width="10" stroke-linejoin="round">
+      <path d="M224 425l96-137 71 137H224l96-137 220-6-149 143"/>
+      <path d="M540 282l51 143"/>
+      <path d="M320 288l-12-37"/>
+    </g>
+    <path d="M535 282l-15-54 39-16" fill="none" stroke="#597482" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M550 214l24-7" stroke="#293c4c" stroke-width="11"/>
+    <path d="M282 252q28-10 62-2" stroke="#293c4c" stroke-width="15"/>
+    <g fill="#e3edef" stroke="#526776" stroke-width="4">
+      <circle cx="224" cy="425" r="9"/>
+      <circle cx="591" cy="425" r="9"/>
+      <circle cx="391" cy="425" r="23"/>
+    </g>
+    <path d="M391 425l37 27" stroke="#526776" stroke-width="7"/>
+    <path d="M412 455h38" stroke="#293c4c" stroke-width="8"/>
+  </g>
+
+  <!-- Pelican tail -->
+  <path d="M285 241l-60-29 20 37-30-3 61 40" fill="#f7faf9" stroke="#354958" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Pelican body and long neck -->
+  <path d="M284 273
+           C258 251 260 208 291 188
+           C319 170 349 179 373 192
+           C394 203 410 194 411 174
+           L410 127
+           C407 89 430 68 460 75
+           C487 81 496 104 486 127
+           C477 146 455 150 450 166
+           C443 187 458 209 444 242
+           C430 276 399 298 359 301
+           C330 304 302 294 284 273Z"
+        fill="#fffdf6" stroke="#354958" stroke-width="4"/>
+
+  <!-- Shaded breast -->
+  <path d="M435 151c-18 36 11 53-9 87-19 34-56 49-94 48 44 22 97-2 112-44 11-32-1-54 6-76 4-10 12-17 23-23Z"
+        fill="#e1e9e8"/>
+
+  <!-- Wing reaching toward the handlebars -->
+  <path d="M307 210
+           C336 194 369 212 399 234
+           C431 249 467 237 507 216
+           L532 215
+           C504 249 460 269 418 269
+           C376 273 340 259 307 241"
+        fill="#edf2ef" stroke="#354958" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="none" stroke="#b0c1c2" stroke-width="3" stroke-linecap="round">
+    <path d="M322 222q43 28 83 30"/>
+    <path d="M320 234q39 27 70 26"/>
+    <path d="M442 253q36-6 61-23"/>
+  </g>
+
+  <!-- Near leg and webbed foot -->
+  <path d="M359 291l-14 61 76 79" fill="none" stroke="#354958" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M359 291l-14 61 76 79" fill="none" stroke="#f4ae55" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M420 425l-6 22 48 2-15-12-15-3Z" fill="#f4ae55" stroke="#354958" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M429 437l12 7m-18-7 4 8" stroke="#cf873a" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Pelican's unmistakable long bill and throat pouch -->
+  <path d="M475 121l187 15
+           C637 153 599 175 551 183
+           C510 190 484 170 475 143Z"
+        fill="url(#pouch)" stroke="#354958" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M475 114
+           C529 112 606 122 667 133
+           Q674 136 664 140
+           L477 137Z"
+        fill="#ffbf51" stroke="#354958" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M492 144q61 9 130-1" fill="none" stroke="#dc8539" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Expressive face and feather tuft -->
+  <path d="M427 81l-8-17 21 9 5-18 13 19" fill="#fffdf6" stroke="#354958" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="461" cy="105" r="13" fill="#fff"/>
+  <circle cx="465" cy="106" r="6.5" fill="#263c4b"/>
+  <circle cx="467" cy="103" r="2.2" fill="#fff"/>
+  <path d="M448 86q10-6 20 0" fill="none" stroke="#354958" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="449" cy="128" r="8" fill="#f5b6a0" opacity=".65"/>
+
+  <!-- Bell and motion accents -->
+  <path d="M537 221q-5-14 7-17 12-2 15 10Z" fill="#ffd16c" stroke="#354958" stroke-width="3"/>
+  <g fill="none" stroke="#89b4ba" stroke-width="4" stroke-linecap="round">
+    <path d="M112 293h66m-86 20h54m-26 21h39"/>
+    <path d="M555 186l7-12m7 23 14-5"/>
+  </g>
+  <g fill="#fff9e7">
+    <circle cx="91" cy="488" r="4"/>
+    <circle cx="723" cy="499" r="4"/>
+    <circle cx="710" cy="479" r="3"/>
+  </g>
+</svg>

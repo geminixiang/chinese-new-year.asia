@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Bicycle -->
+  <circle cx="50" cy="140" r="25" stroke="#333" stroke-width="3" fill="none"/>
+  <circle cx="150" cy="140" r="25" stroke="#333" stroke-width="3" fill="none"/>
+  <line x1="50" y1="140" x2="100" y2="90" stroke="#333" stroke-width="3"/>
+  <line x1="100" y1="90" x2="150" y2="140" stroke="#333" stroke-width="3"/>
+  <line x1="100" y1="90" x2="100" y2="130" stroke="#333" stroke-width="3"/>
+  <line x1="80" y1="130" x2="120" y2="130" stroke="#333" stroke-width="3"/>
+  
+  <!-- Pelican -->
+  <ellipse cx="100" cy="70" rx="25" ry="20" fill="#ddd"/>
+  <circle cx="115" cy="60" r="12" fill="#ddd"/>
+  <path d="M125 60 L160 65 L125 70 Z" fill="#f4a460"/>
+  <path d="M125 65 Q140 75 125 70" fill="#ffa07a"/>
+  <path d="M90 60 Q80 80 95 85" stroke="#333" stroke-width="2" fill="none"/>
+  <line x1="95" y1="90" x2="100" y2="130" stroke="#f4a460" stroke-width="3"/>
+  <line x1="105" y1="90" x2="100" y2="130" stroke="#f4a460" stroke-width="3"/>
+</svg>

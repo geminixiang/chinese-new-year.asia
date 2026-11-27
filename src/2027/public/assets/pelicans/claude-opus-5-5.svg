@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <!-- Sky -->
+  <rect width="400" height="300" fill="#bfe6ff"/>
+  <circle cx="340" cy="50" r="25" fill="#ffd93b"/>
+  <!-- Ground -->
+  <rect y="268" width="400" height="32" fill="#8bc34a"/>
+  <line x1="0" y1="270" x2="400" y2="270" stroke="#689f38" stroke-width="3"/>
+
+  <!-- Bicycle wheels -->
+  <g fill="none" stroke="#333" stroke-width="5">
+    <circle cx="110" cy="220" r="48"/>
+    <circle cx="290" cy="220" r="48"/>
+  </g>
+  <g stroke="#999" stroke-width="1.5">
+    <line x1="110" y1="172" x2="110" y2="268"/>
+    <line x1="62" y1="220" x2="158" y2="220"/>
+    <line x1="76" y1="186" x2="144" y2="254"/>
+    <line x1="76" y1="254" x2="144" y2="186"/>
+    <line x1="290" y1="172" x2="290" y2="268"/>
+    <line x1="242" y1="220" x2="338" y2="220"/>
+    <line x1="256" y1="186" x2="324" y2="254"/>
+    <line x1="256" y1="254" x2="324" y2="186"/>
+  </g>
+  <circle cx="110" cy="220" r="5" fill="#333"/>
+  <circle cx="290" cy="220" r="5" fill="#333"/>
+
+  <!-- Bicycle frame -->
+  <g stroke="#d32f2f" stroke-width="6" stroke-linecap="round" fill="none">
+    <line x1="110" y1="220" x2="190" y2="220"/>
+    <line x1="110" y1="220" x2="170" y2="152"/>
+    <line x1="190" y1="220" x2="170" y2="152"/>
+    <line x1="170" y1="152" x2="262" y2="150"/>
+    <line x1="190" y1="220" x2="262" y2="150"/>
+    <line x1="262" y1="150" x2="290" y2="220"/>
+    <line x1="262" y1="150" x2="256" y2="132"/>
+  </g>
+  <!-- Handlebar -->
+  <path d="M245 130 Q258 124 272 132" stroke="#333" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- Seat -->
+  <rect x="152" y="142" width="34" height="8" rx="4" fill="#333"/>
+  <!-- Crank & pedals -->
+  <circle cx="190" cy="220" r="10" fill="none" stroke="#333" stroke-width="3"/>
+  <line x1="190" y1="220" x2="208" y2="242" stroke="#333" stroke-width="4"/>
+  <line x1="190" y1="220" x2="172" y2="198" stroke="#333" stroke-width="4"/>
+  <rect x="200" y="240" width="18" height="5" fill="#333"/>
+  <rect x="164" y="196" width="18" height="5" fill="#333"/>
+
+  <!-- Pelican legs -->
+  <g stroke="#f57c00" stroke-width="5" stroke-linecap="round" fill="none">
+    <polyline points="185,140 210,190 208,240"/>
+    <polyline points="170,140 160,175 173,198"/>
+  </g>
+  <path d="M200 241 L222 241 L215 236 Z" fill="#f57c00"/>
+  <path d="M165 198 L187 198 L180 193 Z" fill="#f57c00"/>
+
+  <!-- Tail -->
+  <path d="M140 112 L112 102 L118 116 L108 124 L142 126 Z" fill="#e0e0e0" stroke="#555" stroke-width="2"/>
+
+  <!-- Body -->
+  <ellipse cx="180" cy="118" rx="45" ry="30" fill="#ffffff" stroke="#555" stroke-width="2.5"/>
+  <!-- Wing (reaching to handlebar) -->
+  <path d="M160 108 Q195 92 225 112 Q245 122 255 130 Q225 132 195 130 Q168 128 160 108 Z"
+        fill="#e8e8e8" stroke="#555" stroke-width="2"/>
+  <path d="M180 112 Q200 108 220 118 M175 120 Q195 118 215 125" stroke="#aaa" stroke-width="1.5" fill="none"/>
+
+  <!-- Neck -->
+  <path d="M205 102 Q225 85 222 68 L240 66 Q245 92 218 112 Z" fill="#ffffff" stroke="#555" stroke-width="2.5"/>
+
+  <!-- Head -->
+  <circle cx="232" cy="58" r="16" fill="#ffffff" stroke="#555" stroke-width="2.5"/>
+  <!-- Head crest -->
+  <path d="M224 44 Q228 34 236 42" fill="#fff3c4" stroke="#555" stroke-width="1.5"/>
+
+  <!-- Beak pouch -->
+  <path d="M244 64 Q285 98 322 72 Z" fill="#ff9800" stroke="#b35900" stroke-width="2"/>
+  <!-- Upper beak -->
+  <path d="M244 52 L326 68 L322 74 L244 64 Z" fill="#ffb300" stroke="#b35900" stroke-width="2"/>
+  <path d="M322 68 L330 71 L322 74" fill="#e65100"/>
+
+  <!-- Eye -->
+  <circle cx="236" cy="54" r="4.5" fill="#222"/>
+  <circle cx="237.5" cy="52.5" r="1.5" fill="#fff"/>
+
+  <!-- Motion lines -->
+  <g stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.8">
+    <line x1="20" y1="140" x2="55" y2="140"/>
+    <line x1="10" y1="165" x2="50" y2="165"/>
+    <line x1="25" y1="190" x2="55" y2="190"/>
+  </g>
+</svg>

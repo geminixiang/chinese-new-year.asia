@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" width="360" height="260">
+  <rect width="360" height="260" fill="#e8f4ff"/>
+  <path d="M20 210 Q180 180 340 210" fill="none" stroke="#9aa" stroke-width="2"/>
+
+  <!-- bicycle frame -->
+  <g stroke="#333" stroke-width="4" fill="none" stroke-linecap="round">
+    <circle cx="110" cy="190" r="36"/>
+    <circle cx="250" cy="190" r="36"/>
+    <path d="M110 190 L160 140 L230 140 L250 190"/>
+    <path d="M160 140 L160 190"/>
+    <path d="M200 140 L175 190"/>
+    <path d="M230 140 L255 115"/>
+    <path d="M240 115 L270 115"/>
+    <path d="M145 190 L110 190"/>
+    <circle cx="160" cy="190" r="6" fill="#333"/>
+  </g>
+  <!-- pedals -->
+  <line x1="148" y1="198" x2="172" y2="182" stroke="#555" stroke-width="3"/>
+
+  <!-- pelican body -->
+  <ellipse cx="175" cy="120" rx="42" ry="28" fill="#fff" stroke="#333" stroke-width="2"/>
+  <!-- wing -->
+  <path d="M150 115 Q130 90 155 80 Q170 100 165 125" fill="#f2f2f2" stroke="#333" stroke-width="2"/>
+  <!-- neck -->
+  <path d="M200 105 Q230 70 250 55" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+  <path d="M200 105 Q230 70 250 55" fill="none" stroke="#333" stroke-width="2"/>
+  <!-- head -->
+  <circle cx="258" cy="48" r="16" fill="#fff" stroke="#333" stroke-width="2"/>
+  <!-- eye -->
+  <circle cx="264" cy="44" r="3" fill="#222"/>
+  <circle cx="265" cy="43" r="1" fill="#fff"/>
+  <!-- beak -->
+  <path d="M270 50 L330 58 L270 68 Z" fill="#f4a261" stroke="#333" stroke-width="2"/>
+  <path d="M278 60 Q300 70 328 62" fill="none" stroke="#e76f51" stroke-width="2"/>
+  <!-- pouch -->
+  <path d="M272 64 Q300 90 328 66" fill="#f4a261" stroke="#333" stroke-width="1.5"/>
+  <!-- feet on pedals -->
+  <path d="M165 145 L155 185" stroke="#f4a261" stroke-width="4" stroke-linecap="round"/>
+  <path d="M185 148 L172 182" stroke="#f4a261" stroke-width="4" stroke-linecap="round"/>
+  <!-- tail -->
+  <path d="M135 125 L100 115 L130 140 Z" fill="#fff" stroke="#333" stroke-width="2"/>
+</svg>

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 350" width="400" height="350">
+  <!-- Background -->
+  <rect width="400" height="350" fill="#87CEEB"/>
+  
+  <!-- Ground -->
+  <rect x="0" y="300" width="400" height="50" fill="#90EE90"/>
+
+  <!-- BICYCLE -->
+  <!-- Rear wheel -->
+  <circle cx="120" cy="270" r="45" fill="none" stroke="#333" stroke-width="6"/>
+  <!-- Rear wheel spokes -->
+  <line x1="120" y1="225" x2="120" y2="315" stroke="#555" stroke-width="2"/>
+  <line x1="75" y1="270" x2="165" y2="270" stroke="#555" stroke-width="2"/>
+  <line x1="88" y1="238" x2="152" y2="302" stroke="#555" stroke-width="2"/>
+  <line x1="152" y1="238" x2="88" y2="302" stroke="#555" stroke-width="2"/>
+  <!-- Rear hub -->
+  <circle cx="120" cy="270" r="6" fill="#333"/>
+
+  <!-- Front wheel -->
+  <circle cx="280" cy="270" r="45" fill="none" stroke="#333" stroke-width="6"/>
+  <!-- Front wheel spokes -->
+  <line x1="280" y1="225" x2="280" y2="315" stroke="#555" stroke-width="2"/>
+  <line x1="235" y1="270" x2="325" y2="270" stroke="#555" stroke-width="2"/>
+  <line x1="248" y1="238" x2="312" y2="302" stroke="#555" stroke-width="2"/>
+  <line x1="312" y1="238" x2="248" y2="302" stroke="#555" stroke-width="2"/>
+  <!-- Front hub -->
+  <circle cx="280" cy="270" r="6" fill="#333"/>
+
+  <!-- Frame -->
+  <!-- Chain stay (rear axle to bottom bracket) -->
+  <line x1="120" y1="270" x2="200" y2="240" stroke="#CC0000" stroke-width="6" stroke-linecap="round"/>
+  <!-- Seat tube -->
+  <line x1="200" y1="240" x2="195" y2="185" stroke="#CC0000" stroke-width="6" stroke-linecap="round"/>
+  <!-- Top tube -->
+  <line x1="195" y1="185" x2="255" y2="190" stroke="#CC0000" stroke-width="6" stroke-linecap="round"/>
+  <!-- Down tube -->
+  <line x1="200" y1="240" x2="255" y2="190" stroke="#CC0000" stroke-width="6" stroke-linecap="round"/>
+  <!-- Fork -->
+  <line x1="255" y1="190" x2="280" y2="270" stroke="#CC0000" stroke-width="6" stroke-linecap="round"/>
+  <!-- Seat stay -->
+  <line x1="120" y1="270" x2="195" y2="185" stroke="#CC0000" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Seat post -->
+  <line x1="195" y1="185" x2="190" y2="160" stroke="#333" stroke-width="5" stroke-linecap="round"/>
+  <!-- Seat -->
+  <ellipse cx="185" cy="158" rx="22" ry="7" fill="#333"/>
+
+  <!-- Handlebar stem -->
+  <line x1="255" y1="190" x2="258" y2="165" stroke="#333" stroke-width="5" stroke-linecap="round"/>
+  <!-- Handlebars -->
+  <line x1="240" y1="163" x2="276" y2="163" stroke="#333" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Pedals / Crank -->
+  <circle cx="200" cy="240" r="8" fill="#333"/>
+  <line x1="183" y1="248" x2="217" y2="232" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+  <rect x="173" y="245" width="14" height="6" rx="2" fill="#555"/>
+  <rect x="213" y="228" width="14" height="6" rx="2" fill="#555"/>
+
+  <!-- PELICAN BODY -->
+  <!-- Body -->
+  <ellipse cx="200" cy="155" rx="45" ry="35" fill="white" stroke="#ddd" stroke-width="1"/>
+  
+  <!-- Wing left -->
+  <ellipse cx="162" cy="150" rx="25" ry="12" fill="#E8E8E8" stroke="#ccc" stroke-width="1" transform="rotate(-15 162 150)"/>
+  <!-- Wing right -->
+  <ellipse cx="238" cy="150" rx="25" ry="12" fill="#E8E8E8" stroke="#ccc" stroke-width="1" transform="rotate(15 238 150)"/>
+
+  <!-- Neck -->
+  <ellipse cx="210" cy="118" rx="16" ry="22" fill="white"/>
+
+  <!-- Head -->
+  <circle cx="218" cy="95" r="22" fill="white" stroke="#ddd" stroke-width="1"/>
+
+  <!-- Eye -->
+  <circle cx="226" cy="89" r="5" fill="#FFD700"/>
+  <circle cx="227" cy="89" r="3" fill="#333"/>
+  <circle cx="228" cy="88" r="1" fill="white"/>
+
+  <!-- Beak - upper -->
+  <path d="M230 95 Q255 92 265 100 Q255 105 230 103 Z" fill="#FF8C00"/>
+  <!-- Beak - lower / pouch -->
+  <path d="M230 103 Q255 105 265 100 Q260 125 240 128 Q230 125 230 103 Z" fill="#FF6600" opacity="0.85"/>
+  <!-- Beak tip hook -->
+  <path d="M263 99 Q270 98 268 104 Q265 105 263 102 Z" fill="#CC6600"/>
+
+  <!-- Pelican legs on pedals -->
+  <!-- Left leg -->
+  <line x1="190" y1="185" x2="185" y2="250" stroke="#FF8C00" stroke-width="4" stroke-linecap="round"/>
+  <line x1="185" y1="250" x2="178" y2="248" stroke="#FF8C00" stroke-width="4" stroke-linecap="round"/>
+  <!-- Right leg -->
+  <line x1="205" y1="185" x2="215" y2="232" stroke="#FF8C00" stroke-width="4" stroke-linecap="round"/>
+  <line x1="215" y1="232" x2="222" y2="230" stroke="#FF8C00" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Helmet -->
+  <path d="M198 73 Q196 60 210 57 Q228 55 232 70 Q235 78 230 80 Q218 76 205 78 Z" fill="#FF4444"/>
+  <line x1="198" y1="76" x2="233" y2="73" stroke="#CC0000" stroke-width="2"/>
+
+</svg>

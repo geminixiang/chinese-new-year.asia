@@ -1,3 +1,9 @@
+import { initCouplet } from "./couplet.js";
+import { initFortune } from "./fortune.js";
+import { initGame } from "./game.js";
+import { initPelicans } from "./pelican.js";
+import { $, $$, copyText, reducedMotion } from "./util.js";
+
 const NEW_YEAR = Date.parse("2027-02-06T00:00:00+08:00");
 const LANTERN_END = Date.parse("2027-02-21T00:00:00+08:00");
 const DAY = 86400000;
@@ -5,9 +11,6 @@ const SYNODIC = 29.530588853;
 const REF_NEW_MOON = Date.UTC(2000, 0, 6, 18, 14);
 const TZ_OFFSET = 8 * 3600000;
 
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const $ = (selector, root = document) => root.querySelector(selector);
-const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const pad = (value) => String(value).padStart(2, "0");
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
@@ -17,23 +20,6 @@ function taiwanDate(time = Date.now()) {
 
 function daysUntil(dateString, from = taiwanDate()) {
   return Math.round((Date.parse(dateString) - Date.parse(from)) / DAY);
-}
-
-async function copyText(value) {
-  try {
-    await navigator.clipboard.writeText(value);
-    return true;
-  } catch {
-    const area = document.createElement("textarea");
-    area.value = value;
-    area.setAttribute("readonly", "");
-    area.style.cssText = "position:fixed;opacity:0";
-    document.body.append(area);
-    area.select();
-    const copied = document.execCommand("copy");
-    area.remove();
-    return copied;
-  }
 }
 
 function initReveal() {
@@ -880,6 +866,10 @@ function init() {
   initThaw();
   initBingo();
   initRelative();
+  initCouplet();
+  initFortune();
+  initGame();
+  initPelicans();
   initThread();
 }
 

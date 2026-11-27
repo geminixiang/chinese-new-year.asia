@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" width="900" height="700">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9e8ff"/>
+      <stop offset="1" stop-color="#f5fbff"/>
+    </linearGradient>
+    <linearGradient id="feather" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d9e5eb"/>
+    </linearGradient>
+    <linearGradient id="beak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7b84b"/>
+      <stop offset="1" stop-color="#e48232"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#487083" flood-opacity=".25"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="700" fill="url(#sky)"/>
+  <circle cx="760" cy="105" r="55" fill="#fff4b5" opacity=".8"/>
+  <path d="M0 180 C120 120 180 220 300 165 S530 140 650 185 S810 135 900 175"
+        fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity=".6"/>
+  <path d="M0 575 Q220 530 450 570 T900 550 L900 700 L0 700Z" fill="#b8dc9f"/>
+  <path d="M0 610 Q230 570 450 610 T900 590" fill="none" stroke="#83b878" stroke-width="8"/>
+  
+  <!-- Ground shadow -->
+  <ellipse cx="465" cy="622" rx="310" ry="25" fill="#527d72" opacity=".22"/>
+
+  <!-- Bicycle -->
+  <g stroke="#263e4b" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <!-- Wheels -->
+    <circle cx="255" cy="500" r="105" fill="#edf7fa"/>
+    <circle cx="650" cy="500" r="105" fill="#edf7fa"/>
+    <circle cx="255" cy="500" r="91" stroke="#68a8b7" stroke-width="5"/>
+    <circle cx="650" cy="500" r="91" stroke="#68a8b7" stroke-width="5"/>
+    
+    <!-- Frame -->
+    <path d="M255 500 L365 385 L475 500 L255 500 L430 500 L365 385"/>
+    <path d="M475 500 L650 500 L570 370 L475 500"/>
+    <path d="M570 370 L598 334"/>
+    
+    <!-- Fork and handlebars -->
+    <path d="M650 500 L570 370"/>
+    <path d="M570 370 Q585 340 615 346"/>
+    <path d="M607 343 Q638 320 663 337"/>
+    
+    <!-- Seat post and seat -->
+    <path d="M365 385 L350 350"/>
+    <path d="M326 347 Q350 335 379 347"/>
+    
+    <!-- Crank -->
+    <circle cx="475" cy="500" r="17" fill="#f3ba4c"/>
+    <path d="M475 500 L505 524"/>
+    <circle cx="513" cy="531" r="9" fill="#f3ba4c"/>
+    
+    <!-- Pedal -->
+    <path d="M505 524 L529 524"/>
+    <path d="M445 476 L420 462"/>
+    <path d="M412 458 L435 458"/>
+  </g>
+
+  <!-- Pelican body -->
+  <g filter="url(#shadow)">
+    <!-- Tail -->
+    <path d="M348 337 Q290 350 272 390 Q320 382 365 365Z"
+          fill="#c9d9df" stroke="#304955" stroke-width="7"/>
+    
+    <!-- Main body -->
+    <path d="M342 205
+             Q390 164 464 191
+             Q530 214 545 293
+             Q557 360 510 395
+             Q455 432 377 395
+             Q326 370 315 310
+             Q306 245 342 205Z"
+          fill="url(#feather)" stroke="#304955" stroke-width="8"/>
+    
+    <!-- Belly -->
+    <path d="M384 294 Q425 321 491 299 Q509 345 478 373
+             Q433 400 385 373 Q362 349 384 294Z"
+          fill="#ffffff" opacity=".8"/>
+    
+    <!-- Wing -->
+    <path d="M379 225
+             Q430 214 486 250
+             Q462 275 435 309
+             Q413 337 370 354
+             Q389 306 379 225Z"
+          fill="#c4d5dc" stroke="#304955" stroke-width="7"/>
+    <path d="M390 249 Q425 270 454 277
+             M385 274 Q416 294 439 300
+             M378 301 Q403 318 421 322"
+          fill="none" stroke="#91aeb8" stroke-width="5"/>
+    
+    <!-- Neck -->
+    <path d="M420 222 Q400 178 416 132 Q432 92 478 100
+             Q501 106 499 132 Q493 171 469 219Z"
+          fill="url(#feather)" stroke="#304955" stroke-width="8"/>
+    
+    <!-- Head -->
+    <ellipse cx="473" cy="102" rx="57" ry="51"
+             fill="#ffffff" stroke="#304955" stroke-width="8"/>
+    
+    <!-- Crest -->
+    <path d="M432 65 Q447 35 463 58 Q480 25 491 62
+             Q517 44 520 78"
+          fill="#d5e1e5" stroke="#304955" stroke-width="7"
+          stroke-linejoin="round"/>
+    
+    <!-- Eye -->
+    <circle cx="491" cy="93" r="10" fill="#263e4b"/>
+    <circle cx="495" cy="89" r="3.5" fill="#ffffff"/>
+    
+    <!-- Pelican bill and pouch -->
+    <path d="M505 113 Q574 105 659 137
+             Q675 143 661 157
+             Q590 170 510 145Z"
+          fill="url(#beak)" stroke="#304955" stroke-width="8"/>
+    <path d="M509 145 Q576 174 659 157
+             Q641 219 579 215
+             Q528 204 493 157Z"
+          fill="#f3a54a" stroke="#304955" stroke-width="8"/>
+    <path d="M529 159 Q584 181 642 164" fill="none"
+          stroke="#d97835" stroke-width="5"/>
+    
+    <!-- Beak tip -->
+    <path d="M650 137 Q680 145 661 157 L643 160Z"
+          fill="#c96f32" stroke="#304955" stroke-width="6"/>
+    
+    <!-- Feet and legs -->
+    <path d="M399 373 L391 456" fill="none" stroke="#e48b38" stroke-width="10"/>
+    <path d="M466 386 L475 478" fill="none" stroke="#e48b38" stroke-width="10"/>
+    <path d="M391 456 Q375 466 358 462 M391 456 Q385 473 371 480 M391 456 Q402 471 416 474"
+          fill="none" stroke="#d6752e" stroke-width="7"/>
+    <path d="M475 478 Q458 486 443 481 M475 478 Q473 495 458 501 M475 478 Q489 491 503 489"
+          fill="none" stroke="#d6752e" stroke-width="7"/>
+    
+    <!-- Wing reaching handlebar -->
+    <path d="M491 250 Q535 275 560 326 Q575 351 600 341"
+          fill="none" stroke="#304955" stroke-width="23" stroke-linecap="round"/>
+    <path d="M491 250 Q535 275 560 326 Q575 351 600 341"
+          fill="none" stroke="#c4d5dc" stroke-width="14" stroke-linecap="round"/>
+  </g>
+
+  <!-- Small motion lines -->
+  <g fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".8">
+    <path d="M110 425 H170"/>
+    <path d="M735 385 H790"/>
+    <path d="M145 470 H185"/>
+  </g>
+</svg>

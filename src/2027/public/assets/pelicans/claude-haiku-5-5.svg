@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300">
+  <!-- Background -->
+  <rect width="420" height="300" fill="#dff3ff"/>
+  <rect y="255" width="420" height="45" fill="#8bc34a"/>
+
+  <!-- Wheels -->
+  <g fill="none" stroke="#222" stroke-width="5">
+    <circle cx="100" cy="200" r="55"/>
+    <circle cx="300" cy="200" r="55"/>
+  </g>
+  <g fill="#999">
+    <circle cx="100" cy="200" r="5"/>
+    <circle cx="300" cy="200" r="5"/>
+  </g>
+
+  <!-- Bicycle frame -->
+  <g stroke="#d32f2f" stroke-width="6" stroke-linecap="round" fill="none">
+    <line x1="100" y1="200" x2="190" y2="200"/>   <!-- chainstay -->
+    <line x1="100" y1="200" x2="165" y2="130"/>   <!-- seat stay -->
+    <line x1="165" y1="130" x2="190" y2="200"/>   <!-- seat tube -->
+    <line x1="165" y1="130" x2="280" y2="130"/>   <!-- top tube -->
+    <line x1="190" y1="200" x2="280" y2="130"/>   <!-- down tube -->
+    <line x1="280" y1="130" x2="300" y2="200"/>   <!-- fork -->
+    <line x1="280" y1="130" x2="288" y2="104"/>   <!-- stem -->
+    <line x1="282" y1="104" x2="306" y2="104"/>   <!-- handlebar -->
+  </g>
+  <line x1="150" y1="122" x2="178" y2="122" stroke="#222" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Crank and pedal -->
+  <circle cx="190" cy="200" r="8" fill="#555"/>
+  <line x1="190" y1="200" x2="176" y2="216" stroke="#555" stroke-width="5" stroke-linecap="round"/>
+  <line x1="170" y1="216" x2="184" y2="216" stroke="#333" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Tail -->
+  <path d="M130,100 L108,82 L112,108 L126,116 Z" fill="#78909c"/>
+
+  <!-- Legs -->
+  <g stroke="#ff9800" stroke-width="6" stroke-linecap="round" fill="none">
+    <polyline points="172,128 180,160 176,216"/>
+    <line x1="176" y1="216" x2="186" y2="216"/>
+  </g>
+
+  <!-- Body -->
+  <ellipse cx="172" cy="104" rx="50" ry="28" transform="rotate(-15 172 104)" fill="#f5f5f5" stroke="#546e7a" stroke-width="3"/>
+
+  <!-- Wing -->
+  <path d="M135,98 Q165,72 205,92 Q178,112 135,98 Z" fill="#cfd8dc" stroke="#546e7a" stroke-width="2"/>
+
+  <!-- Neck -->
+  <path d="M202,90 Q218,72 226,52 L244,58 Q234,84 220,108 Z" fill="#f5f5f5" stroke="#546e7a" stroke-width="3"/>
+
+  <!-- Arm reaching handlebar -->
+  <line x1="205" y1="98" x2="286" y2="104" stroke="#f5f5f5" stroke-width="8" stroke-linecap="round"/>
+  <line x1="205" y1="98" x2="286" y2="104" stroke="#546e7a" stroke-width="1.5" stroke-dasharray="0"/>
+
+  <!-- Head -->
+  <circle cx="240" cy="48" r="18" fill="#f5f5f5" stroke="#546e7a" stroke-width="3"/>
+
+  <!-- Beak -->
+  <path d="M252,42 L340,60 Q344,66 336,68 L254,58 Z" fill="#ffb300" stroke="#e65100" stroke-width="2"/>
+  <!-- Pouch -->
+  <path d="M256,56 Q292,94 264,70 Z" fill="#ff8f00" stroke="#e65100" stroke-width="2"/>
+
+  <!-- Eye -->
+  <circle cx="246" cy="42" r="4" fill="#222"/>
+  <circle cx="247" cy="41" r="1.2" fill="#fff"/>
+
+  <!-- Feet on pedal -->
+  <ellipse cx="186" cy="216" rx="8" ry="4" fill="#ff9800"/>
+
+  <!-- Title -->
+  <text x="210" y="290" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#fff">Pelican on a bicycle</text>
+</svg>

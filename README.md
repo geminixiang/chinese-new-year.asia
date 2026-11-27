@@ -108,7 +108,9 @@ npm run deploy
 - 冬至到元宵的過年行事曆（可匯出 `.ics`）與春節連假月曆
 - 窗花工坊：在紅紙上拖曳，沿摺線對稱剪紙，可下載 PNG
 - 羊年吉祥話、過年生存賓果與親戚問答練習機
+- 羊年春聯產生器、搖手機求籤、「閃避年獸：親戚問答版」小遊戲
 - 「過年 Rewind 2027」短片
+- AI 這一年：請當下叫得到的每個模型畫一隻騎腳踏車的鵜鶘
 - Responsive layout 與 Reduced Motion 支援
 
 ### 過年 Rewind 影片
@@ -120,6 +122,16 @@ npm run render:rewind
 ```
 
 需要本機有 Google Chrome 與 `ffmpeg`；Chrome 不在 macOS 預設位置時，用環境變數 `CHROME_PATH` 指定。產出的 MP4 與封面圖會寫進 `src/2027/public/assets/`，需一併 commit（Cloudflare Pages 建置時不會重算）。
+
+### 鵜鶘測驗
+
+`tools/pelican/generate.mjs` 對一個 OpenAI 相容端點列出的所有文字模型送出同一句提示詞，每個模型只取第一次的回答、不重抽，這樣畫壞的也會留下來，才看得出差距。同一個模型的不同通道或推理強度只畫一次。模型交出的 SVG 是不可信的輸入：含 script、外部連結或內嵌資源的一律不收錄，頁面上也只用 `<img>` 載入。
+
+```bash
+PELICAN_BASE_URL=... PELICAN_API_KEY=... npm run pelican
+```
+
+結果每次都不同，而且模型會陸續下架，所以產出的 SVG 與 `src/2027/js/pelican-data.js` 要 commit，當成當天的紀錄；重跑等於重新測一次。端點網址與金鑰只從環境變數讀取，不要寫進 repo。
 
 ---
 

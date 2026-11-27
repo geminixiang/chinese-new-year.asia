@@ -1,0 +1,266 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 800" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E0F7FA"/>
+      <stop offset="100%" stop-color="#80DEEA"/>
+    </linearGradient>
+
+    <!-- Sun Gradient -->
+    <radialGradient id="sunGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="100%" stop-color="#FFEE58"/>
+    </radialGradient>
+
+    <!-- Pelican Body Gradients -->
+    <linearGradient id="bodyGrad" x1="30%" y1="20%" x2="70%" y2="80%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#F5F5F5"/>
+      <stop offset="100%" stop-color="#E0E0E0"/>
+    </linearGradient>
+
+    <!-- Pouch Gradients -->
+    <linearGradient id="pouchGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFCA28"/>
+      <stop offset="60%" stop-color="#FFA000"/>
+      <stop offset="100%" stop-color="#E65100"/>
+    </linearGradient>
+
+    <!-- Beak Gradient -->
+    <linearGradient id="beakGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF8F00"/>
+    </linearGradient>
+
+    <!-- Wing Gradient -->
+    <linearGradient id="wingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECEFF1"/>
+      <stop offset="50%" stop-color="#CFD8DC"/>
+      <stop offset="100%" stop-color="#90A4AE"/>
+    </linearGradient>
+
+    <!-- Bicycle Frame Gradient -->
+    <linearGradient id="bikeFrame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#C62828"/>
+    </linearGradient>
+
+    <!-- Chrome/Metal -->
+    <linearGradient id="chrome" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#B0BEC5"/>
+      <stop offset="100%" stop-color="#455A64"/>
+    </linearGradient>
+
+    <!-- Shadow -->
+    <radialGradient id="shadowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="rgba(0,0,0,0.4)"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+    </radialGradient>
+
+    <!-- Spoke pattern for wheels -->
+    <pattern id="spokes" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M20,0 L20,40 M0,20 L40,20 M6,6 L34,34 M6,34 L34,6" stroke="#B0BEC5" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="url(#skyGrad)"/>
+
+  <!-- Sun -->
+  <circle cx="750" cy="180" r="90" fill="url(#sunGrad)" opacity="0.8"/>
+
+  <!-- Clouds -->
+  <g fill="#FFFFFF" opacity="0.7">
+    <path d="M 100,150 Q 120,130 150,140 Q 180,110 220,130 Q 250,130 260,160 Z"/>
+    <path d="M 600,280 Q 620,260 650,270 Q 680,240 720,260 Q 750,260 760,290 Z"/>
+    <path d="M 250,450 Q 270,430 300,440 Q 330,410 370,430 Q 400,430 410,460 Z"/>
+  </g>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="480" cy="710" rx="320" ry="25" fill="url(#shadowGrad)"/>
+
+  <!-- Motion lines -->
+  <g stroke="#FFF" stroke-width="3" stroke-linecap="round" opacity="0.5">
+    <line x1="80" y1="680" x2="180" y2="680"/>
+    <line x1="100" y1="710" x2="150" y2="710"/>
+    <line x1="50" y1="650" x2="120" y2="650"/>
+  </g>
+
+  <!-- ==================== BICYCLE ==================== -->
+  <g id="bicycle">
+    <!-- Back Wheel Assembly -->
+    <circle cx="280" cy="580" r="120" fill="none" stroke="#37474F" stroke-width="14"/>
+    <circle cx="280" cy="580" r="113" fill="none" stroke="#ECEFF1" stroke-width="4"/>
+    <circle cx="280" cy="580" r="110" fill="#ECEFF1" opacity="0.1"/>
+    <!-- Back Rim & Spokes -->
+    <circle cx="280" cy="580" r="100" fill="none" stroke="#78909C" stroke-width="2"/>
+    <circle cx="280" cy="580" r="100" fill="url(#spokes)"/>
+    <!-- Back Hub -->
+    <circle cx="280" cy="580" r="15" fill="url(#chrome)"/>
+    <circle cx="280" cy="580" r="6" fill="#37474F"/>
+
+    <!-- Front Wheel Assembly -->
+    <circle cx="680" cy="580" r="120" fill="none" stroke="#37474F" stroke-width="14"/>
+    <circle cx="680" cy="580" r="113" fill="none" stroke="#ECEFF1" stroke-width="4"/>
+    <circle cx="680" cy="580" r="110" fill="#ECEFF1" opacity="0.1"/>
+    <!-- Front Rim & Spokes -->
+    <circle cx="680" cy="580" r="100" fill="none" stroke="#78909C" stroke-width="2"/>
+    <circle cx="680" cy="580" r="100" fill="url(#spokes)"/>
+    <!-- Front Hub -->
+    <circle cx="680" cy="580" r="15" fill="url(#chrome)"/>
+    <circle cx="680" cy="580" r="6" fill="#37474F"/>
+
+    <!-- Bike Frame -->
+    <!-- Chain stay (Back Hub to Crank) -->
+    <line x1="280" y1="580" x2="440" y2="580" stroke="url(#bikeFrame)" stroke-width="12" stroke-linecap="round"/>
+    <!-- Seat stay (Back Hub to Seat) -->
+    <line x1="280" y1="580" x2="410" y2="380" stroke="url(#bikeFrame)" stroke-width="10" stroke-linecap="round"/>
+    <!-- Seat tube (Crank to Seat) -->
+    <line x1="440" y1="580" x2="410" y2="380" stroke="url(#bikeFrame)" stroke-width="12" stroke-linecap="round"/>
+    <!-- Down tube (Crank to Handlebar stem) -->
+    <line x1="440" y1="580" x2="620" y2="350" stroke="url(#bikeFrame)" stroke-width="12" stroke-linecap="round"/>
+    <!-- Top tube (Seat to Handlebar stem) -->
+    <line x1="400" y1="380" x2="600" y2="350" stroke="url(#bikeFrame)" stroke-width="12" stroke-linecap="round"/>
+    <!-- Fork (Handlebar stem to Front Hub) -->
+    <line x1="620" y1="350" x2="680" y2="580" stroke="url(#bikeFrame)" stroke-width="12" stroke-linecap="round"/>
+
+    <!-- Crank & Pedals -->
+    <circle cx="440" cy="580" r="22" fill="#37474F"/>
+    <circle cx="440" cy="580" r="12" fill="url(#chrome)"/>
+    <!-- Pedal Arm & Pedal (Back position) -->
+    <line x1="440" y1="580" x2="410" y2="640" stroke="url(#chrome)" stroke-width="8" stroke-linecap="round"/>
+    <rect x="390" y="635" width="40" height="12" rx="6" fill="#37474F"/>
+    <!-- Pedal Arm & Pedal (Front position - where pelican foot is) -->
+    <line x1="440" y1="580" x2="480" y2="520" stroke="url(#chrome)" stroke-width="8" stroke-linecap="round"/>
+    <rect x="465" y="512" width="40" height="12" rx="6" fill="#37474F"/>
+
+    <!-- Handlebars -->
+    <path d="M 620,350 L 610,310 Q 610,285 640,280 L 670,285" fill="none" stroke="url(#chrome)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Handlebar Grip -->
+    <path d="M 640,280 L 675,288" fill="none" stroke="#212121" stroke-width="14" stroke-linecap="round"/>
+
+    <!-- Seat -->
+    <path d="M 350,375 Q 410,360 450,385 Q 430,395 350,395 Z" fill="#212121"/>
+    <path d="M 370,375 Q 410,368 430,380" fill="none" stroke="#757575" stroke-width="3"/>
+  </g>
+
+  <!-- ==================== PELICAN ==================== -->
+  <g id="pelican">
+    <!-- Back Foot (resting on back pedal implicitly or tucked) -->
+    <!-- Front Leg & Foot (Pedaling) -->
+    <path d="M 430,480 Q 470,500 485,512" fill="none" stroke="#FFA000" stroke-width="12" stroke-linecap="round"/>
+    <!-- Webbed Foot -->
+    <path d="M 470,510 L 510,500 Q 520,505 505,518 Q 490,522 470,512 Z" fill="#FF8F00" stroke="#E65100" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- Back Leg -->
+    <path d="M 390,460 Q 370,510 350,540" fill="none" stroke="#FFA000" stroke-width="10" stroke-linecap="round"/>
+    <path d="M 335,542 L 360,548 L 345,535 Z" fill="#FF8F00"/>
+
+    <!-- Tail Feathers -->
+    <g fill="#CFD8DC" stroke="#B0BEC5" stroke-width="2">
+      <path d="M 270,410 Q 220,400 200,420 Q 230,430 270,425 Z"/>
+      <path d="M 275,420 Q 230,425 215,450 Q 240,445 275,435 Z"/>
+      <path d="M 280,430 Q 245,450 240,475 Q 260,460 285,440 Z"/>
+    </g>
+
+    <!-- Main Body -->
+    <ellipse cx="370" cy="420" rx="90" ry="70" fill="url(#bodyGrad)" transform="rotate(-15, 370, 420)"/>
+    <path d="M 300,380 Q 370,350 430,410 Q 400,480 340,450 Z" fill="url(#bodyGrad)"/>
+
+    <!-- Wing (Folded/Riding posture) -->
+    <path d="M 310,380 Q 420,370 410,450 Q 370,470 330,430 Q 300,420 310,380 Z" fill="url(#wingGrad)" stroke="#B0BEC5" stroke-width="2"/>
+    <!-- Wing feather details -->
+    <path d="M 330,410 Q 370,410 390,440" fill="none" stroke="#90A4AE" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 325,395 Q 360,395 380,420" fill="none" stroke="#90A4AE" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Neck -->
+    <path d="M 395,370 Q 430,290 480,275 Q 460,320 420,380 Z" fill="url(#bodyGrad)"/>
+
+    <!-- Head -->
+    <circle cx="495" cy="265" r="35" fill="url(#bodyGrad)"/>
+    <!-- Pelican Crest/Feathers on head -->
+    <path d="M 470,240 Q 450,225 440,230 Q 455,245 465,250 Z" fill="#ECEFF1"/>
+    <path d="M 480,238 Q 465,215 455,225 Q 470,245 478,252 Z" fill="#ECEFF1"/>
+
+    <!-- Eye -->
+    <circle cx="505" cy="255" r="8" fill="#FFFFFF" stroke="#37474F" stroke-width="2"/>
+    <circle cx="507" cy="255" r="4" fill="#111111"/>
+    <circle cx="509" cy="253" r="1.5" fill="#FFFFFF"/>
+    <!-- Eyebrow / Happy curve -->
+    <path d="M 495,243 Q 505,240 515,245" fill="none" stroke="#78909C" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Cheek blush (Happy pelican) -->
+    <ellipse cx="512" cy="272" rx="6" ry="4" fill="#FF8A80" opacity="0.6"/>
+
+    <!-- Beak Assembly -->
+    <!-- Upper Mandebre -->
+    <path d="M 525,260 Q 640,265 720,280 Q 640,290 525,280 Z" fill="url(#beakGrad)" stroke="#E65100" stroke-width="1.5"/>
+    <!-- Hooked tip of beak -->
+    <path d="M 700,277 Q 722,280 718,290 Q 710,285 700,277 Z" fill="#FFA000" stroke="#E65100" stroke-width="1"/>
+
+    <!-- Throat Pouch (The iconic pelican pouch, looking stuffed/bouncy) -->
+    <path d="M 525,280 Q 610,310 650,335 Q 670,350 660,370 Q 640,380 600,375 Q 530,340 525,280 Z" fill="url(#pouchGrad)" stroke="#E65100" stroke-width="2"/>
+    <!-- Pouch pleats/texture lines -->
+    <path d="M 570,300 Q 585,340 610,355" fill="none" stroke="#FF8F00" stroke-width="2" opacity="0.6" stroke-linecap="round"/>
+    <path d="M 590,305 Q 610,345 635,360" fill="none" stroke="#FF8F00" stroke-width="2" opacity="0.6" stroke-linecap="round"/>
+    <path d="M 550,295 Q 560,330 585,345" fill="none" stroke="#FF8F00" stroke-width="2" opacity="0.6" stroke-linecap="round"/>
+
+    <!-- Lower Beak part -->
+    <path d="M 525,280 Q 600,295 700,277" fill="none" stroke="#E65100" stroke-width="2"/>
+
+    <!-- Arms/Wings gripping handlebars -->
+    <!-- Wing/Arm wrapping forward -->
+    <path d="M 430,390 Q 480,360 550,300 Q 580,280 625,285" fill="none" stroke="url(#wingGrad)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 430,390 Q 480,360 550,300 Q 580,280 625,285" fill="none" stroke="#90A4AE" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+
+    <!-- Wingtip Hand/Feathers gripping handlebar -->
+    <circle cx="625" cy="285" r="10" fill="#90A4AE" stroke="#37474F" stroke-width="2"/>
+  </g>
+
+  <!-- ==================== ACCESSORIES / FUN DETAILS ==================== -->
+  <!-- Basket on front handlebars -->
+  <g id="basket">
+    <!-- Basket Outline -->
+    <path d="M 640,290 L 660,360 Q 685,370 710,360 L 730,290 Z" fill="#8D6E63" stroke="#5D4037" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Woven texture -->
+    <path d="M 645,310 L 725,310 M 650,330 L 720,330 M 655,350 L 715,350" fill="none" stroke="#5D4037" stroke-width="2"/>
+    <path d="M 665,290 L 655,360 M 685,290 L 685,365 M 705,290 L 715,360" fill="none" stroke="#5D4037" stroke-width="2"/>
+
+    <!-- Fish sticking out of the basket (Pelican's snack) -->
+    <g transform="translate(660, 275) rotate(-25)">
+      <!-- Fish Body -->
+      <ellipse cx="30" cy="15" rx="25" ry="12" fill="#4FC3F7" stroke="#0288D1" stroke-width="2"/>
+      <!-- Fish Tail -->
+      <path d="M 5,15 L -8,5 L -2,15 L -8,25 Z" fill="#0288D1"/>
+      <!-- Fish Eye -->
+      <circle cx="45" cy="12" r="3" fill="#FFFFFF"/>
+      <circle cx="46" cy="12" r="1.5" fill="#000000"/>
+      <!-- Gill -->
+      <path d="M 35,8 Q 32,15 35,22" fill="none" stroke="#0288D1" stroke-width="2" stroke-linecap="round"/>
+      <!-- Smiley face on fish -->
+      <path d="M 40,18 Q 43,21 46,18" fill="none" stroke="#0288D1" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Cheerful Scarf around Pelican's neck -->
+  <g id="scarf">
+    <path d="M 465,280 Q 480,295 500,290 Q 520,285 530,275" fill="none" stroke="#E91E63" stroke-width="14" stroke-linecap="round"/>
+    <!-- Scarf knot & tails blowing in the wind -->
+    <path d="M 505,287 Q 520,305 530,330 Q 520,345 505,335 Z" fill="#C2185B"/>
+    <path d="M 510,295 Q 545,310 575,300 Q 585,285 570,280 Q 545,290 510,295 Z" fill="#E91E63"/>
+    <!-- Stripes on scarf -->
+    <line x1="535" y1="310" x2="525" y2="330" stroke="#FFFFFF" stroke-width="4"/>
+    <line x1="540" y1="293" x2="555" y2="288" stroke="#FFFFFF" stroke-width="4"/>
+  </g>
+
+  <!-- Little butterfly flying near -->
+  <g id="butterfly" transform="translate(200, 280)">
+    <path d="M 0,0 Q -15,-15 -10,-25 Q 0,-15 0,0" fill="#AB47BC"/>
+    <path d="M 0,0 Q -12,10 -5,20 Q 0,10 0,0" fill="#CE93D8"/>
+    <path d="M 0,0 Q 15,-15 10,-25 Q 0,-15 0,0" fill="#AB47BC"/>
+    <path d="M 0,0 Q 12,10 5,20 Q 0,10 0,0" fill="#CE93D8"/>
+    <line x1="0" y1="-5" x2="0" y2="5" stroke="#4A148C" stroke-width="2"/>
+    <circle cx="0" cy="-6" r="2" fill="#4A148C"/>
+  </g>
+
+</svg>

@@ -60,9 +60,12 @@
       <a href="#countdown">倒數</a>
       <a href="#calendar">行事曆</a>
       <a href="#papercut-section">剪窗花</a>
-      <a href="#phrases">吉祥話</a>
+      <a href="#couplet">春聯</a>
+      <a href="#fortune">求籤</a>
       <a href="#rewind">Rewind</a>
       <a href="#bingo">賓果</a>
+      <a href="#game">遊戲</a>
+      <a href="#ai">AI</a>
     </nav>
   </header>
 
@@ -377,6 +380,44 @@
       </div>
     </section>
 
+    <section class="couplet-section paper" id="couplet" aria-labelledby="couplet-title" data-thread>
+      <div class="wrap couplet-layout">
+        <div class="couplet-stage reveal">
+          <canvas id="couplet-canvas" width="1080" height="1350" role="img" aria-label="春聯預覽"></canvas>
+        </div>
+        <div class="couplet-copy">
+          <p class="kicker reveal">春聯鋪</p>
+          <h2 class="reveal" id="couplet-title">厭世歸厭世，<br>吉利照貼</h2>
+          <p class="reveal">羊年最好玩的是諧音：羊、洋、陽、揚、佯。<br>挑一副現成的，或自己寫。字數不限工整，心意到了就好。</p>
+
+          <fieldset class="control reveal">
+            <legend>現成的</legend>
+            <div class="chips" id="couplet-presets"></div>
+          </fieldset>
+          <div class="couplet-fields reveal">
+            <label>橫批<input id="couplet-top" type="text" maxlength="10" autocomplete="off" enterkeyhint="done"></label>
+            <label>斗方<input id="couplet-square" type="text" maxlength="8" autocomplete="off" enterkeyhint="done"></label>
+            <label class="wide">上聯（貼右邊）<input id="couplet-upper" type="text" maxlength="18" autocomplete="off" enterkeyhint="done"></label>
+            <label class="wide">下聯（貼左邊）<input id="couplet-lower" type="text" maxlength="18" autocomplete="off" enterkeyhint="done"></label>
+          </div>
+          <fieldset class="control reveal">
+            <legend>紙與墨</legend>
+            <div class="chips" id="couplet-inks">
+              <button type="button" data-ink="black" aria-pressed="true">紅紙黑字</button>
+              <button type="button" data-ink="gold" aria-pressed="false">紅紙金字</button>
+              <button type="button" data-ink="plain" aria-pressed="false">白紙黑字</button>
+            </div>
+          </fieldset>
+          <div class="papercut-actions reveal">
+            <button class="btn btn-solid" type="button" id="couplet-random">幫我想一副</button>
+            <button class="btn btn-line" type="button" id="couplet-download">下載 PNG</button>
+            <button class="btn btn-line" type="button" id="couplet-share" hidden>分享</button>
+          </div>
+          <p class="papercut-status" id="couplet-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+
     <section class="phrases-section paper" id="phrases" aria-labelledby="phrases-title" data-thread>
       <div class="wrap">
         <div class="section-head">
@@ -401,6 +442,51 @@
           <li><button type="button" data-copy="把春天牽回家，日子就暖了。祝你 2027 新年快樂！"><b>把春天牽回家</b><span>本站的年度祝福，送給正在看的你。</span></button></li>
         </ul>
         <p class="phrase-status" id="phrase-status" role="status"></p>
+      </div>
+    </section>
+
+    <section class="fortune-section" id="fortune" aria-labelledby="fortune-title" data-thread>
+      <div class="wrap fortune-layout">
+        <div class="fortune-copy">
+          <p class="kicker reveal">羊年靈籤</p>
+          <h2 class="reveal" id="fortune-title">搖一支<br>今年的籤</h2>
+          <p class="section-lede reveal">十二支籤，寫的都是過年會發生的事。<br>手機可以直接搖一搖，電腦點籤筒就好。</p>
+          <button class="btn btn-solid reveal" type="button" id="fortune-draw">搖籤筒</button>
+          <p class="fortune-note reveal">純屬娛樂。本籤未經任何神明認證，抽到下下籤也不必改運。</p>
+          <p class="fortune-status" id="fortune-status" role="status"></p>
+        </div>
+
+        <button class="tube reveal" type="button" id="fortune-tube" aria-label="籤筒，點一下搖籤">
+          <svg viewBox="0 0 200 300" aria-hidden="true">
+            <g class="sticks" stroke="#d9b98a" stroke-width="9" stroke-linecap="round">
+              <path d="M62 120 48 34"/><path d="M82 120 74 22"/><path d="M118 120 124 26"/><path d="M138 120 152 38"/>
+            </g>
+            <g class="stick-out">
+              <path d="M100 150V20" stroke="#f2c36b" stroke-width="11" stroke-linecap="round"/>
+              <path d="M100 20v26" stroke="#e2452f" stroke-width="11" stroke-linecap="round"/>
+            </g>
+            <path d="M40 112h120l-10 168a14 14 0 0 1-14 12H64a14 14 0 0 1-14-12Z" fill="#c62d1c"/>
+            <path d="M40 112h120l-2 26H42Z" fill="#9f2113"/>
+            <ellipse cx="100" cy="112" rx="60" ry="13" fill="#7c1a0f"/>
+            <circle cx="100" cy="208" r="36" fill="#f2c36b"/>
+            <text x="100" y="225" text-anchor="middle" font-size="46" font-weight="900" fill="#9f2113" font-family="'Noto Serif TC', 'Songti TC', serif">籤</text>
+          </svg>
+        </button>
+
+        <article class="slip" id="fortune-slip" hidden aria-live="polite">
+          <header>
+            <span id="fortune-number">第一籤</span>
+            <strong id="fortune-level">上上籤</strong>
+          </header>
+          <h3 id="fortune-name"></h3>
+          <p class="slip-poem" id="fortune-poem"></p>
+          <dl>
+            <div><dt>解曰</dt><dd id="fortune-reading"></dd></div>
+            <div><dt>宜</dt><dd id="fortune-good"></dd></div>
+            <div><dt>忌</dt><dd id="fortune-bad"></dd></div>
+          </dl>
+          <button class="btn btn-line" type="button" id="fortune-copy">複製籤詩</button>
+        </article>
       </div>
     </section>
 
@@ -485,6 +571,110 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <section class="game-section" id="game" aria-labelledby="game-title" data-thread>
+      <div class="wrap game-layout">
+        <div class="game-copy">
+          <p class="kicker reveal">過年小遊戲</p>
+          <h2 class="reveal" id="game-title">閃避年獸：<br>親戚問答版</h2>
+          <p class="section-lede reveal">傳說年獸怕紅色、怕火光、怕鞭炮。<br>現代的年獸不怕這些，牠只會問你薪水多少。</p>
+          <ul class="game-rules reveal">
+            <li><b>移動</b>手指按住左右滑，或用鍵盤 ← →。</li>
+            <li><b>閃開</b>從天而降的問題，被問倒三次就結束。</li>
+            <li><b>撿</b>紅包加分；撿到「議」字可以面議擋掉一題。</li>
+            <li><b>撐過</b>除夕到初五，大約一分鐘，就能平安收假。</li>
+          </ul>
+        </div>
+        <div class="game-frame reveal">
+          <canvas id="game-canvas" tabindex="-1" role="img" aria-label="閃避年獸遊戲畫面：羊在三條路線之間左右移動，閃避落下的親戚問題"></canvas>
+          <div class="game-overlay" id="game-overlay">
+            <h3 id="game-overlay-title">準備回老家了嗎？</h3>
+            <p id="game-overlay-text">撐到初五就贏了。</p>
+            <div>
+              <button class="btn btn-solid" type="button" id="game-start">開始</button>
+              <button class="btn btn-ghost" type="button" id="game-copy" hidden>複製戰績</button>
+            </div>
+          </div>
+          <p class="sr-only" id="game-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ai-section paper" id="ai" aria-labelledby="ai-title" data-thread>
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="kicker reveal">做這個網站的 AI</p>
+            <h2 class="reveal" id="ai-title">這一年，<br>鵜鶘騎得更穩了</h2>
+          </div>
+          <p class="section-lede reveal">這個網站每年都交給當年的 AI 來做。<br>想知道一年差多少，就請它們畫同一張圖：一隻騎腳踏車的鵜鶘。</p>
+        </div>
+
+        <div class="makers reveal">
+          <article class="maker">
+            <header>
+              <h3>2026 馬年</h3>
+              <p>熹貴妃回宮・由 Clawbot（後更名 Moltbot、OpenClaw）製作</p>
+            </header>
+            <div class="maker-pair">
+              <figure class="is-gone">
+                <div class="tombstone"><b>GPT-5.1</b><span>今年的清單裡已經沒有它，畫不了。</span></div>
+                <figcaption><b>初版</b>GPT-5.1</figcaption>
+              </figure>
+              <figure>
+                <button type="button" data-pelican="claude-sonnet-4-5"><img src="/assets/pelicans/claude-sonnet-4-5.svg" width="400" height="300" loading="lazy" alt="Claude Sonnet 4.5 畫的騎腳踏車的鵜鶘"></button>
+                <figcaption><b>最終設計</b>Claude Sonnet 4.5</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="maker">
+            <header>
+              <h3>2027 羊年</h3>
+              <p>春野織福・由 Pi（pi-coding-agent）製作</p>
+            </header>
+            <div class="maker-pair">
+              <figure>
+                <button type="button" data-pelican="gpt-5-6-sol"><img src="/assets/pelicans/gpt-5-6-sol.svg" width="400" height="300" loading="lazy" alt="gpt-5.6-sol 畫的騎腳踏車的鵜鶘"></button>
+                <figcaption><b>初版</b>gpt-5.6-sol</figcaption>
+              </figure>
+              <figure>
+                <button type="button" data-pelican="claude-fable-5-2"><img src="/assets/pelicans/claude-fable-5-2.svg" width="400" height="300" loading="lazy" alt="claude-fable-5-2 畫的騎腳踏車的鵜鶘"></button>
+                <figcaption><b>改版</b>claude-fable-5-2</figcaption>
+              </figure>
+            </div>
+          </article>
+        </div>
+
+        <div class="ai-gallery-head reveal">
+          <div>
+            <h3>全部的鵜鶘</h3>
+            <p id="ai-summary">同一句話，每個模型畫一次。</p>
+          </div>
+          <div class="chips" id="ai-filters" role="group" aria-label="依模型家族篩選">
+            <button type="button" data-family="all" aria-pressed="true">全部</button>
+            <button type="button" data-family="Claude" aria-pressed="false">Claude</button>
+            <button type="button" data-family="GPT" aria-pressed="false">GPT</button>
+            <button type="button" data-family="Gemini" aria-pressed="false">Gemini</button>
+            <button type="button" data-family="Grok" aria-pressed="false">Grok</button>
+            <button type="button" data-family="其他" aria-pressed="false">其他</button>
+          </div>
+        </div>
+        <ul class="pelican-grid" id="ai-gallery"></ul>
+
+        <div class="ai-missing reveal">
+          <h3>沒交卷的</h3>
+          <p>模型換得很快。清單上還掛著名字，實際上已經叫不到的，比想像中多。</p>
+          <ul id="ai-missing"></ul>
+        </div>
+
+        <p class="source reveal">測驗方式：只給一句英文 <code>Generate an SVG of a pelican riding a bicycle</code>，不加任何說明，每個模型只畫一次、不重抽，所以運氣也算在裡面。圖是模型直接寫出的 SVG 原始碼，沒有修過。這個測驗出自 <a href="https://simonwillison.net/tags/pelican-riding-a-bicycle/" rel="noopener" target="_blank">Simon Willison ↗</a>。</p>
+      </div>
+      <dialog class="ai-dialog" id="ai-dialog" aria-labelledby="ai-dialog-name">
+        <img id="ai-dialog-image" alt="" width="800" height="600">
+        <p id="ai-dialog-name"></p>
+        <button class="btn btn-line" type="button" id="ai-dialog-close">關閉</button>
+      </dialog>
     </section>
 
     <section class="faq-section paper" id="faq" aria-labelledby="faq-title" data-thread>

@@ -1,0 +1,58 @@
+<svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" width="480" height="360">
+  <!-- --- Bicycle --- -->
+  <!-- Rear wheel -->
+  <circle cx="70" cy="130" r="30" fill="none" stroke="#555" stroke-width="4"/>
+  <!-- Front wheel -->
+  <circle cx="170" cy="130" r="30" fill="none" stroke="#555" stroke-width="4"/>
+  <!-- Spokes (simple) -->
+  <g stroke="#aaa" stroke-width="2">
+    <line x1="70" y1="100" x2="70" y2="160"/>
+    <line x1="55" y1="115" x2="85" y2="145"/>
+    <line x1="55" y1="145" x2="85" y2="115"/>
+    <line x1="170" y1="100" x2="170" y2="160"/>
+    <line x1="155" y1="115" x2="185" y2="145"/>
+    <line x1="155" y1="145" x2="185" y2="115"/>
+  </g>
+  <!-- Frame -->
+  <path d="M 70 130 L 100 80 L 150 80 L 170 130" 
+        fill="none" stroke="#888" stroke-width="4"/>
+  <!-- Seat tube -->
+  <line x1="100" y1="80" x2="95" y2="55" stroke="#888" stroke-width="4"/>
+  <!-- Seat -->
+  <rect x="85" y="45" width="20" height="6" fill="#444"/>
+  <!-- Handlebars -->
+  <line x1="150" y1="80" x2="160" y2="65" stroke="#888" stroke-width="4"/>
+  <line x1="160" y1="65" x2="170" y2="65" stroke="#888" stroke-width="4"/>
+  <!-- Pedals and crank -->
+  <circle cx="118" cy="115" r="6" fill="#555"/>
+  <line x1="118" y1="115" x2="108" y2="105" stroke="#555" stroke-width="4"/>
+  <line x1="118" y1="115" x2="128" y2="125" stroke="#555" stroke-width="4"/>
+
+  <!-- --- Pelican --- -->
+  <!-- Body -->
+  <ellipse cx="102" cy="95" rx="18" ry="26" fill="#ffcc99" stroke="#996633" stroke-width="2"/>
+  <!-- Wing -->
+  <path d="M 92 95 C 78 85, 78 115, 92 105 Z"
+        fill="#ffddaa" stroke="#996633" stroke-width="1"/>
+  <!-- Tail (simple) -->
+  <polygon points="118,106 130,112 118,118" fill="#ffcc99" stroke="#996633" stroke-width="1"/>
+  <!-- Neck -->
+  <line x1="112" y1="78" x2="126" y2="70" stroke="#ffcc99" stroke-width="6" stroke-linecap="round"/>
+  <!-- Head -->
+  <circle cx="132" cy="64" r="12" fill="#ffcc99" stroke="#996633" stroke-width="2"/>
+  <!-- Eye -->
+  <circle cx="137" cy="60" r="2" fill="black"/>
+  <!-- Beak -->
+  <polygon points="144,64 158,61 158,67" fill="#ffcc33" stroke="#d19b00" stroke-width="1"/>
+  <!-- Feet (just small circles for simplicity) -->
+  <circle cx="115" cy="140" r="4" fill="#ffcc99"/>
+  <circle cx="120" cy="140" r="4" fill="#ffcc99"/>
+
+  <!-- Position the pelican on the bike -->
+  <g transform="translate(-5,5)">
+    <!-- Already positioned by coordinates above -->
+  </g>
+  
+  <!-- Optional ground line -->
+  <line x1="0" y1="150" x2="240" y2="150" stroke="#777" stroke-width="2"/>
+</svg>

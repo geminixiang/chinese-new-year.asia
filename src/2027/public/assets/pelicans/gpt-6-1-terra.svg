@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">A pelican riding a bicycle</title>
+  <desc id="desc">A cheerful white pelican pedals a teal bicycle beneath a sunny sky.</desc>
+
+  <!-- Sky and ground -->
+  <rect width="800" height="600" fill="#e8f7fb"/>
+  <circle cx="665" cy="100" r="44" fill="#ffd66b"/>
+  <g fill="#fff" opacity=".85">
+    <ellipse cx="140" cy="105" rx="55" ry="18"/>
+    <ellipse cx="175" cy="95" rx="42" ry="24"/>
+    <ellipse cx="210" cy="108" rx="45" ry="16"/>
+    <ellipse cx="475" cy="75" rx="44" ry="15"/>
+    <ellipse cx="505" cy="67" rx="32" ry="20"/>
+    <ellipse cx="535" cy="77" rx="37" ry="14"/>
+  </g>
+  <path d="M0 493 Q150 475 290 493 T570 490 T800 488 V600 H0Z" fill="#b8dfb1"/>
+  <path d="M0 526 Q200 518 400 528 T800 523 V600 H0Z" fill="#e6cda8"/>
+  <path d="M0 551 H800" stroke="#d5b890" stroke-width="3" stroke-dasharray="20 18"/>
+
+  <!-- Bicycle wheels -->
+  <g fill="#f8fcfc" stroke="#354b50" stroke-width="11">
+    <circle cx="205" cy="432" r="94"/>
+    <circle cx="590" cy="432" r="94"/>
+  </g>
+  <g fill="none" stroke="#adc4c6" stroke-width="2">
+    <path d="M111 432h188 M205 338v188 M139 366l132 132 M139 498l132-132"/>
+    <path d="M496 432h188 M590 338v188 M524 366l132 132 M524 498l132-132"/>
+  </g>
+  <g fill="#354b50">
+    <circle cx="205" cy="432" r="8"/>
+    <circle cx="590" cy="432" r="8"/>
+  </g>
+
+  <!-- Bicycle frame -->
+  <g fill="none" stroke="#178d8d" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M205 432 L310 299 L383 432 Z"/>
+    <path d="M310 299 H482 L383 432"/>
+    <path d="M482 299 L590 432"/>
+    <path d="M482 299 L467 267"/>
+  </g>
+  <g fill="none" stroke="#354b50" stroke-width="8" stroke-linecap="round">
+    <path d="M294 279 H334"/>
+    <path d="M467 267 L493 250 Q507 245 515 253"/>
+    <path d="M383 432 L408 451"/>
+    <path d="M396 454 H420"/>
+  </g>
+  <circle cx="383" cy="432" r="17" fill="#e8f7fb" stroke="#354b50" stroke-width="5"/>
+
+  <!-- Pelican tail and body -->
+  <path d="M307 280 Q272 268 252 242 Q254 275 280 295 Q257 288 245 281 Q263 312 312 319Z"
+        fill="#d5e6e7" stroke="#667e82" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="354" cy="274" rx="87" ry="64" fill="#fffdf5" stroke="#667e82" stroke-width="4"/>
+  <path d="M308 265 Q345 239 401 268 Q390 312 350 313 Q323 310 308 292Z"
+        fill="#e8efea" stroke="#93a7a5" stroke-width="3"/>
+  <path d="M326 289 Q350 299 379 285" fill="none" stroke="#c0ceca" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Neck and head -->
+  <path d="M397 281 Q435 280 433 240 Q431 210 417 177 Q404 145 422 126
+           Q441 108 463 126 Q476 138 469 158 Q458 184 469 210
+           Q490 266 455 297 Q431 318 398 306Z"
+        fill="#fffdf5" stroke="#667e82" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="444" cy="140" r="5" fill="#263f43"/>
+  <circle cx="445" cy="138" r="1.5" fill="#fff"/>
+
+  <!-- Long bill and pouch -->
+  <path d="M464 150 Q506 155 564 166 L651 177 Q655 180 650 183
+           L556 187 Q510 188 469 177Z"
+        fill="#f4aa4c" stroke="#976333" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M470 177 Q501 222 550 216 Q581 212 609 185
+           Q554 192 511 184Z"
+        fill="#f8c66d" stroke="#bd8746" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M476 166 Q547 175 624 179" fill="none" stroke="#d4893e" stroke-width="2"/>
+
+  <!-- Legs and webbed feet on pedals -->
+  <g fill="none" stroke="#df953f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M342 324 L352 374 L389 419"/>
+    <path d="M385 326 L415 365 L430 400"/>
+  </g>
+  <path d="M387 414 Q399 415 410 424 L423 431 Q425 435 419 437
+           L390 435 L378 429Z" fill="#f0ad4f" stroke="#bd7a36" stroke-width="3"/>
+  <path d="M427 395 Q439 394 451 401 L464 408 Q466 412 460 414
+           L434 413 L423 407Z" fill="#f0ad4f" stroke="#bd7a36" stroke-width="3"/>
+  <path d="M420 416 H460" stroke="#354b50" stroke-width="7" stroke-linecap="round"/>
+</svg>
