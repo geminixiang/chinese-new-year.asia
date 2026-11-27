@@ -28,8 +28,7 @@ export const PELICANS = [
       "bytes": 6311,
       "moves": true
     },
-    "released": "2026-06-10",
-    "releasedLabel": "約 2026/6"
+    "released": "2026-06-09"
   },
   {
     "key": "claude-fable-5-1",
@@ -93,8 +92,7 @@ export const PELICANS = [
       "bytes": 4718,
       "moves": true
     },
-    "released": "2026-10-07",
-    "releasedLabel": "2026/9 底～10 月初"
+    "released": "2026-10-07"
   },
   {
     "key": "claude-opus-4",
@@ -184,8 +182,7 @@ export const PELICANS = [
       "bytes": 12298,
       "moves": true
     },
-    "released": "2026-07-14",
-    "releasedLabel": "約 2026/7"
+    "released": "2026-07-24"
   },
   {
     "key": "claude-opus-5-5",
@@ -286,8 +283,7 @@ export const PELICANS = [
       "bytes": 6291,
       "moves": true
     },
-    "released": "2026-04-23",
-    "releasedLabel": "約 2026/4"
+    "released": "2026-04-23"
   },
   {
     "key": "deepseek-v4-1-flash-1017",
@@ -740,8 +736,7 @@ export const PELICANS = [
       "bytes": 6262,
       "moves": true
     },
-    "released": "2026-08-12",
-    "releasedLabel": "約 2026/8"
+    "released": "2026-08-12"
   },
   {
     "key": "grok-4-7",
@@ -905,8 +900,7 @@ export const PELICANS = [
       "bytes": 9352,
       "moves": true
     },
-    "released": "2026-08-14",
-    "releasedLabel": "約 2026/8"
+    "released": "2026-11-16"
   },
   {
     "key": "swe-1-6",
