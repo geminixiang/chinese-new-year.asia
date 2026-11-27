@@ -273,24 +273,41 @@ function initThread() {
   const build = () => {
     const origin = main.getBoundingClientRect();
     const width = origin.width;
-    const margin = width < 720 ? 10 : Math.max(18, (width - 1180) / 2 - 36);
-    const points = [center(start, origin)];
-    $$("[data-thread]", main).forEach((section, index) => {
+    const inset = (width - Math.min(width - 40, 1180)) / 2;
+    const gutter = Math.max(8, inset / 2);
+    const from = center(start, origin);
+    const fmt = (value) => value.toFixed(1);
+    let d = `M${fmt(from.x)} ${fmt(from.y)}`;
+    let x = from.x;
+    let y = from.y;
+    const crossTo = (toX, fromY, toY) => {
+      if (fromY > y) d += `L${fmt(x)} ${fmt(fromY)}`;
+      const startY = Math.max(fromY, y);
+      const mid = (startY + toY) / 2;
+      d += `C${fmt(x)} ${fmt(mid)} ${fmt(toX)} ${fmt(mid)} ${fmt(toX)} ${fmt(toY)}`;
+      x = toX;
+      y = toY;
+    };
+    const sections = $$("[data-thread]", main);
+    sections.forEach((section, index) => {
       const rect = section.getBoundingClientRect();
-      points.push({
-        x: index % 2 === 0 ? margin : width - margin,
-        y: rect.top - origin.top + Math.min(rect.height * 0.5, 420)
-      });
+      const top = rect.top - origin.top;
+      const padTop = parseFloat(getComputedStyle(section).paddingTop) || 0;
+      const previous = sections[index - 1];
+      const leave = previous
+        ? previous.getBoundingClientRect().bottom - origin.top - (parseFloat(getComputedStyle(previous).paddingBottom) || 0) * 0.8
+        : y;
+      const previousBottom = previous ? previous.getBoundingClientRect().bottom - origin.top : top;
+      const arrive = Math.min(previousBottom, top) + (previous && previousBottom < top ? 0 : padTop * 0.8);
+      crossTo(index % 2 === 0 ? width - gutter : gutter, leave, Math.max(arrive, leave + 24));
     });
-    points.push(center(end, origin));
-
-    let d = `M${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
-    for (let i = 1; i < points.length; i += 1) {
-      const from = points[i - 1];
-      const to = points[i];
-      const bend = (to.y - from.y) * 0.5;
-      d += `C${from.x.toFixed(1)} ${(from.y + bend).toFixed(1)} ${to.x.toFixed(1)} ${(to.y - bend).toFixed(1)} ${to.x.toFixed(1)} ${to.y.toFixed(1)}`;
+    const last = sections[sections.length - 1];
+    const to = center(end, origin);
+    if (last) {
+      const bottom = last.getBoundingClientRect().bottom - origin.top;
+      crossTo(to.x, bottom - (parseFloat(getComputedStyle(last).paddingBottom) || 0) * 0.8, Math.min(to.y, bottom + (to.y - bottom) * 0.8));
     }
+    d += `L${fmt(to.x)} ${fmt(to.y)}`;
     path.setAttribute("d", d);
     total = path.getTotalLength();
     path.style.strokeDasharray = `${total} ${total}`;
@@ -505,6 +522,8 @@ function initPapercut() {
     return target;
   };
 
+  const actions = $("#cut-undo")?.parentElement;
+  const syncActions = () => actions?.classList.toggle("has-cuts", state.strokes.length > 0);
   const say = (message) => {
     if (status) status.textContent = message;
   };
@@ -660,6 +679,9 @@ function initPapercut() {
   });
 
   render();
+  syncActions();
+  new MutationObserver(syncActions).observe($("#cut-status"), { childList: true, characterData: true, subtree: true });
+  canvas.addEventListener("pointerup", syncActions);
   document.fonts?.ready.then(() => render());
 
   const stage = canvas.closest(".papercut-stage");
@@ -736,6 +758,8 @@ function initBingo() {
     else if (count) summary = `中了 ${count} 格，還差一點連成線。`;
     else summary = "點格子蓋章，連成一線就賓果。";
     if (status) status.textContent = summary;
+    const copy = $("#bingo-copy");
+    if (copy) copy.hidden = count === 0;
     if (done.length > lastLines) {
       grid.classList.remove("is-bingo");
       void grid.offsetWidth;

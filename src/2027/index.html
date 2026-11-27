@@ -109,7 +109,6 @@
           <a class="btn btn-solid" href="#countdown">沿著紅線回家 <span aria-hidden="true">↓</span></a>
           <button class="btn btn-ghost" id="launch-fireworks" type="button">放一發煙火</button>
         </div>
-        <p class="hero-hint">點一下夜空也可以</p>
       </div>
 
       <p class="hero-side" aria-hidden="true">歲次丁未・正月初一・二月六日</p>
@@ -341,7 +340,7 @@
         <div class="papercut-copy">
           <p class="kicker reveal">窗花工坊</p>
           <h2 class="reveal" id="papercut-title">親手剪一張，<br>貼上今年的窗</h2>
-          <p class="reveal">在紅紙上拖曳，就是下剪刀。<br>每一刀都會沿著摺線對稱展開——不會剪壞，只會剪出你沒想到的花。</p>
+          <p class="reveal">在紅紙上拖曳，就是下剪刀。</p>
 
           <fieldset class="control reveal">
             <legend>中間留哪個字</legend>
@@ -388,7 +387,7 @@
         <div class="couplet-copy">
           <p class="kicker reveal">春聯鋪</p>
           <h2 class="reveal" id="couplet-title">厭世歸厭世，<br>吉利照貼</h2>
-          <p class="reveal">羊年最好玩的是諧音：羊、洋、陽、揚、佯。<br>挑一副現成的，或自己寫。字數不限工整，心意到了就好。</p>
+          <p class="reveal">羊年最好玩的是諧音：羊、洋、陽、揚、佯。</p>
 
           <fieldset class="control reveal">
             <legend>現成的</legend>
@@ -425,7 +424,7 @@
             <p class="kicker reveal">羊年吉祥話</p>
             <h2 class="reveal" id="phrases-title">開口就是<br>好話</h2>
           </div>
-          <p class="section-lede reveal">「羊」與「祥」、「陽」、「洋」、「揚」同音，<br>羊年的好話特別多。點一下就能複製。</p>
+          <p class="section-lede reveal">「羊」與「祥」、「陽」、「洋」、「揚」同音，<br>羊年的好話特別多。</p>
         </div>
         <ul class="phrases reveal" id="phrase-list">
           <li><button type="button" data-copy="三羊開泰，萬象更新！祝你丁未羊年事事順心。"><b>三羊開泰</b><span>出自「三陽開泰」，冬去春來，好運正要開始。</span></button></li>
@@ -450,7 +449,7 @@
         <div class="fortune-copy">
           <p class="kicker reveal">羊年靈籤</p>
           <h2 class="reveal" id="fortune-title">搖一支<br>今年的籤</h2>
-          <p class="section-lede reveal">十二支籤，寫的都是過年會發生的事。<br>手機可以直接搖一搖，電腦點籤筒就好。</p>
+          <p class="section-lede reveal">十二支籤，寫的都是過年會發生的事。<br>手機可以直接搖。</p>
           <button class="btn btn-solid reveal" type="button" id="fortune-draw">搖籤筒</button>
           <p class="fortune-note reveal">純屬娛樂。本籤未經任何神明認證，抽到下下籤也不必改運。</p>
           <p class="fortune-status" id="fortune-status" role="status"></p>
@@ -504,7 +503,7 @@
             <source src="/assets/rewind-2027.mp4" type="video/mp4">
             <a href="/assets/rewind-2027.mp4">下載過年 Rewind 2027 影片（MP4）</a>
           </video>
-          <figcaption id="rewind-note">整支影片沒有用到任何素材：畫面是 HTML 與 CSS 逐格算出來的，配樂是程式合成的。有聲音，記得開。</figcaption>
+          <figcaption id="rewind-note">畫面與配樂都是程式算出來的，沒有用任何素材。</figcaption>
         </figure>
       </div>
     </section>
@@ -525,7 +524,7 @@
             <output id="thaw-value">—</output>
           </div>
           <div class="thaw-bar" role="progressbar" aria-labelledby="thaw-label" aria-valuemin="0" aria-valuemax="100" id="thaw-bar"><span id="thaw-fill"></span></div>
-          <p id="thaw-label">每到年前，賣場就會響起〈恭喜發財〉，網友稱之為「華仔解凍」。進度依距離初一的天數計算，僅供備戰參考。</p>
+          <p id="thaw-label">每到年前，賣場就會響起〈恭喜發財〉，網友稱之為「華仔解凍」。</p>
         </div>
 
         <div class="meme-layout">
@@ -552,7 +551,7 @@
               <p id="bingo-status" role="status">點格子蓋章，連成一線就賓果。</p>
               <div>
                 <button class="btn btn-line" type="button" id="bingo-shuffle">換一張卡</button>
-                <button class="btn btn-line" type="button" id="bingo-copy">複製戰績</button>
+                <button class="btn btn-line" type="button" id="bingo-copy" hidden>複製戰績</button>
               </div>
             </div>
           </div>
@@ -567,7 +566,6 @@
             </div>
             <p class="relative-a" id="relative-a" aria-live="polite">「還過得去，夠吃夠睡。阿姨妳最近身體好嗎？」</p>
             <button class="btn btn-solid" type="button" id="relative-next">下一位親戚</button>
-            <p class="relative-note">「面議」出自年年流傳的過年哏圖。實戰請依家庭和諧程度斟酌使用。</p>
           </div>
         </div>
       </div>
@@ -619,8 +617,8 @@
             </header>
             <div class="maker-pair">
               <figure class="is-gone">
-                <div class="tombstone"><b>GPT-5.1</b><span>2025/11/12 發布。今年的清單裡已經沒有它，畫不了。</span></div>
-                <figcaption><b>初版</b>GPT-5.1</figcaption>
+                <div class="tombstone"><b>GPT-5.1</b><span>已經叫不到了</span></div>
+                <figcaption><b>初版</b>GPT-5.1<small>2025/11/12 發布</small></figcaption>
               </figure>
               <figure>
                 <button type="button" data-pelican="claude-sonnet-4-5"><img src="/assets/pelicans/claude-sonnet-4-5.svg" width="400" height="300" loading="lazy" alt="Claude Sonnet 4.5 畫的騎腳踏車的鵜鶘"></button>
@@ -648,7 +646,6 @@
 
         <div class="prompts reveal">
           <h3>考題只有一句話</h3>
-          <p>想自己考考手邊的 AI，直接複製貼上就可以。</p>
           <ul>
             <li>
               <b>靜止的</b>
@@ -669,24 +666,24 @@
             <h3>全部的鵜鶘</h3>
             <p id="ai-summary">同一句話，每個模型畫一次。</p>
           </div>
-          <div class="ai-gallery-controls">
-          <div class="chips" id="ai-sort" role="group" aria-label="排序方式">
-            <button type="button" data-sort="time" aria-pressed="true">依發布時間</button>
-            <button type="button" data-sort="family" aria-pressed="false">依家族</button>
+          <div class="ai-toggles">
+            <div class="segmented" id="ai-modes" role="group" aria-label="靜止或動畫" hidden>
+              <button type="button" data-mode="animated" aria-pressed="false">會動</button>
+              <button type="button" data-mode="still" aria-pressed="true">靜止</button>
+            </div>
+            <div class="segmented" id="ai-sort" role="group" aria-label="排序方式">
+              <button type="button" data-sort="time" aria-pressed="true">時間</button>
+              <button type="button" data-sort="family" aria-pressed="false">家族</button>
+            </div>
           </div>
-          <div class="chips" id="ai-modes" role="group" aria-label="靜止或動畫" hidden>
-            <button type="button" data-mode="animated" aria-pressed="false">會動的</button>
-            <button type="button" data-mode="still" aria-pressed="true">靜止的</button>
-          </div>
-          <div class="chips" id="ai-filters" role="group" aria-label="依模型家族篩選">
-            <button type="button" data-family="all" aria-pressed="true">全部</button>
-            <button type="button" data-family="Claude" aria-pressed="false">Claude</button>
-            <button type="button" data-family="GPT" aria-pressed="false">GPT</button>
-            <button type="button" data-family="Gemini" aria-pressed="false">Gemini</button>
-            <button type="button" data-family="Grok" aria-pressed="false">Grok</button>
-            <button type="button" data-family="其他" aria-pressed="false">其他</button>
-          </div>
-          </div>
+        </div>
+        <div class="ai-filter chips reveal" id="ai-filters" role="group" aria-label="依模型家族篩選">
+          <button type="button" data-family="all" aria-pressed="true">全部</button>
+          <button type="button" data-family="Claude" aria-pressed="false">Claude</button>
+          <button type="button" data-family="GPT" aria-pressed="false">GPT</button>
+          <button type="button" data-family="Gemini" aria-pressed="false">Gemini</button>
+          <button type="button" data-family="Grok" aria-pressed="false">Grok</button>
+          <button type="button" data-family="其他" aria-pressed="false">其他</button>
         </div>
         <ul class="pelican-grid" id="ai-gallery"></ul>
 
@@ -709,7 +706,7 @@
       <div class="wrap faq-layout">
         <div>
           <p class="kicker reveal">過年前想問的事</p>
-          <h2 class="reveal" id="faq-title">2027 農曆新年<br>常見問題</h2>
+          <h2 class="reveal" id="faq-title">2027<br>農曆新年<br>常見問題</h2>
         </div>
         <div class="faq-list reveal">
           <details open>

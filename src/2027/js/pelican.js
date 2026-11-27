@@ -156,10 +156,10 @@ export function initPelicans() {
     const date = PELICAN_DATE.replaceAll("-", "/");
     if (mode === "animated") {
       const moving = drawn.filter((entry) => entry.animated?.moves).length;
-      summary.textContent = `第二題要牠動起來：${drawn.length} 個模型裡，${moving} 個交出了會動的鵜鶘。測於 ${date}。點圖可以放大。`;
+      summary.textContent = `第二題要牠動起來：${drawn.length} 個模型裡，${moving} 個交出了會動的鵜鶘。測於 ${date}。`;
     } else {
       const opens = drawn.filter((entry) => !entry.broken).length;
-      summary.textContent = `${PELICANS.length} 個模型收到同一句話，${drawn.length} 個交了 SVG，其中 ${opens} 張打得開。測於 ${date}。點圖可以放大。`;
+      summary.textContent = `${PELICANS.length} 個模型收到同一句話，${drawn.length} 個交了 SVG，其中 ${opens} 張打得開。測於 ${date}。`;
     }
   };
   const modes = $("#ai-modes");
