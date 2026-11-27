@@ -619,12 +619,12 @@
             </header>
             <div class="maker-pair">
               <figure class="is-gone">
-                <div class="tombstone"><b>GPT-5.1</b><span>今年的清單裡已經沒有它，畫不了。</span></div>
+                <div class="tombstone"><b>GPT-5.1</b><span>2025/11/12 發布。今年的清單裡已經沒有它，畫不了。</span></div>
                 <figcaption><b>初版</b>GPT-5.1</figcaption>
               </figure>
               <figure>
                 <button type="button" data-pelican="claude-sonnet-4-5"><img src="/assets/pelicans/claude-sonnet-4-5.svg" width="400" height="300" loading="lazy" alt="Claude Sonnet 4.5 畫的騎腳踏車的鵜鶘"></button>
-                <figcaption><b>最終設計</b>Claude Sonnet 4.5</figcaption>
+                <figcaption><b>最終設計</b>Claude Sonnet 4.5<small>2025/9/29 發布</small></figcaption>
               </figure>
             </div>
           </article>
@@ -636,11 +636,11 @@
             <div class="maker-pair">
               <figure>
                 <button type="button" data-pelican="gpt-5-6-sol"><img src="/assets/pelicans/gpt-5-6-sol.svg" width="400" height="300" loading="lazy" alt="gpt-5.6-sol 畫的騎腳踏車的鵜鶘"></button>
-                <figcaption><b>初版</b>gpt-5.6-sol</figcaption>
+                <figcaption><b>初版</b>gpt-5.6-sol<small>2026/7/9 發布</small></figcaption>
               </figure>
               <figure>
                 <button type="button" data-pelican="claude-fable-5-2"><img src="/assets/pelicans/claude-fable-5-2.svg" width="400" height="300" loading="lazy" alt="claude-fable-5-2 畫的騎腳踏車的鵜鶘"></button>
-                <figcaption><b>改版</b>claude-fable-5-2</figcaption>
+                <figcaption><b>改版</b>claude-fable-5-2<small>2026/11/9 發布</small></figcaption>
               </figure>
             </div>
           </article>
@@ -669,6 +669,11 @@
             <h3>全部的鵜鶘</h3>
             <p id="ai-summary">同一句話，每個模型畫一次。</p>
           </div>
+          <div class="ai-gallery-controls">
+          <div class="chips" id="ai-sort" role="group" aria-label="排序方式">
+            <button type="button" data-sort="time" aria-pressed="true">依發布時間</button>
+            <button type="button" data-sort="family" aria-pressed="false">依家族</button>
+          </div>
           <div class="chips" id="ai-modes" role="group" aria-label="靜止或動畫" hidden>
             <button type="button" data-mode="animated" aria-pressed="false">會動的</button>
             <button type="button" data-mode="still" aria-pressed="true">靜止的</button>
@@ -681,6 +686,7 @@
             <button type="button" data-family="Grok" aria-pressed="false">Grok</button>
             <button type="button" data-family="其他" aria-pressed="false">其他</button>
           </div>
+          </div>
         </div>
         <ul class="pelican-grid" id="ai-gallery"></ul>
 
@@ -690,7 +696,7 @@
           <ul id="ai-missing"></ul>
         </div>
 
-        <p class="source reveal">測驗方式：只給上面那一句英文，會動的那一題多一個字 <code>animated</code>。不加任何說明，每個模型每題只畫一次、不重抽，所以運氣也算在裡面。圖和動畫都是模型直接寫出的 SVG 原始碼，沒有修過。這個測驗出自 <a href="https://simonwillison.net/tags/pelican-riding-a-bicycle/" rel="noopener" target="_blank">Simon Willison ↗</a>。</p>
+        <p class="source reveal">測驗方式：只給上面那一句英文，會動的那一題多一個字 <code>animated</code>。不加任何說明，每個模型每題只畫一次、不重抽，所以運氣也算在裡面。圖和動畫都是模型直接寫出的 SVG 原始碼，沒有修過。發布日期取各家官方公告的日期，查不到公告的用 API 回報的日期；兩邊對不上或只查得到月份的，只寫到月份。這個測驗出自 <a href="https://simonwillison.net/tags/pelican-riding-a-bicycle/" rel="noopener" target="_blank">Simon Willison ↗</a>。</p>
       </div>
       <dialog class="ai-dialog" id="ai-dialog" aria-labelledby="ai-dialog-name">
         <img id="ai-dialog-image" alt="" width="800" height="600">

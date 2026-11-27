@@ -131,6 +131,8 @@ npm run render:rewind
 PELICAN_BASE_URL=... PELICAN_API_KEY=... npm run pelican
 ```
 
+時間軸用的發布日期無法從端點可靠取得（有些沒有、有些與官方公告不一致），所以人工查證後維護在 `tools/pelican/release-dates.json`；新增模型時要補上，查不到確切日期的用 `label` 只寫到月份。
+
 結果每次都不同，而且模型會陸續下架，所以產出的 SVG 與 `src/2027/js/pelican-data.js` 要 commit，當成當天的紀錄；重跑等於重新測一次。端點網址與金鑰只從環境變數讀取，不要寫進 repo。
 
 ---

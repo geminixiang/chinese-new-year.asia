@@ -27,7 +27,9 @@ export const PELICANS = [
       "tokens": 3390,
       "bytes": 6311,
       "moves": true
-    }
+    },
+    "released": "2026-06-10",
+    "releasedLabel": "約 2026/6"
   },
   {
     "key": "claude-fable-5-1",
@@ -42,7 +44,8 @@ export const PELICANS = [
       "tokens": 2908,
       "bytes": 5150,
       "moves": true
-    }
+    },
+    "released": "2026-09-01"
   },
   {
     "key": "claude-fable-5-2",
@@ -57,7 +60,8 @@ export const PELICANS = [
       "tokens": 9654,
       "bytes": 8557,
       "moves": true
-    }
+    },
+    "released": "2026-11-09"
   },
   {
     "key": "claude-haiku-4-5",
@@ -72,7 +76,8 @@ export const PELICANS = [
       "tokens": 1910,
       "bytes": 4392,
       "moves": true
-    }
+    },
+    "released": "2025-10-15"
   },
   {
     "key": "claude-haiku-5-5",
@@ -87,7 +92,9 @@ export const PELICANS = [
       "tokens": 7086,
       "bytes": 4718,
       "moves": true
-    }
+    },
+    "released": "2026-10-07",
+    "releasedLabel": "2026/9 底～10 月初"
   },
   {
     "key": "claude-opus-4",
@@ -112,7 +119,8 @@ export const PELICANS = [
       "tokens": 3629,
       "bytes": 8700,
       "moves": true
-    }
+    },
+    "released": "2025-11-24"
   },
   {
     "key": "claude-opus-4-6",
@@ -127,7 +135,8 @@ export const PELICANS = [
       "tokens": 4778,
       "bytes": 11475,
       "moves": true
-    }
+    },
+    "released": "2026-02-05"
   },
   {
     "key": "claude-opus-4-7",
@@ -142,7 +151,8 @@ export const PELICANS = [
       "tokens": 3046,
       "bytes": 5715,
       "moves": true
-    }
+    },
+    "released": "2026-04-16"
   },
   {
     "key": "claude-opus-4-8",
@@ -157,7 +167,8 @@ export const PELICANS = [
       "tokens": 2411,
       "bytes": 4281,
       "moves": true
-    }
+    },
+    "released": "2026-05-28"
   },
   {
     "key": "claude-opus-5",
@@ -172,7 +183,9 @@ export const PELICANS = [
       "tokens": 21577,
       "bytes": 12298,
       "moves": true
-    }
+    },
+    "released": "2026-07-14",
+    "releasedLabel": "約 2026/7"
   },
   {
     "key": "claude-opus-5-5",
@@ -187,7 +200,8 @@ export const PELICANS = [
       "tokens": 8526,
       "bytes": 9440,
       "moves": true
-    }
+    },
+    "released": "2026-09-22"
   },
   {
     "key": "claude-sonnet-4",
@@ -207,7 +221,8 @@ export const PELICANS = [
       "tokens": 2678,
       "bytes": 6642,
       "moves": true
-    }
+    },
+    "released": "2025-09-29"
   },
   {
     "key": "claude-sonnet-4-6",
@@ -222,7 +237,8 @@ export const PELICANS = [
       "tokens": 3134,
       "bytes": 7643,
       "moves": true
-    }
+    },
+    "released": "2026-02-17"
   },
   {
     "key": "claude-sonnet-5",
@@ -237,7 +253,8 @@ export const PELICANS = [
       "tokens": 6298,
       "bytes": 6146,
       "moves": true
-    }
+    },
+    "released": "2026-06-30"
   },
   {
     "key": "claude-sonnet-5-5",
@@ -252,7 +269,8 @@ export const PELICANS = [
       "tokens": 7472,
       "bytes": 7084,
       "moves": true
-    }
+    },
+    "released": "2026-09-28"
   },
   {
     "key": "codex-auto-review",
@@ -267,7 +285,9 @@ export const PELICANS = [
       "tokens": 2600,
       "bytes": 6291,
       "moves": true
-    }
+    },
+    "released": "2026-04-23",
+    "releasedLabel": "約 2026/4"
   },
   {
     "key": "deepseek-v4-1-flash-1017",
@@ -306,7 +326,8 @@ export const PELICANS = [
       "tokens": 4410,
       "bytes": 10129,
       "moves": true
-    }
+    },
+    "released": "2026-03-03"
   },
   {
     "key": "gemini-3-5-flash",
@@ -329,7 +350,8 @@ export const PELICANS = [
       "tokens": 5884,
       "bytes": 13667,
       "moves": true
-    }
+    },
+    "released": "2026-07-21"
   },
   {
     "key": "gemini-3-6-flash",
@@ -360,7 +382,8 @@ export const PELICANS = [
       "tokens": 12990,
       "bytes": 21412,
       "moves": true
-    }
+    },
+    "released": "2026-09-02"
   },
   {
     "key": "gemini-3-flash",
@@ -375,7 +398,8 @@ export const PELICANS = [
       "tokens": 4930,
       "bytes": 10887,
       "moves": true
-    }
+    },
+    "released": "2025-12-17"
   },
   {
     "key": "gemini-4-argon",
@@ -390,7 +414,8 @@ export const PELICANS = [
       "tokens": 9382,
       "bytes": 20290,
       "moves": true
-    }
+    },
+    "released": "2026-09-30"
   },
   {
     "key": "gemini-4-carbon",
@@ -405,7 +430,8 @@ export const PELICANS = [
       "tokens": 15903,
       "bytes": 21088,
       "moves": true
-    }
+    },
+    "released": "2026-10-28"
   },
   {
     "key": "gemini-4-hydrogen",
@@ -420,7 +446,8 @@ export const PELICANS = [
       "tokens": 10557,
       "bytes": 18554,
       "moves": true
-    }
+    },
+    "released": "2026-11-12"
   },
   {
     "key": "gemini-4-neon",
@@ -435,7 +462,8 @@ export const PELICANS = [
       "tokens": 20764,
       "bytes": 28019,
       "moves": true
-    }
+    },
+    "released": "2026-11-18"
   },
   {
     "key": "glm-5-2",
@@ -498,7 +526,8 @@ export const PELICANS = [
       "tokens": 2824,
       "bytes": 7346,
       "moves": true
-    }
+    },
+    "released": "2026-07-09"
   },
   {
     "key": "gpt-5-6-sol",
@@ -513,7 +542,8 @@ export const PELICANS = [
       "tokens": 5149,
       "bytes": 12600,
       "moves": true
-    }
+    },
+    "released": "2026-07-09"
   },
   {
     "key": "gpt-5-6-terra",
@@ -528,7 +558,8 @@ export const PELICANS = [
       "tokens": 3656,
       "bytes": 9828,
       "moves": true
-    }
+    },
+    "released": "2026-07-09"
   },
   {
     "key": "gpt-6-1-sol",
@@ -543,7 +574,8 @@ export const PELICANS = [
       "tokens": 3546,
       "bytes": 9308,
       "moves": true
-    }
+    },
+    "released": "2026-09-29"
   },
   {
     "key": "gpt-6-1-terra",
@@ -558,7 +590,8 @@ export const PELICANS = [
       "tokens": 2060,
       "bytes": 5625,
       "moves": true
-    }
+    },
+    "released": "2026-10-26"
   },
   {
     "key": "gpt-6-2-astra",
@@ -573,7 +606,8 @@ export const PELICANS = [
       "tokens": 2214,
       "bytes": 5547,
       "moves": true
-    }
+    },
+    "released": "2026-11-17"
   },
   {
     "key": "gpt-6-2-sol",
@@ -588,7 +622,8 @@ export const PELICANS = [
       "tokens": 1893,
       "bytes": 4987,
       "moves": true
-    }
+    },
+    "released": "2026-11-17"
   },
   {
     "key": "gpt-6-astra",
@@ -603,7 +638,8 @@ export const PELICANS = [
       "tokens": 3001,
       "bytes": 8129,
       "moves": true
-    }
+    },
+    "released": "2026-09-03"
   },
   {
     "key": "gpt-6-chat",
@@ -623,7 +659,8 @@ export const PELICANS = [
       "tokens": 1803,
       "bytes": 4440,
       "moves": true
-    }
+    },
+    "released": "2026-09-22"
   },
   {
     "key": "gpt-6-sol",
@@ -638,7 +675,8 @@ export const PELICANS = [
       "tokens": 2002,
       "bytes": 4206,
       "moves": true
-    }
+    },
+    "released": "2026-09-22"
   },
   {
     "key": "gpt-oss-120b",
@@ -654,7 +692,8 @@ export const PELICANS = [
       "tokens": 1789,
       "bytes": 4352,
       "moves": true
-    }
+    },
+    "released": "2025-08-05"
   },
   {
     "key": "grok-3-mini",
@@ -684,7 +723,8 @@ export const PELICANS = [
       "tokens": 1900,
       "bytes": 4263,
       "moves": true
-    }
+    },
+    "released": "2026-07-08"
   },
   {
     "key": "grok-4-6",
@@ -699,7 +739,9 @@ export const PELICANS = [
       "tokens": 2441,
       "bytes": 6262,
       "moves": true
-    }
+    },
+    "released": "2026-08-12",
+    "releasedLabel": "約 2026/8"
   },
   {
     "key": "grok-4-7",
@@ -714,7 +756,8 @@ export const PELICANS = [
       "tokens": 1788,
       "bytes": 4472,
       "moves": true
-    }
+    },
+    "released": "2026-09-21"
   },
   {
     "key": "grok-4-7-build-fast",
@@ -729,7 +772,8 @@ export const PELICANS = [
       "tokens": 2203,
       "bytes": 5388,
       "moves": true
-    }
+    },
+    "released": "2026-09-21"
   },
   {
     "key": "grok-4-20-0309-non-reasoning",
@@ -764,7 +808,8 @@ export const PELICANS = [
       "tokens": 1603,
       "bytes": 4002,
       "moves": true
-    }
+    },
+    "released": "2026-05-18"
   },
   {
     "key": "inkling-2-mini",
@@ -779,7 +824,8 @@ export const PELICANS = [
       "tokens": 1731,
       "bytes": 2752,
       "moves": true
-    }
+    },
+    "released": "2026-11-20"
   },
   {
     "key": "kimi-k2-6",
@@ -858,7 +904,9 @@ export const PELICANS = [
       "tokens": 4412,
       "bytes": 9352,
       "moves": true
-    }
+    },
+    "released": "2026-08-14",
+    "releasedLabel": "約 2026/8"
   },
   {
     "key": "swe-1-6",
@@ -881,7 +929,8 @@ export const PELICANS = [
       "tokens": 3455,
       "bytes": 3913,
       "moves": true
-    }
+    },
+    "released": "2026-04-07"
   },
   {
     "key": "swe-1-7",

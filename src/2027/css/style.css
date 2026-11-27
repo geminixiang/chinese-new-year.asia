@@ -986,6 +986,33 @@ h2 em { font-style: normal; color: var(--red); font-size: 1.35em; }
 .ai-gallery-head p, .ai-missing > p { margin-top: .3rem; font-size: .9rem; color: var(--ink-soft); }
 .pelican-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: .8rem; }
 .pelican-grid li[hidden] { display: none; }
+.pelican-grid.is-timeline { row-gap: 1.4rem; }
+.pelican-grid.is-timeline li { position: relative; padding-top: 2.3rem; }
+.pelican-grid.is-timeline li::before {
+  content: "";
+  position: absolute;
+  top: 1.55rem;
+  left: -.8rem;
+  right: 0;
+  height: 1.5px;
+  background: rgba(42, 29, 26, .22);
+}
+.pelican-grid.is-timeline li[data-month]::after {
+  content: attr(data-month);
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding-left: 1.1rem;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: .92rem;
+  letter-spacing: .06em;
+  line-height: 1.5rem;
+  white-space: nowrap;
+  background: radial-gradient(circle at .35rem 50%, var(--red) 0 .3rem, transparent .32rem);
+}
+.maker figcaption small { display: block; font-size: .72rem; font-weight: 400; color: var(--ink-soft); }
+.ai-gallery-controls { display: grid; gap: .6rem; justify-items: end; }
 .pelican-card {
   display: grid;
   gap: .15rem;

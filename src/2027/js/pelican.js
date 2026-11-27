@@ -28,6 +28,15 @@ function describe(entry, mode) {
   return `${entry.key} 畫的騎腳踏車的鵜鶘${mode === "animated" && entry.animated?.moves ? "（動畫）" : ""}`;
 }
 
+const FAMILY_ORDER = ["Claude", "GPT", "Gemini", "Grok", "其他"];
+const naturalKey = (key) => key.replace(/\d+/g, (digits) => digits.padStart(4, "0"));
+
+function releaseLabel(entry) {
+  if (!entry.released) return "發布日不明";
+  const [year, month, day] = entry.released.split("-").map(Number);
+  return entry.releasedLabel ?? `${year}/${month}/${day}`;
+}
+
 function card(entry, open) {
   const item = document.createElement("li");
   item.dataset.family = entry.family;
@@ -61,7 +70,7 @@ function card(entry, open) {
     frame.replaceChildren(image);
     if (result.broken) image.dispatchEvent(new Event("error"));
     else image.src = src;
-    detail.textContent = `${result.seconds} 秒・${(result.bytes / 1024).toFixed(1)} KB`;
+    detail.textContent = `${releaseLabel(entry)}・畫了 ${result.seconds} 秒`;
     note.textContent = text;
     note.hidden = !text;
   };
@@ -85,12 +94,47 @@ export function initPelicans() {
     const { src, result } = pick(entry, mode);
     dialogImage.src = src;
     dialogImage.alt = describe(entry, mode);
-    dialogName.textContent = `${entry.key}・${result.seconds} 秒・${result.tokens ?? "?"} tokens`;
+    dialogName.textContent = `${entry.key}・發布：${releaseLabel(entry)}・畫了 ${result.seconds} 秒・${result.tokens ?? "?"} tokens・${(result.bytes / 1024).toFixed(1)} KB`;
     dialog.showModal();
   };
 
-  const cards = drawn.map((entry) => card(entry, open));
-  gallery.replaceChildren(...cards.map(({ item }) => item));
+  const cards = drawn.map((entry) => ({ entry, ...card(entry, open) }));
+  const sortButtons = $$("#ai-sort button");
+  let family = "all";
+
+  let ordered = cards;
+  let timeline = true;
+
+  const monthLabel = (entry) => {
+    if (!entry.released) return "發布日不明";
+    const [year, month] = entry.released.split("-").map(Number);
+    return `${year} 年 ${month} 月`;
+  };
+
+  const applyFilter = () => {
+    let current = "";
+    ordered.forEach(({ entry, item }) => {
+      item.hidden = family !== "all" && item.dataset.family !== family;
+      const label = monthLabel(entry);
+      const first = timeline && !item.hidden && label !== current;
+      if (!item.hidden) current = label;
+      if (first) item.dataset.month = label;
+      else delete item.dataset.month;
+    });
+  };
+
+  const arrange = (order) => {
+    timeline = order === "time";
+    sortButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.sort === order)));
+    ordered = [...cards].sort((a, b) => (timeline
+      ? (a.entry.released ?? "9999").localeCompare(b.entry.released ?? "9999")
+      : FAMILY_ORDER.indexOf(a.entry.family) - FAMILY_ORDER.indexOf(b.entry.family)) || naturalKey(a.entry.key).localeCompare(naturalKey(b.entry.key)));
+    gallery.classList.toggle("is-timeline", timeline);
+    gallery.replaceChildren(...ordered.map(({ item }) => item));
+    applyFilter();
+  };
+  sortButtons.forEach((button) => button.addEventListener("click", () => arrange(button.dataset.sort)));
+  arrange("time");
 
   const featured = $$("[data-pelican]").map((button) => ({
     button,
@@ -148,9 +192,9 @@ export function initPelicans() {
   const filters = $$("#ai-filters button");
   filters.forEach((button) => {
     button.addEventListener("click", () => {
-      const family = button.dataset.family;
+      family = button.dataset.family;
       filters.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
-      cards.forEach(({ item }) => { item.hidden = family !== "all" && item.dataset.family !== family; });
+      applyFilter();
     });
   });
 

@@ -137,12 +137,17 @@ function readRound(round) {
 
 function build() {
   const [still, animated] = ROUNDS.map(readRound);
+  const releases = JSON.parse(readFileSync(resolve(import.meta.dirname, "release-dates.json"), "utf8"));
   const naturalKey = (key) => key.replace(/\d+/g, (digits) => digits.padStart(4, "0"));
   const entries = [...still.entries()]
     .map(([key, result]) => {
       const { moves, ...rest } = result;
       const entry = { key, family: family(key), ...rest };
       if (animated.has(key)) entry.animated = animated.get(key);
+      if (releases[key]) {
+        entry.released = releases[key].date;
+        if (releases[key].label) entry.releasedLabel = releases[key].label;
+      }
       return entry;
     })
     .sort((a, b) => naturalKey(a.key).localeCompare(naturalKey(b.key)));
@@ -152,6 +157,8 @@ function build() {
   writeFileSync(dataPath, `export const PELICAN_PROMPTS = ${JSON.stringify(prompts, null, 2)};\nexport const PELICAN_DATE = ${JSON.stringify(date)};\nexport const PELICANS = ${JSON.stringify(entries, null, 2)};\n`);
   const count = (list, status) => list.filter((item) => item?.status === status).length;
   const moving = entries.map((entry) => entry.animated);
+  const undated = entries.filter((entry) => entry.status === "ok" && !entry.released).map((entry) => entry.key);
+  if (undated.length) console.log(`no release date: ${undated.join(", ")}`);
   console.log(`still: total ${entries.length}, ok ${count(entries, "ok")}`);
   console.log(`broken: still ${entries.filter((entry) => entry.broken).length}, animated ${moving.filter((item) => item?.broken).length}`);
   console.log(`animated: ok ${count(moving, "ok")}, actually moving ${moving.filter((item) => item?.moves).length}, unsafe ${count(moving, "unsafe")}, nosvg ${count(moving, "nosvg")}`);
