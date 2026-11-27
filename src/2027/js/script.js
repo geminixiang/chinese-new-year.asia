@@ -438,12 +438,12 @@ function initPapercut() {
   const status = $("#cut-status");
   const blessing = $("#cut-blessing");
   const blessings = {
-    福: "福氣跟著羊蹄印，一步一步走進門。",
-    春: "把春天貼在窗上，風一吹就是新的一年。",
-    羊: "吉羊如意，三羊開泰，丁未年順順地走。",
-    安: "出門平安，回家心安，歲歲都安。",
-    圓: "一桌人坐滿了，就是最圓的月亮。",
-    旺: "爐火旺，人氣旺，今年什麼都旺。"
+    福: "福字貼好，今年好運都找得到門。",
+    春: "窗上有了春，屋裡就先暖了三分。",
+    羊: "丁未羊年，日子不趕路，順順走就好。",
+    安: "出門順風，回家安心，今年這樣就夠好。",
+    圓: "一桌人坐滿，就比滿月還圓。",
+    旺: "爐火正熱，手氣也順，今年一路旺到底。"
   };
   const state = { char: "福", folds: 8, strokes: [] };
   let current = null;
@@ -561,7 +561,7 @@ function initPapercut() {
     state.strokes.push(current);
     current = null;
     render();
-    say(`剪了 ${state.strokes.length} 刀，展開成 ${state.strokes.length * state.folds * 2} 個花樣。`);
+    say(`第 ${state.strokes.length} 刀，展開 ${state.strokes.length * state.folds * 2} 處花紋。`);
   };
   canvas.addEventListener("pointerup", finish);
   canvas.addEventListener("pointercancel", finish);
@@ -606,7 +606,7 @@ function initPapercut() {
     if (reducedMotion.matches) {
       for (let i = 0; i < total; i += 1) state.strokes.push(randomStroke());
       render();
-      say("剪好了。不喜歡就再按一次，每張都不一樣。");
+      say("剪好了，這張只此一份。");
       return;
     }
     render();
@@ -616,7 +616,7 @@ function initPapercut() {
       render();
       if (state.strokes.length >= total) {
         stopAuto();
-        say("剪好了。不喜歡就再按一次，每張都不一樣。");
+        say("剪好了，這張只此一份。");
       }
     }, 140);
   };
@@ -643,18 +643,18 @@ function initPapercut() {
   $("#cut-undo")?.addEventListener("click", () => {
     stopAuto();
     if (!state.strokes.length) {
-      say("紅紙還是完整的，先剪一刀吧。");
+      say("紙還沒動刀。");
       return;
     }
     state.strokes.pop();
     render();
-    say(`復原了一刀，還剩 ${state.strokes.length} 刀。`);
+    say(`退回一刀，剩 ${state.strokes.length} 刀。`);
   });
   $("#cut-reset")?.addEventListener("click", () => {
     stopAuto();
     state.strokes = [];
     render();
-    say("換了一張新的紅紙。");
+    say("換好新紅紙。");
   });
   $("#cut-download")?.addEventListener("click", () => {
     const output = document.createElement("canvas");
@@ -675,7 +675,7 @@ function initPapercut() {
     link.href = output.toDataURL("image/png");
     link.download = `2027-窗花-${state.char}.png`;
     link.click();
-    say("窗花已下載，印出來貼窗上吧。");
+    say("窗花存好了。");
   });
 
   render();
@@ -700,7 +700,7 @@ function initPhrases() {
   $$("#phrase-list button").forEach((button) => {
     button.addEventListener("click", async () => {
       const copied = await copyText(button.dataset.copy);
-      if (status) status.textContent = copied ? `已複製：「${button.dataset.copy}」` : "無法自動複製，請長按文字手動選取。";
+      if (status) status.textContent = copied ? `已複製：「${button.dataset.copy}」` : "無法自動複製，請手動選取。";
       if (!copied) return;
       button.classList.add("is-copied");
       window.setTimeout(() => button.classList.remove("is-copied"), 1800);
@@ -753,10 +753,10 @@ function initBingo() {
     const marked = new Set(done.flat());
     buttons.forEach((button, index) => button.classList.toggle("is-line", marked.has(index)));
     const count = pressed.filter(Boolean).length;
-    if (count === 16) summary = "16 格全中。你不是在過年，你就是年本身。";
-    else if (done.length) summary = `賓果 ${done.length} 條線！中了 ${count} 格，今年過得非常標準。`;
-    else if (count) summary = `中了 ${count} 格，還差一點連成線。`;
-    else summary = "點格子蓋章，連成一線就賓果。";
+    if (count === 16) summary = "16 格全中。今年過年的標準流程，你一項都沒漏掉。";
+    else if (done.length) summary = `賓果 ${done.length} 條線，中了 ${count} 格，今年過得非常標準。`;
+    else if (count) summary = `已中 ${count} 格，離賓果還差一點。`;
+    else summary = "還沒開張。";
     if (status) status.textContent = summary;
     const copy = $("#bingo-copy");
     if (copy) copy.hidden = count === 0;
@@ -796,7 +796,7 @@ function initBingo() {
       .map((button) => (button.getAttribute("aria-pressed") === "true" ? "🟥" : "⬜"))
       .join(""));
     const copied = await copyText(`2027 過年生存賓果\n${rows.join("\n")}\n${summary}\nhttps://chinese-new-year.asia/#bingo`);
-    if (status) status.textContent = copied ? "戰績已複製，貼到家族群組試試。" : "無法自動複製。";
+    if (status) status.textContent = copied ? "戰績已複製，去家族群組報平安吧。" : "無法自動複製。";
   });
 }
 
@@ -810,49 +810,49 @@ function initRelative() {
       q: "現在一個月薪水多少啊？",
       safe: "還過得去，夠吃夠睡。阿姨妳最近身體好嗎？",
       meme: "面議。",
-      counter: "阿姨是要幫我加薪，還是要介紹更好的工作？"
+      counter: "阿姨是要幫我加薪，還是要介紹更好的缺？"
     },
     {
       q: "什麼時候要結婚？",
-      safe: "有好消息一定第一個跟你說。",
-      meme: "也面議。",
-      counter: "舅舅有推薦名單嗎？條件可以跟紅包一起給我。"
+      safe: "有好消息一定第一個通知你。",
+      meme: "這題也面議。",
+      counter: "舅舅口袋有名單嗎？條件可以連紅包一起給我。"
     },
     {
       q: "有沒有交男女朋友？",
-      safe: "緣分到了會帶回來給大家看。",
-      meme: "目前招募中，履歷請投家族群組。",
-      counter: "有啊，在等妳介紹。"
+      safe: "有穩定對象一定帶回來給大家看。",
+      meme: "目前徵才中，履歷直接丟家族群組。",
+      counter: "正想問妳有沒有好對象可以介紹。"
     },
     {
-      q: "你讀資訊的，幫我看一下電腦為什麼很慢。",
-      safe: "好，我吃飽幫你看一下。",
-      meme: "重開機試試看。還是不行？那就是該換了。",
-      counter: "叔叔你做建築的，可以順便幫我蓋一間房子嗎？"
+      q: "你讀資訊的，幫我看一下電腦怎麼變很慢。",
+      safe: "好，我吃完飯幫你看看。",
+      meme: "先重開機。還是慢？那就是提醒你該換新機了。",
+      counter: "叔叔你是做建築的，順便幫我蓋一間房可以嗎？"
     },
     {
       q: "什麼時候要買房子？",
-      safe: "還在存，有在看了。",
-      meme: "等刮刮樂開出頭獎。",
-      counter: "頭期款如果是紅包，我明天就去簽約。"
+      safe: "有在慢慢看，存到頭期款再說。",
+      meme: "等初一那張刮刮樂中頭獎。",
+      counter: "如果紅包湊得出頭期款，我年後馬上簽約。"
     },
     {
       q: "你是不是變胖了？",
-      safe: "過年嘛，大家都吃得好。",
-      meme: "這是年終，發在身上。",
-      counter: "是啊，都是阿嬤的愛。妳要不要也來一塊蘿蔔糕？"
+      safe: "過年家裡菜煮太好，不小心多吃兩碗。",
+      meme: "這是年終，直接發在身上。",
+      counter: "都是阿嬤養得好。妳要不要也多夾一塊蘿蔔糕？"
     },
     {
       q: "什麼時候要生小孩？",
-      safe: "順其自然，有消息會說。",
-      meme: "等我先把自己養好。",
-      counter: "生了妳要幫忙帶嗎？一三五可以嗎？"
+      safe: "順其自然，有消息再跟大家報喜。",
+      meme: "等我先把我自己養活。",
+      counter: "生了妳要幫忙帶嗎？一三五先幫妳排班。"
     },
     {
       q: "你那個工作到底是在做什麼的？",
-      safe: "就是坐辦公室打電腦的。",
-      meme: "修電腦的。",
-      counter: "跟你解釋完大概初五了，我們先吃飯。"
+      safe: "就在辦公室打電腦，跟大家差不多。",
+      meme: "幫親戚修電腦的。",
+      counter: "講完大概就初五收假了，我們先夾菜。"
     }
   ];
   let index = 0;

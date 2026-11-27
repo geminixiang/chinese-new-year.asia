@@ -174,9 +174,9 @@ export function initGame() {
     state.best = Math.max(state.best, state.score);
     const day = DAYS[Math.min(DAYS.length - 1, Math.floor(state.t / DAY_SECONDS))];
     const name = rank(state.score, won);
-    title.textContent = won ? "平安撐到初五！" : `在${day}被問倒了`;
-    text.textContent = `紅包 ${state.score} 分・稱號「${name}」。${won ? "收假快樂，明年再來。" : "深呼吸，夾一塊肉，再來一次。"}`;
-    summary = `我在「閃避年獸：親戚問答版」${won ? "平安撐到初五" : `撐到${day}`}，拿了 ${state.score} 分，稱號「${name}」。https://chinese-new-year.asia/#game`;
+    title.textContent = won ? "平安撐到初五" : `在${day}被問倒了`;
+    text.textContent = `紅包 ${state.score} 分・稱號「${name}」。${won ? "順利收假，明年見。" : "夾口菜壓壓驚，再試一次。"}`;
+    summary = `我在「閃避年獸：親戚問答版」${won ? "撐到初五" : `撐到${day}`}，拿到 ${state.score} 分，稱號「${name}」。https://chinese-new-year.asia/#game`;
     startButton.textContent = "再玩一次";
     if (copyButton) copyButton.hidden = false;
     overlay.hidden = false;
@@ -223,7 +223,7 @@ export function initGame() {
       } else if (state.shield) {
         state.shield = false;
         state.score += 5;
-        pop("面議！", LANES[item.lane], PLAYER_Y - 50, "#fff6d8");
+        pop("面議", LANES[item.lane], PLAYER_Y - 50, "#fff6d8");
       } else if (state.invuln <= 0) {
         state.lives -= 1;
         state.invuln = 1.3;

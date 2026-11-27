@@ -14,13 +14,13 @@ function pick(entry, mode) {
     return {
       src: `/assets/pelicans-animated/${entry.key}.svg`,
       result: entry.animated,
-      note: entry.animated.moves || entry.animated.broken ? "" : "交了，但裡面沒有動畫"
+      note: entry.animated.moves || entry.animated.broken ? "" : "交卷了，但不會動"
     };
   }
   return {
     src: `/assets/pelicans/${entry.key}.svg`,
     result: entry,
-    note: mode === "animated" ? "動畫版沒交出來，這張是靜止版" : ""
+    note: mode === "animated" ? "沒交出動畫版，先看靜止版" : ""
   };
 }
 
@@ -62,7 +62,7 @@ function card(entry, open) {
     image.alt = describe(entry, mode);
     image.addEventListener("error", () => {
       const broken = document.createElement("p");
-      broken.textContent = "交出來的 SVG 語法有錯，瀏覽器打不開。";
+      broken.textContent = "SVG 語法有錯，打不開。";
       image.replaceWith(broken);
       button.disabled = true;
     }, { once: true });
